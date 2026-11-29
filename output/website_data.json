@@ -92170,7 +92170,7 @@
     }
   ],
   "last_updated": "2026-11-29 08:48:50",
-  "is_stale": false,
+  "is_stale": true,
   "counts_through": "2026-11-28",
   "alerts": [
     {
@@ -92299,5 +92299,8 @@
       "n_years": 4,
       "message": "Registrations are 66.7% below 4-year at-this-point pace"
     }
-  ]
+  ],
+  "pipeline_degraded": true,
+  "degraded_reason": "data-health CRITICAL \u2014 aborting so the degraded banner publishes last-known-good data instead of these findings",
+  "degraded_at": "2026-11-29 14:22:06"
 }

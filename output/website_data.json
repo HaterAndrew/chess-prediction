@@ -1,6 +1,6 @@
 {
   "generated": "2026-11-29",
-  "generated_time": "2026-11-29T03:49:09.277443-05:00",
+  "generated_time": "2026-11-29T09:38:03.912268-05:00",
   "model": "N5v4_Final",
   "model_description": "Ensemble model (N5v4): historical ratio (harmonic mean) + per-family pooled Huber regression (final ~ count_at_T + T). T anchored to event_start. T-dependent weights (ratio: 0.80 at T<=3, 0.55 at T<=7, 0.30 at T<=28, 0.15 at T>28). Beyond T-14 the point estimate is blended toward the family's most recent final count (0.40 at T<=28, 0.60 beyond), which measures better than the ensemble alone at those lead times. From T-14 in, it is averaged in log space, half and half, with the pickup forecast: the current count plus the entries last year's edition took after the same point. An event whose past finals have no registration curve moves toward its last final in log space instead (weight 1.0 beyond T-28, down to 0.3 at T-1), and one with no past final toward the spread of first-edition finals (beyond T-42, fully from T-60). 80% CI from lognormal prediction intervals, LOO-calibrated with T-dependent shrinkage; for an event with two or more past finals, or one moved toward its last final, each side is held to the year-over-year spread of finals. Rolling retraining on completed 2026 tournaments. Automated bias + CI recalibration; inside two weeks the CI is sized around the pickup blend. Walk-in multiplier: post-hoc adjustment using historical standings-to-prereg ratios (150 family-years across 49 families).",
   "n_completed_in_training": 44,
@@ -951,7 +951,7 @@
       "low_confidence": true,
       "prediction_tier": "roster-pending",
       "prediction_source": "in_progress_actual",
-      "count_observed_at": "2026-11-29T08:48:29.997024+00:00",
+      "count_observed_at": "2026-11-29T14:37:25.321193+00:00",
       "count_cohort_hash": "595afd6add56d77acea7e38f8e0807018ac6c9c1fd47634e65dadcbe8d8e4823",
       "pace_alert": {
         "family": "National Chess Congress",
@@ -1865,7 +1865,7 @@
           "ci_upper": 1199
         }
       ],
-      "count_observed_at": "2026-11-29T08:48:33.679933+00:00",
+      "count_observed_at": "2026-11-29T14:37:28.732313+00:00",
       "count_cohort_hash": "598706a94462223b10af3fc8f7f28dd59f534b73d7bec5f63f59a2cf452d0ba0",
       "pace_alert": {
         "family": "North American Open",
@@ -2362,7 +2362,7 @@
           "ci_upper": 404
         }
       ],
-      "count_observed_at": "2026-11-29T08:48:32.288027+00:00",
+      "count_observed_at": "2026-11-29T14:37:27.591209+00:00",
       "count_cohort_hash": "8b8b64c306ae10f4c25693e18ea996b070562fce921a4481cd10f2a666cbb2f0",
       "pace_alert": {
         "family": "Eastern Open",
@@ -2793,7 +2793,7 @@
           "ci_upper": 387
         }
       ],
-      "count_observed_at": "2026-11-29T08:48:35.045438+00:00",
+      "count_observed_at": "2026-11-29T14:37:29.790343+00:00",
       "count_cohort_hash": "cd44ce282adc54f9ea045494897c5642ad74592348723b723f62e6a2225d70b2",
       "pace_alert": {
         "family": "Boston Chess Congress",
@@ -3224,7 +3224,7 @@
           "ci_upper": 547
         }
       ],
-      "count_observed_at": "2026-11-29T08:48:37.350846+00:00",
+      "count_observed_at": "2026-11-29T14:37:31.969452+00:00",
       "count_cohort_hash": "c23e0f7ccefd317149778c359013b222f9f443dae7ff20aab0d83e70447d7902",
       "pace_alert": {
         "family": "Liberty Bell Open",
@@ -3471,7 +3471,7 @@
           "ci_upper": 382
         }
       ],
-      "count_observed_at": "2026-11-29T08:48:36.176128+00:00",
+      "count_observed_at": "2026-11-29T14:37:30.898137+00:00",
       "count_cohort_hash": "aa2aa256cf77359b832ba231cf398855479a7d33ececa0687ff549a0dd439d9d",
       "pace_alert": {
         "family": "Golden State Open",
@@ -3846,7 +3846,7 @@
           "ci_upper": 490
         }
       ],
-      "count_observed_at": "2026-11-29T08:48:38.478265+00:00",
+      "count_observed_at": "2026-11-29T14:37:33.028589+00:00",
       "count_cohort_hash": "b81af6f8d9be0ee862d17bb6d9e6f8a5e652e9802f22bc00e8e705057b5a4bbb",
       "pace_alert": {
         "family": "Southwest Class Championships",
@@ -4272,7 +4272,7 @@
           "ci_upper": 313
         }
       ],
-      "count_observed_at": "2026-11-29T08:48:41.645410+00:00",
+      "count_observed_at": "2026-11-29T14:37:36.191387+00:00",
       "count_cohort_hash": "6b6043e0b944f0c722168690183639b310112a795ecad1ed7013255e14c46be6",
       "pace_alert": {
         "family": "George Washington Open",
@@ -4579,7 +4579,7 @@
       "low_confidence": true,
       "prediction_tier": "roster-pending",
       "prediction_source": "metadata_historical_avg",
-      "count_observed_at": "2026-11-29T00:40:50.616Z",
+      "count_observed_at": "2026-11-29T14:37:35.132775+00:00",
       "count_cohort_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
@@ -4785,7 +4785,7 @@
           "ci_upper": 219
         }
       ],
-      "count_observed_at": "2026-11-29T08:48:42.753420+00:00",
+      "count_observed_at": "2026-11-29T14:37:37.244770+00:00",
       "count_cohort_hash": "828f54abb08eb7e163a4746cc5a09e32bcfcaae55ba762635c0576b6028904d1"
     },
     {
@@ -4797,8 +4797,8 @@
       "early_bird_fee": 120.0,
       "regular_fee": 160.0,
       "onsite_fee": 250.0,
-      "current_count": 105,
-      "gross_count": 105,
+      "current_count": 106,
+      "gross_count": 106,
       "withdrawal_count": 1,
       "days_remaining": 97,
       "point_estimate": 1505,
@@ -4936,7 +4936,7 @@
         ],
         [
           25,
-          104
+          105
         ]
       ],
       "daily_start_date": "2026-11-04",
@@ -4995,16 +4995,16 @@
       "low_confidence": true,
       "prediction_tier": "roster-pending",
       "prediction_source": "metadata_historical_avg",
-      "count_observed_at": "2026-11-29T08:48:43.878191+00:00",
-      "count_cohort_hash": "6e0a2913279938fe090d9cae5dac50d71d48129791f65769cd142175862c1452",
+      "count_observed_at": "2026-11-29T14:37:38.305434+00:00",
+      "count_cohort_hash": "4151c11525ee6576b2bd22083b32e48d4c5c4ca063521b865fd13c8b3141cd11",
       "pace_alert": {
         "family": "New York State Scholastic Championships Grades K-8",
         "status": "above_pace",
-        "actual": 105,
+        "actual": 106,
         "expected": 80,
-        "deviation_pct": 31.7,
+        "deviation_pct": 32.9,
         "n_years": 4,
-        "message": "Registrations are 31.7% above 4-year at-this-point pace"
+        "message": "Registrations are 32.9% above 4-year at-this-point pace"
       }
     },
     {
@@ -5406,7 +5406,7 @@
       "low_confidence": true,
       "prediction_tier": "roster-pending",
       "prediction_source": "metadata_historical_avg",
-      "count_observed_at": "2026-11-29T08:48:44.995288+00:00",
+      "count_observed_at": "2026-11-29T14:37:39.375151+00:00",
       "count_cohort_hash": "6b6366bf471938cffdfab6f987f3533d2e5a2419fe2cb34b45b15366a496c87c",
       "pace_alert": {
         "family": "Western Class Championships",
@@ -5817,7 +5817,7 @@
       "low_confidence": true,
       "prediction_tier": "roster-pending",
       "prediction_source": "metadata_historical_avg",
-      "count_observed_at": "2026-11-28T22:40:51.174Z",
+      "count_observed_at": "2026-11-29T14:37:41.492543+00:00",
       "count_cohort_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "pace_alert": {
         "family": "Mid-America Open",
@@ -6228,7 +6228,7 @@
       "low_confidence": true,
       "prediction_tier": "roster-pending",
       "prediction_source": "metadata_historical_avg",
-      "count_observed_at": "2026-11-29T08:48:46.140018+00:00",
+      "count_observed_at": "2026-11-29T14:37:40.430993+00:00",
       "count_cohort_hash": "5c31a07c805afd2a084f684adf58a26ccc135beece0bf4c309830e48d7810318",
       "pace_alert": {
         "family": "Southern Class Championships",
@@ -6639,7 +6639,7 @@
       "low_confidence": true,
       "prediction_tier": "roster-pending",
       "prediction_source": "metadata_historical_avg",
-      "count_observed_at": "2026-11-29T08:48:48.378286+00:00",
+      "count_observed_at": "2026-11-29T14:37:42.559255+00:00",
       "count_cohort_hash": "cbd17d1224c895d6894ce5311c2ec82b171acb20ccc82570b18dcc4c7c4d5a7b",
       "pace_alert": {
         "family": "Atlantic City Open",
@@ -6798,7 +6798,7 @@
       "low_confidence": true,
       "prediction_tier": "roster-pending",
       "prediction_source": "metadata_historical_avg",
-      "count_observed_at": "2026-11-29T08:48:50.642169+00:00",
+      "count_observed_at": "2026-11-29T14:37:44.690234+00:00",
       "count_cohort_hash": "a945de5eb0e534bc083c9184618eb672b55bfec341fcd0013805301ff61d64da",
       "pace_alert": {
         "family": "Chicago Open",
@@ -92169,8 +92169,8 @@
       "count_cohort_hash": null
     }
   ],
-  "last_updated": "2026-11-29 08:48:50",
-  "is_stale": true,
+  "last_updated": "2026-11-29 14:37:45",
+  "is_stale": false,
   "counts_through": "2026-11-28",
   "alerts": [
     {
@@ -92248,11 +92248,11 @@
     {
       "family": "New York State Scholastic Championships Grades K-8",
       "status": "above_pace",
-      "actual": 105,
+      "actual": 106,
       "expected": 80,
-      "deviation_pct": 31.7,
+      "deviation_pct": 32.9,
       "n_years": 4,
-      "message": "Registrations are 31.7% above 4-year at-this-point pace"
+      "message": "Registrations are 32.9% above 4-year at-this-point pace"
     },
     {
       "family": "Western Class Championships",
@@ -92299,8 +92299,5 @@
       "n_years": 4,
       "message": "Registrations are 66.7% below 4-year at-this-point pace"
     }
-  ],
-  "pipeline_degraded": true,
-  "degraded_reason": "data-health CRITICAL \u2014 aborting so the degraded banner publishes last-known-good data instead of these findings",
-  "degraded_at": "2026-11-29 14:22:06"
+  ]
 }

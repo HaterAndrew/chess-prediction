@@ -216,16 +216,21 @@ def _fetch_entry_list(session, url):
     if urlsplit(url).path == '/tournaments/advance_entry_list.php':
         # CCA's per-event wrapper names its generated alphabetical list. Read
         # that strict same-site path without running the page's JavaScript.
-        declarations = re.findall(r'var\s+alpnewfilename\s*=\s*([^;\r\n]*)', resp.text)
-        if len(declarations) != 1:
+        declarations = re.findall(r'\balpnewfilename\s*=\s*([^;\r\n]*)', resp.text)
+        targets = set()
+        for declaration in declarations:
+            path = re.fullmatch(
+                r'(["\'])(advlists/CCA/([A-Za-z0-9_]{1,80})/\3_alp_n\.html)\1\s*',
+                declaration,
+            )
+            if not path:
+                return None
+            targets.add(path.group(2))
+        # CCA repeats this assignment for several page layouts. Every
+        # declaration must resolve to the same validated target.
+        if len(targets) != 1:
             return None
-        path = re.fullmatch(
-            r'(["\'])(advlists/CCA/([A-Za-z0-9_]{1,80})/\3_alp_n\.html)\1\s*',
-            declarations[0],
-        )
-        if not path:
-            return None
-        return _fetch_entry_list(session, 'https://www.chessaction.com/tournaments/' + path.group(2))
+        return _fetch_entry_list(session, 'https://www.chessaction.com/tournaments/' + targets.pop())
     wd_match = _WD_PATTERN.search(resp.text)
     if wd_match:
         return ObservedCounts(int(wd_match.group(1)), int(wd_match.group(2)), resp.text)

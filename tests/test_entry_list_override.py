@@ -290,6 +290,36 @@ def test_wrapper_accepts_generated_basename_without_cca_prefix(run):
     assert mismatch["mismatches"] == []
 
 
+def test_wrapper_accepts_repeated_identical_targets_and_preserves_withdrawals(run):
+    url = "https://www.chessaction.com/tournaments/advance_entry_list.php?tid=chicago27"
+    target = "https://www.chessaction.com/tournaments/advlists/CCA/CCA_CHI27/CCA_CHI27_alp_n.html"
+    declarations = (
+        'var alpnewfilename = "advlists/CCA/CCA_CHI27/CCA_CHI27_alp_n.html";',
+        "var alpnewfilename = 'advlists/CCA/CCA_CHI27/CCA_CHI27_alp_n.html';",
+        'alpnewfilename = "advlists/CCA/CCA_CHI27/CCA_CHI27_alp_n.html";',
+    )
+    rows, mismatch = run({url: 'x' * 1200 + '\n'.join(declarations),
+                          target: _page(0, 1)}, [
+        {"name": "2027 Chicago Open", "year": 2027,
+         "entry_count": 0, "entry_list_url": url}])
+    assert (rows[0]["entry_count"], rows[0]["active_count"],
+            rows[0]["withdrawal_count"]) == (1, 0, 1)
+    assert mismatch["mismatches"] == []
+
+
+@pytest.mark.parametrize("assignment", ["var alpnewfilename", "alpnewfilename"])
+def test_wrapper_rejects_conflicting_valid_targets(run, assignment):
+    url = "https://www.chessaction.com/tournaments/advance_entry_list.php?tid=chicago27"
+    target = "https://www.chessaction.com/tournaments/advlists/CCA/CCA_CHI27/CCA_CHI27_alp_n.html"
+    _, mismatch = run({url: 'x' * 1200
+        + 'var alpnewfilename = "advlists/CCA/CCA_CHI27/CCA_CHI27_alp_n.html";'
+        + f'{assignment} = "advlists/CCA/OTHER27/OTHER27_alp_n.html";',
+        target: _page(0, 1)}, [
+        {"name": "2027 Chicago Open", "year": 2027,
+         "entry_count": 0, "entry_list_url": url}])
+    assert len(mismatch["mismatches"]) == 1
+
+
 @pytest.mark.parametrize("index_count", [0, 2])
 def test_explicit_empty_list_requires_an_empty_index(run, index_count):
     empty = "x" * 1200 + "<h5>No participants have been registered for this event yet.</h5>"
@@ -317,11 +347,13 @@ def test_wrapper_rejects_different_directory_and_file_stems(run):
     '"advlists/CCA/STOTAO27/OTHER27_alp_n.html"',
     'untrustedVariable',
 ])
-def test_wrapper_rejects_mixed_valid_and_invalid_assignments(run, other):
+@pytest.mark.parametrize("assignment", ["var alpnewfilename", "alpnewfilename"])
+def test_wrapper_rejects_mixed_valid_and_invalid_assignments(run, other, assignment):
     url = "https://www.chessaction.com/tournaments/advance_entry_list.php?tid=saratoga27"
+    target = "https://www.chessaction.com/tournaments/advlists/CCA/STOTAO27/STOTAO27_alp_n.html"
     _, mismatch = run({url: 'x' * 1200
         + 'var alpnewfilename = "advlists/CCA/STOTAO27/STOTAO27_alp_n.html";'
-        + f'var alpnewfilename = {other};'}, [
+        + f'{assignment} = {other};', target: _page(2, 0)}, [
         {"name": "Saratoga Tournament Of-The-Ages Open", "year": 2027,
          "entry_count": 2, "entry_list_url": url}])
     assert len(mismatch["mismatches"]) == 1

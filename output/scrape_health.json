@@ -1318,5 +1318,13 @@
     "error_count": 0,
     "warning_count": 4,
     "duration_seconds": 277.6
+  },
+  {
+    "timestamp": "2026-11-29 08:51:26",
+    "success": true,
+    "row_count": 19,
+    "error_count": 0,
+    "warning_count": 4,
+    "duration_seconds": 154.9
   }
 ]

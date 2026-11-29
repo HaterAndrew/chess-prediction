@@ -1,6 +1,6 @@
 {
-  "generated": "2026-11-28",
-  "scanned_at": "2026-11-28T09:00:52",
+  "generated": "2026-11-29",
+  "scanned_at": "2026-11-29T08:51:25",
   "counts": {
     "CRITICAL": 0,
     "HIGH": 0,
@@ -41,6 +41,12 @@
     {
       "severity": "INFO",
       "mode": "roster-pending",
+      "family": "New York State High School Championship",
+      "message": "model prediction from live scrape \u2014 not in trained roster yet (pending verified registration timestamps)"
+    },
+    {
+      "severity": "INFO",
+      "mode": "roster-pending",
       "family": "North American Open",
       "message": "model prediction from live scrape \u2014 not in trained roster yet (pending verified registration timestamps)"
     },
@@ -72,12 +78,6 @@
       "severity": "INFO",
       "mode": "roster-pending",
       "family": "National Chess Congress",
-      "message": "interim estimate \u2014 not in trained roster yet (pending verified registration timestamps)"
-    },
-    {
-      "severity": "INFO",
-      "mode": "roster-pending",
-      "family": "New York State High School Championship",
       "message": "interim estimate \u2014 not in trained roster yet (pending verified registration timestamps)"
     },
     {

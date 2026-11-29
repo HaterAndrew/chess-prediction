@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "asset_sha256": "04c04fc9c3f8bcc3b424775b965e70547cb1aa8f5df4a8c0b89c6a31fcee730d",
-  "run_ts": "2026-11-29 14:37:45",
+  "asset_sha256": "9583cf71823d0c6abae3fc600262f826e5ffa58b37d0da9640516834ad1bfa01",
+  "run_ts": "2026-11-29 14:43:49",
   "model_label": "n5v8",
   "model_hash": "60309b4f04d260a7",
-  "code_commit": "8c0642bcbe09",
+  "code_commit": "a3761761a808",
   "rows": [
     {
       "as_of_date": "2026-11-29",
-      "run_ts": "2026-11-29 14:37:45",
+      "run_ts": "2026-11-29 14:43:49",
       "origin": "nightly",
       "published": 1,
       "family": "National Chess Congress",
@@ -30,11 +30,11 @@
       "is_stale": 0,
       "model_label": "n5v8",
       "model_hash": "60309b4f04d260a7",
-      "code_commit": "8c0642bcbe09"
+      "code_commit": "a3761761a808"
     },
     {
       "as_of_date": "2026-11-29",
-      "run_ts": "2026-11-29 14:37:45",
+      "run_ts": "2026-11-29 14:43:49",
       "origin": "nightly",
       "published": 1,
       "family": "North American Open",
@@ -56,11 +56,11 @@
       "is_stale": 0,
       "model_label": "n5v8",
       "model_hash": "60309b4f04d260a7",
-      "code_commit": "8c0642bcbe09"
+      "code_commit": "a3761761a808"
     },
     {
       "as_of_date": "2026-11-29",
-      "run_ts": "2026-11-29 14:37:45",
+      "run_ts": "2026-11-29 14:43:49",
       "origin": "nightly",
       "published": 0,
       "family": "North American Open",
@@ -82,11 +82,11 @@
       "is_stale": 0,
       "model_label": "n5v8",
       "model_hash": "60309b4f04d260a7",
-      "code_commit": "8c0642bcbe09"
+      "code_commit": "a3761761a808"
     },
     {
       "as_of_date": "2026-11-29",
-      "run_ts": "2026-11-29 14:37:45",
+      "run_ts": "2026-11-29 14:43:49",
       "origin": "nightly",
       "published": 0,
       "family": "North American Open",
@@ -108,11 +108,11 @@
       "is_stale": 0,
       "model_label": "n5v8",
       "model_hash": "60309b4f04d260a7",
-      "code_commit": "8c0642bcbe09"
+      "code_commit": "a3761761a808"
     },
     {
       "as_of_date": "2026-11-29",
-      "run_ts": "2026-11-29 14:37:45",
+      "run_ts": "2026-11-29 14:43:49",
       "origin": "nightly",
       "published": 1,
       "family": "Eastern Open",
@@ -134,11 +134,11 @@
       "is_stale": 0,
       "model_label": "n5v8",
       "model_hash": "60309b4f04d260a7",
-      "code_commit": "8c0642bcbe09"
+      "code_commit": "a3761761a808"
     },
     {
       "as_of_date": "2026-11-29",
-      "run_ts": "2026-11-29 14:37:45",
+      "run_ts": "2026-11-29 14:43:49",
       "origin": "nightly",
       "published": 0,
       "family": "Eastern Open",
@@ -160,11 +160,11 @@
       "is_stale": 0,
       "model_label": "n5v8",
       "model_hash": "60309b4f04d260a7",
-      "code_commit": "8c0642bcbe09"
+      "code_commit": "a3761761a808"
     },
     {
       "as_of_date": "2026-11-29",
-      "run_ts": "2026-11-29 14:37:45",
+      "run_ts": "2026-11-29 14:43:49",
       "origin": "nightly",
       "published": 0,
       "family": "Eastern Open",
@@ -186,11 +186,11 @@
       "is_stale": 0,
       "model_label": "n5v8",
       "model_hash": "60309b4f04d260a7",
-      "code_commit": "8c0642bcbe09"
+      "code_commit": "a3761761a808"
     },
     {
       "as_of_date": "2026-11-29",
-      "run_ts": "2026-11-29 14:37:45",
+      "run_ts": "2026-11-29 14:43:49",
       "origin": "nightly",
       "published": 1,
       "family": "Boston Chess Congress",
@@ -212,11 +212,11 @@
       "is_stale": 0,
       "model_label": "n5v8",
       "model_hash": "60309b4f04d260a7",
-      "code_commit": "8c0642bcbe09"
+      "code_commit": "a3761761a808"
     },
     {
       "as_of_date": "2026-11-29",
-      "run_ts": "2026-11-29 14:37:45",
+      "run_ts": "2026-11-29 14:43:49",
       "origin": "nightly",
       "published": 0,
       "family": "Boston Chess Congress",
@@ -238,11 +238,11 @@
       "is_stale": 0,
       "model_label": "n5v8",
       "model_hash": "60309b4f04d260a7",
-      "code_commit": "8c0642bcbe09"
+      "code_commit": "a3761761a808"
     },
     {
       "as_of_date": "2026-11-29",
-      "run_ts": "2026-11-29 14:37:45",
+      "run_ts": "2026-11-29 14:43:49",
       "origin": "nightly",
       "published": 0,
       "family": "Boston Chess Congress",
@@ -264,11 +264,11 @@
       "is_stale": 0,
       "model_label": "n5v8",
       "model_hash": "60309b4f04d260a7",
-      "code_commit": "8c0642bcbe09"
+      "code_commit": "a3761761a808"
     },
     {
       "as_of_date": "2026-11-29",
-      "run_ts": "2026-11-29 14:37:45",
+      "run_ts": "2026-11-29 14:43:49",
       "origin": "nightly",
       "published": 1,
       "family": "Liberty Bell Open",
@@ -290,11 +290,11 @@
       "is_stale": 0,
       "model_label": "n5v8",
       "model_hash": "60309b4f04d260a7",
-      "code_commit": "8c0642bcbe09"
+      "code_commit": "a3761761a808"
     },
     {
       "as_of_date": "2026-11-29",
-      "run_ts": "2026-11-29 14:37:45",
+      "run_ts": "2026-11-29 14:43:49",
       "origin": "nightly",
       "published": 0,
       "family": "Liberty Bell Open",
@@ -316,11 +316,11 @@
       "is_stale": 0,
       "model_label": "n5v8",
       "model_hash": "60309b4f04d260a7",
-      "code_commit": "8c0642bcbe09"
+      "code_commit": "a3761761a808"
     },
     {
       "as_of_date": "2026-11-29",
-      "run_ts": "2026-11-29 14:37:45",
+      "run_ts": "2026-11-29 14:43:49",
       "origin": "nightly",
       "published": 0,
       "family": "Liberty Bell Open",
@@ -342,11 +342,11 @@
       "is_stale": 0,
       "model_label": "n5v8",
       "model_hash": "60309b4f04d260a7",
-      "code_commit": "8c0642bcbe09"
+      "code_commit": "a3761761a808"
     },
     {
       "as_of_date": "2026-11-29",
-      "run_ts": "2026-11-29 14:37:45",
+      "run_ts": "2026-11-29 14:43:49",
       "origin": "nightly",
       "published": 1,
       "family": "Golden State Open",
@@ -368,11 +368,11 @@
       "is_stale": 0,
       "model_label": "n5v8",
       "model_hash": "60309b4f04d260a7",
-      "code_commit": "8c0642bcbe09"
+      "code_commit": "a3761761a808"
     },
     {
       "as_of_date": "2026-11-29",
-      "run_ts": "2026-11-29 14:37:45",
+      "run_ts": "2026-11-29 14:43:49",
       "origin": "nightly",
       "published": 0,
       "family": "Golden State Open",
@@ -394,11 +394,11 @@
       "is_stale": 0,
       "model_label": "n5v8",
       "model_hash": "60309b4f04d260a7",
-      "code_commit": "8c0642bcbe09"
+      "code_commit": "a3761761a808"
     },
     {
       "as_of_date": "2026-11-29",
-      "run_ts": "2026-11-29 14:37:45",
+      "run_ts": "2026-11-29 14:43:49",
       "origin": "nightly",
       "published": 0,
       "family": "Golden State Open",
@@ -420,11 +420,11 @@
       "is_stale": 0,
       "model_label": "n5v8",
       "model_hash": "60309b4f04d260a7",
-      "code_commit": "8c0642bcbe09"
+      "code_commit": "a3761761a808"
     },
     {
       "as_of_date": "2026-11-29",
-      "run_ts": "2026-11-29 14:37:45",
+      "run_ts": "2026-11-29 14:43:49",
       "origin": "nightly",
       "published": 1,
       "family": "Southwest Class Championships",
@@ -446,11 +446,11 @@
       "is_stale": 0,
       "model_label": "n5v8",
       "model_hash": "60309b4f04d260a7",
-      "code_commit": "8c0642bcbe09"
+      "code_commit": "a3761761a808"
     },
     {
       "as_of_date": "2026-11-29",
-      "run_ts": "2026-11-29 14:37:45",
+      "run_ts": "2026-11-29 14:43:49",
       "origin": "nightly",
       "published": 0,
       "family": "Southwest Class Championships",
@@ -472,11 +472,11 @@
       "is_stale": 0,
       "model_label": "n5v8",
       "model_hash": "60309b4f04d260a7",
-      "code_commit": "8c0642bcbe09"
+      "code_commit": "a3761761a808"
     },
     {
       "as_of_date": "2026-11-29",
-      "run_ts": "2026-11-29 14:37:45",
+      "run_ts": "2026-11-29 14:43:49",
       "origin": "nightly",
       "published": 0,
       "family": "Southwest Class Championships",
@@ -498,11 +498,11 @@
       "is_stale": 0,
       "model_label": "n5v8",
       "model_hash": "60309b4f04d260a7",
-      "code_commit": "8c0642bcbe09"
+      "code_commit": "a3761761a808"
     },
     {
       "as_of_date": "2026-11-29",
-      "run_ts": "2026-11-29 14:37:45",
+      "run_ts": "2026-11-29 14:43:49",
       "origin": "nightly",
       "published": 1,
       "family": "George Washington Open",
@@ -524,11 +524,11 @@
       "is_stale": 0,
       "model_label": "n5v8",
       "model_hash": "60309b4f04d260a7",
-      "code_commit": "8c0642bcbe09"
+      "code_commit": "a3761761a808"
     },
     {
       "as_of_date": "2026-11-29",
-      "run_ts": "2026-11-29 14:37:45",
+      "run_ts": "2026-11-29 14:43:49",
       "origin": "nightly",
       "published": 0,
       "family": "George Washington Open",
@@ -550,11 +550,11 @@
       "is_stale": 0,
       "model_label": "n5v8",
       "model_hash": "60309b4f04d260a7",
-      "code_commit": "8c0642bcbe09"
+      "code_commit": "a3761761a808"
     },
     {
       "as_of_date": "2026-11-29",
-      "run_ts": "2026-11-29 14:37:45",
+      "run_ts": "2026-11-29 14:43:49",
       "origin": "nightly",
       "published": 0,
       "family": "George Washington Open",
@@ -576,11 +576,11 @@
       "is_stale": 0,
       "model_label": "n5v8",
       "model_hash": "60309b4f04d260a7",
-      "code_commit": "8c0642bcbe09"
+      "code_commit": "a3761761a808"
     },
     {
       "as_of_date": "2026-11-29",
-      "run_ts": "2026-11-29 14:37:45",
+      "run_ts": "2026-11-29 14:43:49",
       "origin": "nightly",
       "published": 1,
       "family": "Saratoga Tournament Of-The-Ages Open",
@@ -602,11 +602,11 @@
       "is_stale": 0,
       "model_label": "n5v8",
       "model_hash": "60309b4f04d260a7",
-      "code_commit": "8c0642bcbe09"
+      "code_commit": "a3761761a808"
     },
     {
       "as_of_date": "2026-11-29",
-      "run_ts": "2026-11-29 14:37:45",
+      "run_ts": "2026-11-29 14:43:49",
       "origin": "nightly",
       "published": 1,
       "family": "New York State Senior Championship",
@@ -628,11 +628,11 @@
       "is_stale": 0,
       "model_label": "n5v8",
       "model_hash": "60309b4f04d260a7",
-      "code_commit": "8c0642bcbe09"
+      "code_commit": "a3761761a808"
     },
     {
       "as_of_date": "2026-11-29",
-      "run_ts": "2026-11-29 14:37:45",
+      "run_ts": "2026-11-29 14:43:49",
       "origin": "nightly",
       "published": 1,
       "family": "New York State High School Championship",
@@ -654,11 +654,11 @@
       "is_stale": 0,
       "model_label": "n5v8",
       "model_hash": "60309b4f04d260a7",
-      "code_commit": "8c0642bcbe09"
+      "code_commit": "a3761761a808"
     },
     {
       "as_of_date": "2026-11-29",
-      "run_ts": "2026-11-29 14:37:45",
+      "run_ts": "2026-11-29 14:43:49",
       "origin": "nightly",
       "published": 0,
       "family": "New York State High School Championship",
@@ -680,11 +680,11 @@
       "is_stale": 0,
       "model_label": "n5v8",
       "model_hash": "60309b4f04d260a7",
-      "code_commit": "8c0642bcbe09"
+      "code_commit": "a3761761a808"
     },
     {
       "as_of_date": "2026-11-29",
-      "run_ts": "2026-11-29 14:37:45",
+      "run_ts": "2026-11-29 14:43:49",
       "origin": "nightly",
       "published": 0,
       "family": "New York State High School Championship",
@@ -706,11 +706,11 @@
       "is_stale": 0,
       "model_label": "n5v8",
       "model_hash": "60309b4f04d260a7",
-      "code_commit": "8c0642bcbe09"
+      "code_commit": "a3761761a808"
     },
     {
       "as_of_date": "2026-11-29",
-      "run_ts": "2026-11-29 14:37:45",
+      "run_ts": "2026-11-29 14:43:49",
       "origin": "nightly",
       "published": 1,
       "family": "New York State Scholastic Championships Grades K-8",
@@ -732,11 +732,11 @@
       "is_stale": 0,
       "model_label": "n5v8",
       "model_hash": "60309b4f04d260a7",
-      "code_commit": "8c0642bcbe09"
+      "code_commit": "a3761761a808"
     },
     {
       "as_of_date": "2026-11-29",
-      "run_ts": "2026-11-29 14:37:45",
+      "run_ts": "2026-11-29 14:43:49",
       "origin": "nightly",
       "published": 1,
       "family": "Western Class Championships",
@@ -758,11 +758,11 @@
       "is_stale": 0,
       "model_label": "n5v8",
       "model_hash": "60309b4f04d260a7",
-      "code_commit": "8c0642bcbe09"
+      "code_commit": "a3761761a808"
     },
     {
       "as_of_date": "2026-11-29",
-      "run_ts": "2026-11-29 14:37:45",
+      "run_ts": "2026-11-29 14:43:49",
       "origin": "nightly",
       "published": 1,
       "family": "Mid-America Open",
@@ -784,11 +784,11 @@
       "is_stale": 0,
       "model_label": "n5v8",
       "model_hash": "60309b4f04d260a7",
-      "code_commit": "8c0642bcbe09"
+      "code_commit": "a3761761a808"
     },
     {
       "as_of_date": "2026-11-29",
-      "run_ts": "2026-11-29 14:37:45",
+      "run_ts": "2026-11-29 14:43:49",
       "origin": "nightly",
       "published": 1,
       "family": "Southern Class Championships",
@@ -810,11 +810,11 @@
       "is_stale": 0,
       "model_label": "n5v8",
       "model_hash": "60309b4f04d260a7",
-      "code_commit": "8c0642bcbe09"
+      "code_commit": "a3761761a808"
     },
     {
       "as_of_date": "2026-11-29",
-      "run_ts": "2026-11-29 14:37:45",
+      "run_ts": "2026-11-29 14:43:49",
       "origin": "nightly",
       "published": 1,
       "family": "Atlantic City Open",
@@ -836,11 +836,11 @@
       "is_stale": 0,
       "model_label": "n5v8",
       "model_hash": "60309b4f04d260a7",
-      "code_commit": "8c0642bcbe09"
+      "code_commit": "a3761761a808"
     },
     {
       "as_of_date": "2026-11-29",
-      "run_ts": "2026-11-29 14:37:45",
+      "run_ts": "2026-11-29 14:43:49",
       "origin": "nightly",
       "published": 1,
       "family": "Chicago Open",
@@ -862,7 +862,7 @@
       "is_stale": 0,
       "model_label": "n5v8",
       "model_hash": "60309b4f04d260a7",
-      "code_commit": "8c0642bcbe09"
+      "code_commit": "a3761761a808"
     }
   ]
 }

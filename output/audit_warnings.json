@@ -1,13 +1,6 @@
 {
-  "generated": "2026-11-29 14:43:49",
-  "count": 1,
-  "total_occurrences": 1,
-  "warnings": [
-    {
-      "step": "Registration feed",
-      "text": "Registration feed incomplete: 53 failed, 0 stale, 0 without timestamps; reasons={'collection_failed': 53}; retained verified curves for those editions.",
-      "count": 1,
-      "generated": "2026-11-29 14:43:49"
-    }
-  ]
+  "generated": "2026-11-29 14:50:20",
+  "count": 0,
+  "total_occurrences": 0,
+  "warnings": []
 }

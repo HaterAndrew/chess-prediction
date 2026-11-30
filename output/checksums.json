@@ -4,91 +4,91 @@
       "filename": "daily_registration_counts.csv",
       "sha256": "735bfcc2ff8a366c8254089220a3a315b2ee3f0682dd2169b72e2bddeee8cbaf",
       "row_count": 14019,
-      "timestamp": "2026-11-29T14:56:23Z"
+      "timestamp": "2026-11-30T09:56:52Z"
     },
     {
       "filename": "daily_scrape.csv",
-      "sha256": "bfa62bb0e33922d080a46d10c117fb7de6c36fad10e83d4cb545bbef359354a3",
-      "row_count": 4632,
-      "timestamp": "2026-11-29T14:56:23Z"
+      "sha256": "5157496fc4686fac54f235ee9efd608b5e212e5d0d8f8393f6667a011017a72d",
+      "row_count": 4650,
+      "timestamp": "2026-11-30T09:56:52Z"
     },
     {
       "filename": "edition_registry.csv",
       "sha256": "1a3b5f3f2cec775fdefb7c85ecd4ec88187257c387ea46eaee495a88e5ae50cf",
       "row_count": 1133,
-      "timestamp": "2026-11-29T14:56:23Z"
+      "timestamp": "2026-11-30T09:56:52Z"
     },
     {
       "filename": "final_count_corrections.csv",
       "sha256": "676a1df0e8ee0327a0c4195a8bf63c96634104efd1fe8ba227d36fc1b407ca45",
       "row_count": 8,
-      "timestamp": "2026-11-29T14:56:23Z"
+      "timestamp": "2026-11-30T09:56:52Z"
     },
     {
       "filename": "forecast_ledger.csv",
       "sha256": "317e06ae00d8925aa4f7d8c2915c9cfab5ee93a60813218ba6d07ac62746919b",
       "row_count": 2797,
-      "timestamp": "2026-11-29T14:56:23Z"
+      "timestamp": "2026-11-30T09:56:52Z"
     },
     {
       "filename": "forecast_ledger_backfill.csv",
       "sha256": "326b33f00d74c85640795de37a1f5a6c214ad8c316e9b50a231410f11f52651b",
       "row_count": 4654,
-      "timestamp": "2026-11-29T14:56:23Z"
+      "timestamp": "2026-11-30T09:56:52Z"
     },
     {
       "filename": "historical_standings.csv",
       "sha256": "a5d5afdadc9bd5c4726ee807571311d7ad1b676fcd4efe5f5aa0dddc8682d168",
       "row_count": 889,
-      "timestamp": "2026-11-29T14:56:23Z"
+      "timestamp": "2026-11-30T09:56:52Z"
     },
     {
       "filename": "historical_tournaments.csv",
       "sha256": "6cdc753635eb5801fe519e17430f64cf21028830ae9dcc911d6c926e7bb2b73b",
       "row_count": 755,
-      "timestamp": "2026-11-29T14:56:23Z"
+      "timestamp": "2026-11-30T09:56:52Z"
     },
     {
       "filename": "tournament_fees.csv",
       "sha256": "8fb0afff636e62381e42bc65543791dda6dda9eb72e928557145f8c01e97c6e7",
       "row_count": 122,
-      "timestamp": "2026-11-29T14:56:23Z"
+      "timestamp": "2026-11-30T09:56:52Z"
     },
     {
       "filename": "tournament_metadata.csv",
       "sha256": "ea29eccb48a467d3301171b1b22b13d25c0d1104f58908b93dc74ac038f76c40",
       "row_count": 339,
-      "timestamp": "2026-11-29T14:56:23Z"
+      "timestamp": "2026-11-30T09:56:52Z"
     },
     {
       "filename": "tournament_summary.csv",
-      "sha256": "425105deeb61c6108a5d2db001a4df1c962f45e2f57f23af30a155951e9a807f",
+      "sha256": "52e339de71bdaf8b1c0249f140296ff377c568ac3d46389670c2c974a0ea882b",
       "row_count": 791,
-      "timestamp": "2026-11-29T14:56:23Z"
+      "timestamp": "2026-11-30T09:56:52Z"
     },
     {
       "filename": "update_log.csv",
-      "sha256": "b8d452ba175242a49a52b85c44b3aa5fdb5e8b508f2496f375a7a66036b1317b",
-      "row_count": 5812,
-      "timestamp": "2026-11-29T14:56:23Z"
+      "sha256": "ad08893b9070e7ace68bac3c391943aa24ae9f078d4f8289aeff06ac9505538e",
+      "row_count": 5826,
+      "timestamp": "2026-11-30T09:56:52Z"
     },
     {
       "filename": "walk_forward_records.csv",
-      "sha256": "966bfed2ac86d93215b33ee9aad39da6d5f0811786fd9d8aa4e844f03e653743",
-      "row_count": 1110,
-      "timestamp": "2026-11-29T14:56:23Z"
+      "sha256": "4d1643a12873e4a32346bab2fc1ab9df677e9843a959e4734f4185ebed85338f",
+      "row_count": 1118,
+      "timestamp": "2026-11-30T09:56:52Z"
     },
     {
       "filename": "walk_in_family_stats.csv",
       "sha256": "fd4d954e20ebe9d4a77940b869bbc10054bfd086892458afe7b0d534455accc3",
       "row_count": 49,
-      "timestamp": "2026-11-29T14:56:23Z"
+      "timestamp": "2026-11-30T09:56:52Z"
     },
     {
       "filename": "walk_in_multipliers.csv",
       "sha256": "b91943d583f54e5d205f546bf89a4e329ff9f233fc1987fffb2d575823efb5c7",
       "row_count": 452,
-      "timestamp": "2026-11-29T14:56:23Z"
+      "timestamp": "2026-11-30T09:56:52Z"
     }
   ]
 }

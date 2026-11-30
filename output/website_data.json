@@ -1,968 +1,10 @@
 {
-  "generated": "2026-11-29",
-  "generated_time": "2026-11-29T09:50:47.000732-05:00",
+  "generated": "2026-11-30",
+  "generated_time": "2026-11-30T04:54:14.323106-05:00",
   "model": "N5v4_Final",
   "model_description": "Ensemble model (N5v4): historical ratio (harmonic mean) + per-family pooled Huber regression (final ~ count_at_T + T). T anchored to event_start. T-dependent weights (ratio: 0.80 at T<=3, 0.55 at T<=7, 0.30 at T<=28, 0.15 at T>28). Beyond T-14 the point estimate is blended toward the family's most recent final count (0.40 at T<=28, 0.60 beyond), which measures better than the ensemble alone at those lead times. From T-14 in, it is averaged in log space, half and half, with the pickup forecast: the current count plus the entries last year's edition took after the same point. An event whose past finals have no registration curve moves toward its last final in log space instead (weight 1.0 beyond T-28, down to 0.3 at T-1), and one with no past final toward the spread of first-edition finals (beyond T-42, fully from T-60). 80% CI from lognormal prediction intervals, LOO-calibrated with T-dependent shrinkage; for an event with two or more past finals, or one moved toward its last final, each side is held to the year-over-year spread of finals. Rolling retraining on completed 2026 tournaments. Automated bias + CI recalibration; inside two weeks the CI is sized around the pickup blend. Walk-in multiplier: post-hoc adjustment using historical standings-to-prereg ratios (150 family-years across 49 families).",
-  "n_completed_in_training": 44,
+  "n_completed_in_training": 45,
   "tournaments": [
-    {
-      "family": "National Chess Congress",
-      "year": 2026,
-      "event_start": "2026-11-27",
-      "event_end": "2026-11-29",
-      "early_bird_deadline": null,
-      "early_bird_fee": null,
-      "regular_fee": 138.0,
-      "onsite_fee": 160.0,
-      "current_count": 679,
-      "gross_count": 679,
-      "withdrawal_count": 24,
-      "days_remaining": 0,
-      "point_estimate": 679,
-      "ci_lower": 679,
-      "ci_upper": 679,
-      "ci_level": 0.8,
-      "historical": [
-        {
-          "year": 2019,
-          "count": 550,
-          "family": "National Chess Congress"
-        },
-        {
-          "year": 2022,
-          "count": 606,
-          "family": "National Chess Congress"
-        },
-        {
-          "year": 2023,
-          "count": 636,
-          "family": "National Chess Congress"
-        },
-        {
-          "year": 2024,
-          "count": 621,
-          "family": "National Chess Congress"
-        },
-        {
-          "year": 2025,
-          "count": 705,
-          "family": "National Chess Congress"
-        }
-      ],
-      "daily_data": [
-        [
-          0,
-          0
-        ],
-        [
-          1,
-          0
-        ],
-        [
-          2,
-          0
-        ],
-        [
-          3,
-          0
-        ],
-        [
-          4,
-          0
-        ],
-        [
-          5,
-          1
-        ],
-        [
-          6,
-          1
-        ],
-        [
-          7,
-          1
-        ],
-        [
-          8,
-          1
-        ],
-        [
-          9,
-          1
-        ],
-        [
-          10,
-          1
-        ],
-        [
-          11,
-          1
-        ],
-        [
-          12,
-          1
-        ],
-        [
-          13,
-          1
-        ],
-        [
-          14,
-          1
-        ],
-        [
-          15,
-          1
-        ],
-        [
-          16,
-          1
-        ],
-        [
-          17,
-          1
-        ],
-        [
-          18,
-          1
-        ],
-        [
-          19,
-          1
-        ],
-        [
-          20,
-          1
-        ],
-        [
-          21,
-          1
-        ],
-        [
-          22,
-          1
-        ],
-        [
-          23,
-          1
-        ],
-        [
-          24,
-          1
-        ],
-        [
-          26,
-          1
-        ],
-        [
-          27,
-          1
-        ],
-        [
-          28,
-          1
-        ],
-        [
-          29,
-          1
-        ],
-        [
-          30,
-          1
-        ],
-        [
-          31,
-          1
-        ],
-        [
-          32,
-          1
-        ],
-        [
-          33,
-          1
-        ],
-        [
-          34,
-          1
-        ],
-        [
-          35,
-          1
-        ],
-        [
-          36,
-          1
-        ],
-        [
-          37,
-          1
-        ],
-        [
-          38,
-          1
-        ],
-        [
-          39,
-          1
-        ],
-        [
-          40,
-          1
-        ],
-        [
-          41,
-          1
-        ],
-        [
-          42,
-          1
-        ],
-        [
-          43,
-          1
-        ],
-        [
-          44,
-          1
-        ],
-        [
-          45,
-          1
-        ],
-        [
-          46,
-          1
-        ],
-        [
-          47,
-          1
-        ],
-        [
-          48,
-          1
-        ],
-        [
-          49,
-          1
-        ],
-        [
-          50,
-          1
-        ],
-        [
-          51,
-          1
-        ],
-        [
-          52,
-          1
-        ],
-        [
-          53,
-          1
-        ],
-        [
-          54,
-          1
-        ],
-        [
-          55,
-          1
-        ],
-        [
-          56,
-          1
-        ],
-        [
-          57,
-          1
-        ],
-        [
-          58,
-          1
-        ],
-        [
-          59,
-          1
-        ],
-        [
-          60,
-          1
-        ],
-        [
-          61,
-          1
-        ],
-        [
-          62,
-          1
-        ],
-        [
-          63,
-          1
-        ],
-        [
-          64,
-          1
-        ],
-        [
-          65,
-          1
-        ],
-        [
-          66,
-          1
-        ],
-        [
-          67,
-          1
-        ],
-        [
-          68,
-          1
-        ],
-        [
-          69,
-          1
-        ],
-        [
-          70,
-          1
-        ],
-        [
-          71,
-          1
-        ],
-        [
-          72,
-          2
-        ],
-        [
-          73,
-          2
-        ],
-        [
-          74,
-          2
-        ],
-        [
-          75,
-          2
-        ],
-        [
-          76,
-          2
-        ],
-        [
-          77,
-          2
-        ],
-        [
-          78,
-          2
-        ],
-        [
-          79,
-          2
-        ],
-        [
-          80,
-          2
-        ],
-        [
-          81,
-          2
-        ],
-        [
-          82,
-          2
-        ],
-        [
-          84,
-          2
-        ],
-        [
-          85,
-          2
-        ],
-        [
-          86,
-          2
-        ],
-        [
-          87,
-          2
-        ],
-        [
-          88,
-          2
-        ],
-        [
-          89,
-          2
-        ],
-        [
-          90,
-          2
-        ],
-        [
-          91,
-          3
-        ],
-        [
-          92,
-          4
-        ],
-        [
-          93,
-          5
-        ],
-        [
-          94,
-          5
-        ],
-        [
-          95,
-          5
-        ],
-        [
-          96,
-          5
-        ],
-        [
-          97,
-          5
-        ],
-        [
-          98,
-          5
-        ],
-        [
-          99,
-          5
-        ],
-        [
-          100,
-          5
-        ],
-        [
-          101,
-          6
-        ],
-        [
-          102,
-          9
-        ],
-        [
-          103,
-          9
-        ],
-        [
-          104,
-          9
-        ],
-        [
-          105,
-          9
-        ],
-        [
-          106,
-          9
-        ],
-        [
-          107,
-          9
-        ],
-        [
-          108,
-          9
-        ],
-        [
-          109,
-          9
-        ],
-        [
-          110,
-          9
-        ],
-        [
-          111,
-          10
-        ],
-        [
-          112,
-          10
-        ],
-        [
-          113,
-          10
-        ],
-        [
-          114,
-          10
-        ],
-        [
-          115,
-          10
-        ],
-        [
-          116,
-          10
-        ],
-        [
-          117,
-          10
-        ],
-        [
-          118,
-          10
-        ],
-        [
-          119,
-          12
-        ],
-        [
-          120,
-          13
-        ],
-        [
-          121,
-          13
-        ],
-        [
-          122,
-          14
-        ],
-        [
-          123,
-          14
-        ],
-        [
-          124,
-          14
-        ],
-        [
-          125,
-          14
-        ],
-        [
-          126,
-          14
-        ],
-        [
-          127,
-          17
-        ],
-        [
-          128,
-          17
-        ],
-        [
-          129,
-          17
-        ],
-        [
-          130,
-          19
-        ],
-        [
-          131,
-          19
-        ],
-        [
-          132,
-          19
-        ],
-        [
-          133,
-          19
-        ],
-        [
-          134,
-          22
-        ],
-        [
-          135,
-          22
-        ],
-        [
-          136,
-          22
-        ],
-        [
-          137,
-          22
-        ],
-        [
-          138,
-          23
-        ],
-        [
-          139,
-          23
-        ],
-        [
-          140,
-          24
-        ],
-        [
-          141,
-          24
-        ],
-        [
-          142,
-          26
-        ],
-        [
-          143,
-          27
-        ],
-        [
-          144,
-          28
-        ],
-        [
-          145,
-          28
-        ],
-        [
-          146,
-          30
-        ],
-        [
-          147,
-          31
-        ],
-        [
-          148,
-          31
-        ],
-        [
-          149,
-          31
-        ],
-        [
-          150,
-          34
-        ],
-        [
-          151,
-          36
-        ],
-        [
-          152,
-          45
-        ],
-        [
-          153,
-          45
-        ],
-        [
-          154,
-          46
-        ],
-        [
-          155,
-          47
-        ],
-        [
-          156,
-          47
-        ],
-        [
-          157,
-          47
-        ],
-        [
-          158,
-          50
-        ],
-        [
-          159,
-          50
-        ],
-        [
-          160,
-          51
-        ],
-        [
-          161,
-          53
-        ],
-        [
-          162,
-          54
-        ],
-        [
-          163,
-          59
-        ],
-        [
-          164,
-          60
-        ],
-        [
-          165,
-          61
-        ],
-        [
-          166,
-          62
-        ],
-        [
-          167,
-          62
-        ],
-        [
-          168,
-          62
-        ],
-        [
-          169,
-          64
-        ],
-        [
-          170,
-          68
-        ],
-        [
-          171,
-          70
-        ],
-        [
-          172,
-          72
-        ],
-        [
-          173,
-          74
-        ],
-        [
-          174,
-          75
-        ],
-        [
-          175,
-          80
-        ],
-        [
-          176,
-          80
-        ],
-        [
-          177,
-          84
-        ],
-        [
-          178,
-          84
-        ],
-        [
-          179,
-          90
-        ],
-        [
-          180,
-          95
-        ],
-        [
-          181,
-          98
-        ],
-        [
-          182,
-          104
-        ],
-        [
-          183,
-          105
-        ],
-        [
-          184,
-          111
-        ],
-        [
-          185,
-          118
-        ],
-        [
-          186,
-          132
-        ],
-        [
-          187,
-          137
-        ],
-        [
-          188,
-          144
-        ],
-        [
-          189,
-          149
-        ],
-        [
-          190,
-          158
-        ],
-        [
-          191,
-          165
-        ],
-        [
-          192,
-          167
-        ],
-        [
-          193,
-          183
-        ],
-        [
-          194,
-          198
-        ],
-        [
-          195,
-          200
-        ],
-        [
-          196,
-          208
-        ],
-        [
-          197,
-          216
-        ],
-        [
-          198,
-          229
-        ],
-        [
-          199,
-          241
-        ],
-        [
-          200,
-          253
-        ],
-        [
-          201,
-          273
-        ],
-        [
-          202,
-          285
-        ],
-        [
-          203,
-          298
-        ],
-        [
-          205,
-          340
-        ],
-        [
-          206,
-          362
-        ],
-        [
-          207,
-          415
-        ],
-        [
-          208,
-          498
-        ],
-        [
-          209,
-          591
-        ],
-        [
-          210,
-          616
-        ],
-        [
-          211,
-          638
-        ],
-        [
-          212,
-          655
-        ],
-        [
-          213,
-          655
-        ]
-      ],
-      "daily_start_date": "2026-04-30",
-      "registration_curve": [
-        {
-          "days_before": 120,
-          "cumulative_pct": 0.006
-        },
-        {
-          "days_before": 90,
-          "cumulative_pct": 0.0136
-        },
-        {
-          "days_before": 75,
-          "cumulative_pct": 0.0326
-        },
-        {
-          "days_before": 60,
-          "cumulative_pct": 0.0474
-        },
-        {
-          "days_before": 42,
-          "cumulative_pct": 0.0809
-        },
-        {
-          "days_before": 28,
-          "cumulative_pct": 0.1459
-        },
-        {
-          "days_before": 21,
-          "cumulative_pct": 0.2113
-        },
-        {
-          "days_before": 14,
-          "cumulative_pct": 0.3164
-        },
-        {
-          "days_before": 7,
-          "cumulative_pct": 0.4717
-        },
-        {
-          "days_before": 3,
-          "cumulative_pct": 0.6898
-        },
-        {
-          "days_before": 1,
-          "cumulative_pct": 0.9631
-        },
-        {
-          "days_before": 0,
-          "cumulative_pct": 1.0
-        }
-      ],
-      "status": "live",
-      "n_historical_editions": 5,
-      "low_confidence": true,
-      "prediction_tier": "roster-pending",
-      "prediction_source": "in_progress_actual",
-      "count_observed_at": "2026-11-29T14:49:59.533946+00:00",
-      "count_cohort_hash": "595afd6add56d77acea7e38f8e0807018ac6c9c1fd47634e65dadcbe8d8e4823",
-      "pace_alert": {
-        "family": "National Chess Congress",
-        "status": "on_pace",
-        "actual": 679,
-        "expected": 618,
-        "deviation_pct": 9.8,
-        "n_years": 4,
-        "message": "Registrations are tracking within normal range vs 4-year at-this-point pace (+10%)"
-      }
-    },
     {
       "family": "North American Open",
       "year": 2026,
@@ -973,10 +15,10 @@
       "early_bird_fee": 245.0,
       "regular_fee": 275.0,
       "onsite_fee": null,
-      "current_count": 556,
-      "gross_count": 556,
+      "current_count": 566,
+      "gross_count": 566,
       "withdrawal_count": 19,
-      "days_remaining": 27,
+      "days_remaining": 26,
       "point_estimate": 1171,
       "ci_lower": 1062,
       "ci_upper": 1291,
@@ -1788,6 +830,10 @@
         [
           197,
           556
+        ],
+        [
+          198,
+          566
         ]
       ],
       "daily_start_date": "2026-05-16",
@@ -1845,7 +891,7 @@
       "prediction_source": "model",
       "prior_year_pace": {
         "year": 2025,
-        "count_at_same_point": 585,
+        "count_at_same_point": 592,
         "final": 1256
       },
       "low_confidence": false,
@@ -1854,9 +900,9 @@
       "shadow_forecasts": [
         {
           "route": "metadata_pace",
-          "point": 1213,
-          "ci_lower": 1138,
-          "ci_upper": 1293
+          "point": 1235,
+          "ci_lower": 1158,
+          "ci_upper": 1316
         },
         {
           "route": "metadata_historical_avg",
@@ -1865,14 +911,14 @@
           "ci_upper": 1199
         }
       ],
-      "count_observed_at": "2026-11-29T14:50:02.995187+00:00",
-      "count_cohort_hash": "598706a94462223b10af3fc8f7f28dd59f534b73d7bec5f63f59a2cf452d0ba0",
+      "count_observed_at": "2026-11-30T09:53:37.099842+00:00",
+      "count_cohort_hash": "7f10b977fa4c8e1b0077504397d13b1d1cb78c88f80e29d92de8ebe8a3fa30c8",
       "pace_alert": {
         "family": "North American Open",
         "status": "on_pace",
-        "actual": 556,
-        "expected": 532,
-        "deviation_pct": 4.6,
+        "actual": 566,
+        "expected": 540,
+        "deviation_pct": 4.8,
         "n_years": 4,
         "message": "Registrations are tracking within normal range vs 4-year at-this-point pace (+5%)"
       }
@@ -1887,12 +933,12 @@
       "early_bird_fee": null,
       "regular_fee": 148.0,
       "onsite_fee": 170.0,
-      "current_count": 36,
-      "gross_count": 36,
+      "current_count": 38,
+      "gross_count": 38,
       "withdrawal_count": 0,
-      "days_remaining": 27,
+      "days_remaining": 26,
       "point_estimate": 364,
-      "ci_lower": 326,
+      "ci_lower": 325,
       "ci_upper": 407,
       "ci_level": 0.8,
       "historical": [
@@ -2285,6 +1331,10 @@
         [
           92,
           36
+        ],
+        [
+          93,
+          38
         ]
       ],
       "daily_start_date": "2026-08-29",
@@ -2342,7 +1392,7 @@
       "prediction_source": "model",
       "prior_year_pace": {
         "year": 2025,
-        "count_at_same_point": 43,
+        "count_at_same_point": 46,
         "final": 389
       },
       "low_confidence": false,
@@ -2351,9 +1401,9 @@
       "shadow_forecasts": [
         {
           "route": "metadata_pace",
-          "point": 336,
-          "ci_lower": 276,
-          "ci_upper": 409
+          "point": 355,
+          "ci_lower": 291,
+          "ci_upper": 432
         },
         {
           "route": "metadata_historical_avg",
@@ -2362,16 +1412,16 @@
           "ci_upper": 404
         }
       ],
-      "count_observed_at": "2026-11-29T14:50:01.706162+00:00",
-      "count_cohort_hash": "8b8b64c306ae10f4c25693e18ea996b070562fce921a4481cd10f2a666cbb2f0",
+      "count_observed_at": "2026-11-30T09:53:35.775306+00:00",
+      "count_cohort_hash": "28048843bb1b44178f7621ba1d726aa586267d8a9121f40b7d80d087f8378dba",
       "pace_alert": {
         "family": "Eastern Open",
         "status": "on_pace",
-        "actual": 36,
-        "expected": 42,
-        "deviation_pct": -15.3,
+        "actual": 38,
+        "expected": 44,
+        "deviation_pct": -13.6,
         "n_years": 4,
-        "message": "Registrations are tracking within normal range vs 4-year at-this-point pace (-15%)"
+        "message": "Registrations are tracking within normal range vs 4-year at-this-point pace (-14%)"
       }
     },
     {
@@ -2387,10 +1437,10 @@
       "current_count": 15,
       "gross_count": 15,
       "withdrawal_count": 0,
-      "days_remaining": 40,
+      "days_remaining": 39,
       "point_estimate": 347,
       "ci_lower": 321,
-      "ci_upper": 376,
+      "ci_upper": 374,
       "ci_level": 0.8,
       "historical": [
         {
@@ -2716,6 +1766,10 @@
         [
           73,
           15
+        ],
+        [
+          74,
+          15
         ]
       ],
       "daily_start_date": "2026-09-17",
@@ -2773,7 +1827,7 @@
       "prediction_source": "model",
       "prior_year_pace": {
         "year": 2026,
-        "count_at_same_point": 24,
+        "count_at_same_point": 25,
         "final": 359
       },
       "low_confidence": false,
@@ -2793,16 +1847,16 @@
           "ci_upper": 387
         }
       ],
-      "count_observed_at": "2026-11-29T14:50:04.126695+00:00",
+      "count_observed_at": "2026-11-30T09:53:38.223998+00:00",
       "count_cohort_hash": "cd44ce282adc54f9ea045494897c5642ad74592348723b723f62e6a2225d70b2",
       "pace_alert": {
         "family": "Boston Chess Congress",
         "status": "below_pace",
         "actual": 15,
-        "expected": 26,
-        "deviation_pct": -42.9,
+        "expected": 27,
+        "deviation_pct": -43.9,
         "n_years": 4,
-        "message": "Registrations are 42.9% below 4-year at-this-point pace"
+        "message": "Registrations are 43.9% below 4-year at-this-point pace"
       }
     },
     {
@@ -2818,10 +1872,10 @@
       "current_count": 18,
       "gross_count": 18,
       "withdrawal_count": 1,
-      "days_remaining": 47,
-      "point_estimate": 553,
-      "ci_lower": 509,
-      "ci_upper": 600,
+      "days_remaining": 46,
+      "point_estimate": 551,
+      "ci_lower": 510,
+      "ci_upper": 596,
       "ci_level": 0.8,
       "historical": [
         {
@@ -3147,6 +2201,10 @@
         [
           73,
           18
+        ],
+        [
+          74,
+          18
         ]
       ],
       "daily_start_date": "2026-09-17",
@@ -3204,7 +2262,7 @@
       "prediction_source": "model",
       "prior_year_pace": {
         "year": 2026,
-        "count_at_same_point": 18,
+        "count_at_same_point": 20,
         "final": 564
       },
       "low_confidence": false,
@@ -3224,16 +2282,16 @@
           "ci_upper": 547
         }
       ],
-      "count_observed_at": "2026-11-29T14:50:06.587000+00:00",
+      "count_observed_at": "2026-11-30T09:53:40.463576+00:00",
       "count_cohort_hash": "c23e0f7ccefd317149778c359013b222f9f443dae7ff20aab0d83e70447d7902",
       "pace_alert": {
         "family": "Liberty Bell Open",
-        "status": "above_pace",
+        "status": "on_pace",
         "actual": 18,
-        "expected": 14,
-        "deviation_pct": 28.6,
+        "expected": 16,
+        "deviation_pct": 16.1,
         "n_years": 4,
-        "message": "Registrations are 28.6% above 4-year at-this-point pace"
+        "message": "Registrations are tracking within normal range vs 4-year at-this-point pace (+16%)"
       }
     },
     {
@@ -3249,10 +2307,10 @@
       "current_count": 8,
       "gross_count": 8,
       "withdrawal_count": 0,
-      "days_remaining": 47,
-      "point_estimate": 371,
-      "ci_lower": 299,
-      "ci_upper": 444,
+      "days_remaining": 46,
+      "point_estimate": 370,
+      "ci_lower": 298,
+      "ci_upper": 443,
       "ci_level": 0.8,
       "historical": [
         {
@@ -3394,6 +2452,10 @@
         [
           27,
           8
+        ],
+        [
+          28,
+          8
         ]
       ],
       "daily_start_date": "2026-11-02",
@@ -3451,7 +2513,7 @@
       "prediction_source": "model",
       "prior_year_pace": {
         "year": 2026,
-        "count_at_same_point": 15,
+        "count_at_same_point": 17,
         "final": 387
       },
       "low_confidence": false,
@@ -3471,16 +2533,16 @@
           "ci_upper": 382
         }
       ],
-      "count_observed_at": "2026-11-29T14:50:05.272284+00:00",
+      "count_observed_at": "2026-11-30T09:53:39.336407+00:00",
       "count_cohort_hash": "aa2aa256cf77359b832ba231cf398855479a7d33ececa0687ff549a0dd439d9d",
       "pace_alert": {
         "family": "Golden State Open",
         "status": "below_pace",
         "actual": 8,
-        "expected": 12,
-        "deviation_pct": -34.7,
+        "expected": 13,
+        "deviation_pct": -38.5,
         "n_years": 4,
-        "message": "Registrations are 34.7% below 4-year at-this-point pace"
+        "message": "Registrations are 38.5% below 4-year at-this-point pace"
       }
     },
     {
@@ -3493,13 +2555,13 @@
       "early_bird_fee": null,
       "regular_fee": 190.0,
       "onsite_fee": 320.0,
-      "current_count": 6,
-      "gross_count": 6,
+      "current_count": 8,
+      "gross_count": 8,
       "withdrawal_count": 0,
-      "days_remaining": 74,
-      "point_estimate": 473,
-      "ci_lower": 381,
-      "ci_upper": 566,
+      "days_remaining": 73,
+      "point_estimate": 476,
+      "ci_lower": 384,
+      "ci_upper": 570,
       "ci_level": 0.8,
       "historical": [
         {
@@ -3769,6 +2831,10 @@
         [
           59,
           6
+        ],
+        [
+          60,
+          8
         ]
       ],
       "daily_start_date": "2026-10-01",
@@ -3826,7 +2892,7 @@
       "prediction_source": "model",
       "prior_year_pace": {
         "year": 2026,
-        "count_at_same_point": 29,
+        "count_at_same_point": 30,
         "final": 492
       },
       "low_confidence": false,
@@ -3836,8 +2902,8 @@
         {
           "route": "metadata_pace",
           "point": 231,
-          "ci_lower": 385,
-          "ci_upper": 492
+          "ci_lower": 231,
+          "ci_upper": 246
         },
         {
           "route": "metadata_historical_avg",
@@ -3846,16 +2912,16 @@
           "ci_upper": 490
         }
       ],
-      "count_observed_at": "2026-11-29T14:50:07.689764+00:00",
-      "count_cohort_hash": "b81af6f8d9be0ee862d17bb6d9e6f8a5e652e9802f22bc00e8e705057b5a4bbb",
+      "count_observed_at": "2026-11-30T09:53:41.585950+00:00",
+      "count_cohort_hash": "2637169330775897230b259826684741de81c3ec18f3dafb5407be7d7142b438",
       "pace_alert": {
         "family": "Southwest Class Championships",
         "status": "below_pace",
-        "actual": 6,
+        "actual": 8,
         "expected": 12,
-        "deviation_pct": -47.8,
+        "deviation_pct": -33.3,
         "n_years": 4,
-        "message": "Registrations are 47.8% below 4-year at-this-point pace"
+        "message": "Registrations are 33.3% below 4-year at-this-point pace"
       }
     },
     {
@@ -3871,10 +2937,10 @@
       "current_count": 2,
       "gross_count": 2,
       "withdrawal_count": 0,
-      "days_remaining": 89,
+      "days_remaining": 88,
       "point_estimate": 220,
       "ci_lower": 177,
-      "ci_upper": 263,
+      "ci_upper": 264,
       "ci_level": 0.8,
       "historical": [
         {
@@ -4195,6 +3261,10 @@
         [
           73,
           2
+        ],
+        [
+          74,
+          2
         ]
       ],
       "daily_start_date": "2026-09-17",
@@ -4272,16 +3342,16 @@
           "ci_upper": 313
         }
       ],
-      "count_observed_at": "2026-11-29T14:50:10.983171+00:00",
+      "count_observed_at": "2026-11-30T09:53:44.941145+00:00",
       "count_cohort_hash": "6b6043e0b944f0c722168690183639b310112a795ecad1ed7013255e14c46be6",
       "pace_alert": {
         "family": "George Washington Open",
         "status": "below_pace",
         "actual": 2,
         "expected": 3,
-        "deviation_pct": -25.0,
+        "deviation_pct": -33.3,
         "n_years": 3,
-        "message": "Registrations are 25.0% below 3-year at-this-point pace"
+        "message": "Registrations are 33.3% below 3-year at-this-point pace"
       }
     },
     {
@@ -4296,7 +3366,7 @@
       "current_count": 0,
       "gross_count": 0,
       "withdrawal_count": 0,
-      "days_remaining": 89,
+      "days_remaining": 88,
       "point_estimate": 18,
       "ci_lower": 12,
       "ci_upper": 25,
@@ -4397,7 +3467,7 @@
       "current_count": 0,
       "gross_count": 0,
       "withdrawal_count": 0,
-      "days_remaining": 89,
+      "days_remaining": 88,
       "point_estimate": 40,
       "ci_lower": 32,
       "ci_upper": 49,
@@ -4521,6 +3591,10 @@
         [
           25,
           0
+        ],
+        [
+          26,
+          0
         ]
       ],
       "daily_start_date": "2026-11-04",
@@ -4579,7 +3653,7 @@
       "low_confidence": true,
       "prediction_tier": "roster-pending",
       "prediction_source": "metadata_historical_avg",
-      "count_observed_at": "2026-11-29T14:50:09.904738+00:00",
+      "count_observed_at": "2026-11-30T09:53:43.830937+00:00",
       "count_cohort_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
@@ -4595,10 +3669,10 @@
       "current_count": 6,
       "gross_count": 6,
       "withdrawal_count": 0,
-      "days_remaining": 90,
-      "point_estimate": 204,
+      "days_remaining": 89,
+      "point_estimate": 203,
       "ci_lower": 164,
-      "ci_upper": 244,
+      "ci_upper": 243,
       "ci_level": 0.8,
       "historical": [
         {
@@ -4708,6 +3782,10 @@
         [
           24,
           6
+        ],
+        [
+          25,
+          6
         ]
       ],
       "daily_start_date": "2026-11-05",
@@ -4785,7 +3863,7 @@
           "ci_upper": 219
         }
       ],
-      "count_observed_at": "2026-11-29T14:50:12.044530+00:00",
+      "count_observed_at": "2026-11-30T09:53:46.087422+00:00",
       "count_cohort_hash": "828f54abb08eb7e163a4746cc5a09e32bcfcaae55ba762635c0576b6028904d1"
     },
     {
@@ -4797,10 +3875,10 @@
       "early_bird_fee": 120.0,
       "regular_fee": 160.0,
       "onsite_fee": 250.0,
-      "current_count": 106,
-      "gross_count": 106,
+      "current_count": 110,
+      "gross_count": 110,
       "withdrawal_count": 1,
-      "days_remaining": 97,
+      "days_remaining": 96,
       "point_estimate": 1505,
       "ci_lower": 1095,
       "ci_upper": 1772,
@@ -4937,6 +4015,10 @@
         [
           25,
           105
+        ],
+        [
+          26,
+          109
         ]
       ],
       "daily_start_date": "2026-11-04",
@@ -4995,16 +4077,16 @@
       "low_confidence": true,
       "prediction_tier": "roster-pending",
       "prediction_source": "metadata_historical_avg",
-      "count_observed_at": "2026-11-29T14:50:13.119037+00:00",
-      "count_cohort_hash": "4151c11525ee6576b2bd22083b32e48d4c5c4ca063521b865fd13c8b3141cd11",
+      "count_observed_at": "2026-11-30T09:53:47.213102+00:00",
+      "count_cohort_hash": "257d78d0c5a3845d86fbab1dc6ae4e3cb178a43c9b79077adbdd54c22cf4566d",
       "pace_alert": {
         "family": "New York State Scholastic Championships Grades K-8",
         "status": "above_pace",
-        "actual": 106,
-        "expected": 80,
-        "deviation_pct": 32.9,
+        "actual": 110,
+        "expected": 82,
+        "deviation_pct": 34.1,
         "n_years": 4,
-        "message": "Registrations are 32.9% above 4-year at-this-point pace"
+        "message": "Registrations are 34.1% above 4-year at-this-point pace"
       }
     },
     {
@@ -5019,7 +4101,7 @@
       "current_count": 1,
       "gross_count": 1,
       "withdrawal_count": 0,
-      "days_remaining": 103,
+      "days_remaining": 102,
       "point_estimate": 348,
       "ci_lower": 285,
       "ci_upper": 405,
@@ -5348,6 +4430,10 @@
         [
           73,
           1
+        ],
+        [
+          74,
+          1
         ]
       ],
       "daily_start_date": "2026-09-17",
@@ -5406,7 +4492,7 @@
       "low_confidence": true,
       "prediction_tier": "roster-pending",
       "prediction_source": "metadata_historical_avg",
-      "count_observed_at": "2026-11-29T14:50:14.203657+00:00",
+      "count_observed_at": "2026-11-30T09:53:48.353767+00:00",
       "count_cohort_hash": "6b6366bf471938cffdfab6f987f3533d2e5a2419fe2cb34b45b15366a496c87c",
       "pace_alert": {
         "family": "Western Class Championships",
@@ -5430,7 +4516,7 @@
       "current_count": 0,
       "gross_count": 0,
       "withdrawal_count": 0,
-      "days_remaining": 110,
+      "days_remaining": 109,
       "point_estimate": 283,
       "ci_lower": 231,
       "ci_upper": 324,
@@ -5759,6 +4845,10 @@
         [
           73,
           0
+        ],
+        [
+          74,
+          0
         ]
       ],
       "daily_start_date": "2026-09-17",
@@ -5817,7 +4907,7 @@
       "low_confidence": true,
       "prediction_tier": "roster-pending",
       "prediction_source": "metadata_historical_avg",
-      "count_observed_at": "2026-11-29T14:50:16.354283+00:00",
+      "count_observed_at": "2026-11-30T09:53:50.577697+00:00",
       "count_cohort_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "pace_alert": {
         "family": "Mid-America Open",
@@ -5841,7 +4931,7 @@
       "current_count": 3,
       "gross_count": 3,
       "withdrawal_count": 0,
-      "days_remaining": 110,
+      "days_remaining": 109,
       "point_estimate": 214,
       "ci_lower": 182,
       "ci_upper": 261,
@@ -6170,6 +5260,10 @@
         [
           73,
           3
+        ],
+        [
+          74,
+          3
         ]
       ],
       "daily_start_date": "2026-09-17",
@@ -6228,7 +5322,7 @@
       "low_confidence": true,
       "prediction_tier": "roster-pending",
       "prediction_source": "metadata_historical_avg",
-      "count_observed_at": "2026-11-29T14:50:15.272311+00:00",
+      "count_observed_at": "2026-11-30T09:53:49.471430+00:00",
       "count_cohort_hash": "5c31a07c805afd2a084f684adf58a26ccc135beece0bf4c309830e48d7810318",
       "pace_alert": {
         "family": "Southern Class Championships",
@@ -6252,7 +5346,7 @@
       "current_count": 1,
       "gross_count": 1,
       "withdrawal_count": 0,
-      "days_remaining": 115,
+      "days_remaining": 114,
       "point_estimate": 465,
       "ci_lower": 419,
       "ci_upper": 523,
@@ -6581,6 +5675,10 @@
         [
           73,
           1
+        ],
+        [
+          74,
+          1
         ]
       ],
       "daily_start_date": "2026-09-17",
@@ -6639,7 +5737,7 @@
       "low_confidence": true,
       "prediction_tier": "roster-pending",
       "prediction_source": "metadata_historical_avg",
-      "count_observed_at": "2026-11-29T14:50:17.449430+00:00",
+      "count_observed_at": "2026-11-30T09:53:51.744975+00:00",
       "count_cohort_hash": "cbd17d1224c895d6894ce5311c2ec82b171acb20ccc82570b18dcc4c7c4d5a7b",
       "pace_alert": {
         "family": "Atlantic City Open",
@@ -6663,7 +5761,7 @@
       "current_count": 1,
       "gross_count": 1,
       "withdrawal_count": 1,
-      "days_remaining": 179,
+      "days_remaining": 178,
       "point_estimate": 903,
       "ci_lower": 851,
       "ci_upper": 952,
@@ -6740,6 +5838,10 @@
         [
           10,
           1
+        ],
+        [
+          11,
+          1
         ]
       ],
       "daily_start_date": "2026-11-19",
@@ -6798,7 +5900,7 @@
       "low_confidence": true,
       "prediction_tier": "roster-pending",
       "prediction_source": "metadata_historical_avg",
-      "count_observed_at": "2026-11-29T14:50:19.659100+00:00",
+      "count_observed_at": "2026-11-30T09:53:53.991857+00:00",
       "count_cohort_hash": "a945de5eb0e534bc083c9184618eb672b55bfec341fcd0013805301ff61d64da",
       "pace_alert": {
         "family": "Chicago Open",
@@ -21155,6 +20257,960 @@
       "total_ci_upper": 95,
       "count_observed_at": null,
       "count_cohort_hash": null
+    },
+    {
+      "family": "National Chess Congress",
+      "year": 2026,
+      "event_start": "2026-11-27",
+      "event_end": "2026-11-29",
+      "early_bird_deadline": null,
+      "early_bird_fee": null,
+      "regular_fee": 138.0,
+      "onsite_fee": 160.0,
+      "current_count": 679,
+      "gross_count": 679,
+      "withdrawal_count": 24,
+      "days_remaining": 0,
+      "point_estimate": 679,
+      "ci_lower": 679,
+      "ci_upper": 679,
+      "ci_level": 0.8,
+      "historical": [
+        {
+          "year": 2019,
+          "count": 550,
+          "family": "National Chess Congress"
+        },
+        {
+          "year": 2022,
+          "count": 606,
+          "family": "National Chess Congress"
+        },
+        {
+          "year": 2023,
+          "count": 636,
+          "family": "National Chess Congress"
+        },
+        {
+          "year": 2024,
+          "count": 621,
+          "family": "National Chess Congress"
+        },
+        {
+          "year": 2025,
+          "count": 705,
+          "family": "National Chess Congress"
+        }
+      ],
+      "daily_data": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          10,
+          1
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          14,
+          1
+        ],
+        [
+          15,
+          1
+        ],
+        [
+          16,
+          1
+        ],
+        [
+          17,
+          1
+        ],
+        [
+          18,
+          1
+        ],
+        [
+          19,
+          1
+        ],
+        [
+          20,
+          1
+        ],
+        [
+          21,
+          1
+        ],
+        [
+          22,
+          1
+        ],
+        [
+          23,
+          1
+        ],
+        [
+          24,
+          1
+        ],
+        [
+          26,
+          1
+        ],
+        [
+          27,
+          1
+        ],
+        [
+          28,
+          1
+        ],
+        [
+          29,
+          1
+        ],
+        [
+          30,
+          1
+        ],
+        [
+          31,
+          1
+        ],
+        [
+          32,
+          1
+        ],
+        [
+          33,
+          1
+        ],
+        [
+          34,
+          1
+        ],
+        [
+          35,
+          1
+        ],
+        [
+          36,
+          1
+        ],
+        [
+          37,
+          1
+        ],
+        [
+          38,
+          1
+        ],
+        [
+          39,
+          1
+        ],
+        [
+          40,
+          1
+        ],
+        [
+          41,
+          1
+        ],
+        [
+          42,
+          1
+        ],
+        [
+          43,
+          1
+        ],
+        [
+          44,
+          1
+        ],
+        [
+          45,
+          1
+        ],
+        [
+          46,
+          1
+        ],
+        [
+          47,
+          1
+        ],
+        [
+          48,
+          1
+        ],
+        [
+          49,
+          1
+        ],
+        [
+          50,
+          1
+        ],
+        [
+          51,
+          1
+        ],
+        [
+          52,
+          1
+        ],
+        [
+          53,
+          1
+        ],
+        [
+          54,
+          1
+        ],
+        [
+          55,
+          1
+        ],
+        [
+          56,
+          1
+        ],
+        [
+          57,
+          1
+        ],
+        [
+          58,
+          1
+        ],
+        [
+          59,
+          1
+        ],
+        [
+          60,
+          1
+        ],
+        [
+          61,
+          1
+        ],
+        [
+          62,
+          1
+        ],
+        [
+          63,
+          1
+        ],
+        [
+          64,
+          1
+        ],
+        [
+          65,
+          1
+        ],
+        [
+          66,
+          1
+        ],
+        [
+          67,
+          1
+        ],
+        [
+          68,
+          1
+        ],
+        [
+          69,
+          1
+        ],
+        [
+          70,
+          1
+        ],
+        [
+          71,
+          1
+        ],
+        [
+          72,
+          2
+        ],
+        [
+          73,
+          2
+        ],
+        [
+          74,
+          2
+        ],
+        [
+          75,
+          2
+        ],
+        [
+          76,
+          2
+        ],
+        [
+          77,
+          2
+        ],
+        [
+          78,
+          2
+        ],
+        [
+          79,
+          2
+        ],
+        [
+          80,
+          2
+        ],
+        [
+          81,
+          2
+        ],
+        [
+          82,
+          2
+        ],
+        [
+          84,
+          2
+        ],
+        [
+          85,
+          2
+        ],
+        [
+          86,
+          2
+        ],
+        [
+          87,
+          2
+        ],
+        [
+          88,
+          2
+        ],
+        [
+          89,
+          2
+        ],
+        [
+          90,
+          2
+        ],
+        [
+          91,
+          3
+        ],
+        [
+          92,
+          4
+        ],
+        [
+          93,
+          5
+        ],
+        [
+          94,
+          5
+        ],
+        [
+          95,
+          5
+        ],
+        [
+          96,
+          5
+        ],
+        [
+          97,
+          5
+        ],
+        [
+          98,
+          5
+        ],
+        [
+          99,
+          5
+        ],
+        [
+          100,
+          5
+        ],
+        [
+          101,
+          6
+        ],
+        [
+          102,
+          9
+        ],
+        [
+          103,
+          9
+        ],
+        [
+          104,
+          9
+        ],
+        [
+          105,
+          9
+        ],
+        [
+          106,
+          9
+        ],
+        [
+          107,
+          9
+        ],
+        [
+          108,
+          9
+        ],
+        [
+          109,
+          9
+        ],
+        [
+          110,
+          9
+        ],
+        [
+          111,
+          10
+        ],
+        [
+          112,
+          10
+        ],
+        [
+          113,
+          10
+        ],
+        [
+          114,
+          10
+        ],
+        [
+          115,
+          10
+        ],
+        [
+          116,
+          10
+        ],
+        [
+          117,
+          10
+        ],
+        [
+          118,
+          10
+        ],
+        [
+          119,
+          12
+        ],
+        [
+          120,
+          13
+        ],
+        [
+          121,
+          13
+        ],
+        [
+          122,
+          14
+        ],
+        [
+          123,
+          14
+        ],
+        [
+          124,
+          14
+        ],
+        [
+          125,
+          14
+        ],
+        [
+          126,
+          14
+        ],
+        [
+          127,
+          17
+        ],
+        [
+          128,
+          17
+        ],
+        [
+          129,
+          17
+        ],
+        [
+          130,
+          19
+        ],
+        [
+          131,
+          19
+        ],
+        [
+          132,
+          19
+        ],
+        [
+          133,
+          19
+        ],
+        [
+          134,
+          22
+        ],
+        [
+          135,
+          22
+        ],
+        [
+          136,
+          22
+        ],
+        [
+          137,
+          22
+        ],
+        [
+          138,
+          23
+        ],
+        [
+          139,
+          23
+        ],
+        [
+          140,
+          24
+        ],
+        [
+          141,
+          24
+        ],
+        [
+          142,
+          26
+        ],
+        [
+          143,
+          27
+        ],
+        [
+          144,
+          28
+        ],
+        [
+          145,
+          28
+        ],
+        [
+          146,
+          30
+        ],
+        [
+          147,
+          31
+        ],
+        [
+          148,
+          31
+        ],
+        [
+          149,
+          31
+        ],
+        [
+          150,
+          34
+        ],
+        [
+          151,
+          36
+        ],
+        [
+          152,
+          45
+        ],
+        [
+          153,
+          45
+        ],
+        [
+          154,
+          46
+        ],
+        [
+          155,
+          47
+        ],
+        [
+          156,
+          47
+        ],
+        [
+          157,
+          47
+        ],
+        [
+          158,
+          50
+        ],
+        [
+          159,
+          50
+        ],
+        [
+          160,
+          51
+        ],
+        [
+          161,
+          53
+        ],
+        [
+          162,
+          54
+        ],
+        [
+          163,
+          59
+        ],
+        [
+          164,
+          60
+        ],
+        [
+          165,
+          61
+        ],
+        [
+          166,
+          62
+        ],
+        [
+          167,
+          62
+        ],
+        [
+          168,
+          62
+        ],
+        [
+          169,
+          64
+        ],
+        [
+          170,
+          68
+        ],
+        [
+          171,
+          70
+        ],
+        [
+          172,
+          72
+        ],
+        [
+          173,
+          74
+        ],
+        [
+          174,
+          75
+        ],
+        [
+          175,
+          80
+        ],
+        [
+          176,
+          80
+        ],
+        [
+          177,
+          84
+        ],
+        [
+          178,
+          84
+        ],
+        [
+          179,
+          90
+        ],
+        [
+          180,
+          95
+        ],
+        [
+          181,
+          98
+        ],
+        [
+          182,
+          104
+        ],
+        [
+          183,
+          105
+        ],
+        [
+          184,
+          111
+        ],
+        [
+          185,
+          118
+        ],
+        [
+          186,
+          132
+        ],
+        [
+          187,
+          137
+        ],
+        [
+          188,
+          144
+        ],
+        [
+          189,
+          149
+        ],
+        [
+          190,
+          158
+        ],
+        [
+          191,
+          165
+        ],
+        [
+          192,
+          167
+        ],
+        [
+          193,
+          183
+        ],
+        [
+          194,
+          198
+        ],
+        [
+          195,
+          200
+        ],
+        [
+          196,
+          208
+        ],
+        [
+          197,
+          216
+        ],
+        [
+          198,
+          229
+        ],
+        [
+          199,
+          241
+        ],
+        [
+          200,
+          253
+        ],
+        [
+          201,
+          273
+        ],
+        [
+          202,
+          285
+        ],
+        [
+          203,
+          298
+        ],
+        [
+          205,
+          340
+        ],
+        [
+          206,
+          362
+        ],
+        [
+          207,
+          415
+        ],
+        [
+          208,
+          498
+        ],
+        [
+          209,
+          591
+        ],
+        [
+          210,
+          616
+        ],
+        [
+          211,
+          638
+        ],
+        [
+          212,
+          655
+        ],
+        [
+          213,
+          655
+        ]
+      ],
+      "daily_start_date": "2026-04-30",
+      "registration_curve": [
+        {
+          "days_before": 120,
+          "cumulative_pct": 0.006
+        },
+        {
+          "days_before": 90,
+          "cumulative_pct": 0.0136
+        },
+        {
+          "days_before": 75,
+          "cumulative_pct": 0.0326
+        },
+        {
+          "days_before": 60,
+          "cumulative_pct": 0.0474
+        },
+        {
+          "days_before": 42,
+          "cumulative_pct": 0.0809
+        },
+        {
+          "days_before": 28,
+          "cumulative_pct": 0.1459
+        },
+        {
+          "days_before": 21,
+          "cumulative_pct": 0.2113
+        },
+        {
+          "days_before": 14,
+          "cumulative_pct": 0.3164
+        },
+        {
+          "days_before": 7,
+          "cumulative_pct": 0.4717
+        },
+        {
+          "days_before": 3,
+          "cumulative_pct": 0.6898
+        },
+        {
+          "days_before": 1,
+          "cumulative_pct": 0.9631
+        },
+        {
+          "days_before": 0,
+          "cumulative_pct": 1.0
+        }
+      ],
+      "status": "complete",
+      "n_historical_editions": 5,
+      "low_confidence": true,
+      "prediction_tier": "roster-pending",
+      "prediction_source": "settled_actual",
+      "walkin_multiplier": 1.047,
+      "walkin_source": "family",
+      "total_estimate": 711,
+      "total_ci_lower": 678,
+      "total_ci_upper": 746,
+      "count_observed_at": "2026-11-29T14:49:59.533946+00:00",
+      "count_cohort_hash": "595afd6add56d77acea7e38f8e0807018ac6c9c1fd47634e65dadcbe8d8e4823"
     },
     {
       "family": "Atlantic Open",
@@ -92169,90 +92225,81 @@
       "count_cohort_hash": null
     }
   ],
-  "last_updated": "2026-11-29 14:50:20",
+  "last_updated": "2026-11-30 09:53:54",
   "is_stale": false,
-  "counts_through": "2026-11-28",
+  "counts_through": "2026-11-29",
   "alerts": [
-    {
-      "family": "National Chess Congress",
-      "status": "on_pace",
-      "actual": 679,
-      "expected": 618,
-      "deviation_pct": 9.8,
-      "n_years": 4,
-      "message": "Registrations are tracking within normal range vs 4-year at-this-point pace (+10%)"
-    },
     {
       "family": "North American Open",
       "status": "on_pace",
-      "actual": 556,
-      "expected": 532,
-      "deviation_pct": 4.6,
+      "actual": 566,
+      "expected": 540,
+      "deviation_pct": 4.8,
       "n_years": 4,
       "message": "Registrations are tracking within normal range vs 4-year at-this-point pace (+5%)"
     },
     {
       "family": "Eastern Open",
       "status": "on_pace",
-      "actual": 36,
-      "expected": 42,
-      "deviation_pct": -15.3,
+      "actual": 38,
+      "expected": 44,
+      "deviation_pct": -13.6,
       "n_years": 4,
-      "message": "Registrations are tracking within normal range vs 4-year at-this-point pace (-15%)"
+      "message": "Registrations are tracking within normal range vs 4-year at-this-point pace (-14%)"
     },
     {
       "family": "Boston Chess Congress",
       "status": "below_pace",
       "actual": 15,
-      "expected": 26,
-      "deviation_pct": -42.9,
+      "expected": 27,
+      "deviation_pct": -43.9,
       "n_years": 4,
-      "message": "Registrations are 42.9% below 4-year at-this-point pace"
+      "message": "Registrations are 43.9% below 4-year at-this-point pace"
     },
     {
       "family": "Liberty Bell Open",
-      "status": "above_pace",
+      "status": "on_pace",
       "actual": 18,
-      "expected": 14,
-      "deviation_pct": 28.6,
+      "expected": 16,
+      "deviation_pct": 16.1,
       "n_years": 4,
-      "message": "Registrations are 28.6% above 4-year at-this-point pace"
+      "message": "Registrations are tracking within normal range vs 4-year at-this-point pace (+16%)"
     },
     {
       "family": "Golden State Open",
       "status": "below_pace",
       "actual": 8,
-      "expected": 12,
-      "deviation_pct": -34.7,
+      "expected": 13,
+      "deviation_pct": -38.5,
       "n_years": 4,
-      "message": "Registrations are 34.7% below 4-year at-this-point pace"
+      "message": "Registrations are 38.5% below 4-year at-this-point pace"
     },
     {
       "family": "Southwest Class Championships",
       "status": "below_pace",
-      "actual": 6,
+      "actual": 8,
       "expected": 12,
-      "deviation_pct": -47.8,
+      "deviation_pct": -33.3,
       "n_years": 4,
-      "message": "Registrations are 47.8% below 4-year at-this-point pace"
+      "message": "Registrations are 33.3% below 4-year at-this-point pace"
     },
     {
       "family": "George Washington Open",
       "status": "below_pace",
       "actual": 2,
       "expected": 3,
-      "deviation_pct": -25.0,
+      "deviation_pct": -33.3,
       "n_years": 3,
-      "message": "Registrations are 25.0% below 3-year at-this-point pace"
+      "message": "Registrations are 33.3% below 3-year at-this-point pace"
     },
     {
       "family": "New York State Scholastic Championships Grades K-8",
       "status": "above_pace",
-      "actual": 106,
-      "expected": 80,
-      "deviation_pct": 32.9,
+      "actual": 110,
+      "expected": 82,
+      "deviation_pct": 34.1,
       "n_years": 4,
-      "message": "Registrations are 32.9% above 4-year at-this-point pace"
+      "message": "Registrations are 34.1% above 4-year at-this-point pace"
     },
     {
       "family": "Western Class Championships",

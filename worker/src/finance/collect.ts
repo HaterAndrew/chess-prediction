@@ -17,7 +17,7 @@ export interface FinanceEnv {
   CHESS_ACTION_COOKIE?: string;
 }
 
-const SOURCE_POLICY_VERSION = 3;
+const SOURCE_POLICY_VERSION = 4;
 const DAY = 86_400_000;
 const SOURCE_ERRORS = new Set([
   "source_login_expired", "source_login_failed", "source_session_invalid", "source_network_failed",
@@ -111,8 +111,13 @@ export async function collectBatch(env: FinanceEnv, cards: ReceiptCard[], now = 
       && ["public_registration_schema_changed", "public_registration_unavailable", "unreconciled_payment_status", "invoice_schema_changed", "receipt_reconciliation_failed", "unmapped_tournament", "report_edition_mismatch"].includes(lastAttempt.reason ?? "");
     const repairCohort = !!previous && previous.source_policy_version !== SOURCE_POLICY_VERSION
       && previous.cohort.length !== previous.registration_count && !!card.count_cohort_hash && !!card.count_observed_at;
+    const lastAttemptAt = Date.parse(lastAttempt.attempted_at ?? "");
+    // A busy event can change during an otherwise valid read. Discard that
+    // batch and try a fresh read later, within the normal rotation and budgets.
+    const retryChangedSource = card.status === "live" && lastAttempt.reason === "source_changed_during_read"
+      && now - lastAttemptAt >= 6 * 3_600_000;
     if (lastAttempt.ok === false && !lastAttempt.resume && !repairedCalendar && !repairedPolicy
-        && Date.parse(lastAttempt.attempted_at ?? "") >= midnight) continue;
+        && !retryChangedSource && lastAttemptAt >= midnight) continue;
     const due = card.status === "live" || recent ? midnight : now - 7 * DAY;
     if (!previous || repairCohort || lastAttempt.ok === false || Date.parse(previous.source_as_of) < due
         || Date.parse(card.count_observed_at ?? "") > Date.parse(previous.source_as_of)) {

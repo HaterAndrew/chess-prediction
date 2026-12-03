@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02 22:45:20",
+  "generated": "2026-12-03 22:36:02",
   "count": 1,
   "total_occurrences": 1,
   "warnings": [
@@ -7,7 +7,7 @@
       "step": "Scan prediction data health (data_health.py)",
       "text": "data-health: 1 MEDIUM finding(s) \u2014 see output/data_health.json",
       "count": 1,
-      "generated": "2026-12-02 22:45:20"
+      "generated": "2026-12-03 22:36:02"
     }
   ]
 }

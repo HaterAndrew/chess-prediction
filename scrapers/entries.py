@@ -374,9 +374,10 @@ def _parse_index(html, first_season=None):
     for match in _INDEX_PATTERN.finditer(html):
         rel_url, name, start_date, end_date, state, count = match.groups()
         start = datetime.strptime(start_date.strip(), '%b %d, %Y')
-        _family, year = split_edition_name(name)
+        family, year = split_edition_name(name)
         if year is None:
             year = start.year
+            name = f"{year} {family}"
         if year < first_season:
             continue
         full_url = f'https://www.chessaction.com/{rel_url}'.replace('&amp;', '&')
@@ -535,8 +536,24 @@ def update_csv(tournaments):
     """
     existing = load_existing_csv()
 
-    # Index existing rows by (date, tournament_name)
-    index = {(r['date'], r['tournament_name']): r for r in existing}
+    # Older scrapes discarded the year when the source title omitted it.
+    # A matching title and tournament URL identify the same source edition.
+    edition_names = {}
+    for tournament in tournaments:
+        family, year = split_edition_name(tournament['name'])
+        if year is not None:
+            source = (family, tournament['url'])
+            if edition_names.setdefault(source, tournament['name']) != tournament['name']:
+                raise ValueError(f"Conflicting edition names for {source}")
+
+    index = {}
+    for row in existing:
+        source = (row['tournament_name'], row['url'])
+        row['tournament_name'] = edition_names.get(source, row['tournament_name'])
+        key = (row['date'], row['tournament_name'])
+        if key in index and row != index[key]:
+            raise ValueError(f"Conflicting scrape observations for {key}")
+        index[key] = row
 
     # Upsert today's data
     for t in tournaments:

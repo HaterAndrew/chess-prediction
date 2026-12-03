@@ -83,6 +83,31 @@ def test_parse_index_reads_the_year_from_the_dates_when_the_name_has_none():
     assert [t["year"] for t in got] == [2027]
 
 
+def test_yearless_card_repairs_only_its_own_scrape_history(tmp_path, monkeypatch):
+    from pipeline.receipt_metadata import attach_receipt_observations
+
+    monkeypatch.setattr(entries, "CSV_PATH", str(tmp_path / "scrape.csv"))
+    monkeypatch.setattr(entries, "OUTPUT_DIR", str(tmp_path))
+    monkeypatch.setattr(entries, "TODAY", "2026-12-02")
+    family = "Saratoga Tournament Of-The-Ages Open"
+    html = _card(family, "Feb 26, 2027", "Feb 28, 2027", "New York", 2)
+    card, = entries._parse_index(html, first_season=2026)
+    card.update(count_observed_at="2026-12-02T22:45:00+00:00", count_cohort_hash="a" * 64)
+    old = dict(date="2026-12-01", tournament_name=family, entry_count="1", url=card["url"])
+    entries.save_csv([old, dict(old, date="2025-12-01", url="another-edition")])
+
+    entries.update_csv([card])
+    rows = entries.update_csv([card])
+    assert [(r["date"], r["tournament_name"], r["entry_count"]) for r in rows] == [
+        ("2025-12-01", family, "1"),
+        ("2026-12-01", "2027 " + family, "1"),
+        ("2026-12-02", "2027 " + family, "2"),
+    ]
+    data = {"tournaments": [dict(family=family, year=2027, current_count=2)]}
+    attach_receipt_observations(data, entries.CSV_PATH)
+    assert data["tournaments"][0]["count_cohort_hash"] == card["count_cohort_hash"]
+
+
 # ── entry-list URL ───────────────────────────────────────────────────────
 
 def test_entry_list_url_uses_the_editions_own_year():

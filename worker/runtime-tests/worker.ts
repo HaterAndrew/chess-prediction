@@ -99,19 +99,21 @@ export default {
         historyPresent: store.has("history:pooled"), snapshotPresent: store.has("receipts:Example%20Open:2026") });
     }
     if (new URL(request.url).pathname === "/source-policy-retry") {
+      const { reason = "public_registration_schema_changed", firstAt = "2026-11-09T02:30:00Z",
+        secondAt = "2026-11-09T03:00:00Z" } = await request.json() as { reason?: string; firstAt?: string; secondAt?: string };
       const store = new Map<string,string>();
       const statusKey = "event_status:Example%20Open:2026";
-      store.set(statusKey, JSON.stringify({ attempted_at: "2026-11-09T01:00:00.000Z", ok: false, reason: "public_registration_schema_changed" }));
+      store.set(statusKey, JSON.stringify({ attempted_at: "2026-11-09T01:00:00.000Z", ok: false, reason, source_policy_version: 3 }));
       const kv = { get: async (key: string) => store.get(key) ?? null,
         put: async (key: string, value: string) => { store.set(key, value); } } as unknown as KVNamespace;
       let attempts = 0;
       const client = () => { const c = new ChessActionClient();
         c.resume = async () => "<select id='tournments'><option value='123'>2026 Example Open</option></select>";
-        c.request = async () => { attempts++; throw new Error("public_registration_schema_changed"); };
+        c.request = async () => { attempts++; throw new Error(reason); };
         return c; };
       const cards:ReceiptCard[]=[{ family: "Example Open",year:2026,status:"live",current_count:1,event_start:"2026-11-14" }];
-      const first=await collectBatch({FINANCE_KV:kv,CHESS_ACTION_COOKIE:"synthetic"},cards,Date.parse("2026-11-09T02:30:00Z"),client());
-      const second=await collectBatch({FINANCE_KV:kv,CHESS_ACTION_COOKIE:"synthetic"},cards,Date.parse("2026-11-09T03:00:00Z"),client());
+      const first=await collectBatch({FINANCE_KV:kv,CHESS_ACTION_COOKIE:"synthetic"},cards,Date.parse(firstAt),client());
+      const second=await collectBatch({FINANCE_KV:kv,CHESS_ACTION_COOKIE:"synthetic"},cards,Date.parse(secondAt),client());
       return Response.json({first,second,attempts});
     }
     if (new URL(request.url).pathname === "/budget-priority") {

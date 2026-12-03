@@ -15,6 +15,7 @@ export async function parsePublicRegistrations(html: string): Promise<PublicRegi
   const rows: Array<PublicRegistration & { name: string; unrated: boolean }> = [];
   let headerVerified = false;
   const expected = ["player's name", "player's name", "fide id", "fide rating", "uscf id", "uscf rating", "state", "section", "schedule", "bye(s)"];
+  const withoutState = expected.filter(header => header !== "state");
   const scholastic = [...expected.slice(0, 8), "team code", "school", "grade", "bye(s)"];
   const clean = (v: string) => v.replace(/\s+/g, " ").trim().toLowerCase();
   const rewriter = new HTMLRewriter().on("table", {
@@ -30,7 +31,7 @@ export async function parsePublicRegistrations(html: string): Promise<PublicRegi
       el.onEndTag(() => {
         if (stack.pop() !== row) throw new Error("public_registration_schema_changed");
         const headers = row.cells.filter(c => c.tag === "th").map(c => clean(c.text));
-        const layout = [expected, scholastic].find(candidate => headers.length === candidate.length && headers.every((v, i) => v === candidate[i]));
+        const layout = [expected, withoutState, scholastic].find(candidate => headers.length === candidate.length && headers.every((v, i) => v === candidate[i]));
         if (headers.length && row.layout) row.layout.expectedCells = layout?.length ?? 0;
         if (layout) headerVerified = true;
         if (!row.id) return;

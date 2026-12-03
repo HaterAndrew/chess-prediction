@@ -327,6 +327,9 @@ describe("native Worker source boundaries", () => {
     const headers = ["Player's Name", "Player's Name", "FIDE ID", "FIDE Rating", "USCF ID", "USCF Rating", "State", "Section", "Schedule", "Bye(s)"];
     const html = `<table><tr>${headers.map(h => `<th>${h}</th>`).join("")}</tr><tr><td><span id="#bname_101">Synthetic, Player</span></td><td><span id="#bname_101">Player Synthetic</span></td><td>1234567 [USA]</td><td>1000</td><td>12345678</td><td>1000</td><td>CA</td><td>Open</td><td>3 Day</td><td></td></tr></table>`;
     expect((await invoke("/public-cohort", { html })).body).toEqual([{ id: "101", uscf: "12345678", fide: "1234567" }]);
+    const noState = html.replace("<th>State</th>", "").replace("<td>CA</td>", "");
+    expect((await invoke("/public-cohort", { html: noState })).body).toEqual([{ id: "101", uscf: "12345678", fide: "1234567" }]);
+    expect((await invoke("/public-cohort", { html: noState.replace("Section", "Unknown") })).body.error).toBe("public_registration_schema_changed");
     expect((await invoke("/public-cohort", { html: html.replace("USCF ID", "Unknown") })).body.error).toBe("public_registration_schema_changed");
   });
   it("reads the scholastic team/school/grade layout without accepting unknown columns", async () => {
@@ -381,6 +384,13 @@ describe("native Worker source boundaries", () => {
   });
   it("retries repaired source-policy failures once without disabling daily backoff", async () => {
     expect((await invoke("/source-policy-retry", {})).body).toEqual({first:{collected:0,failed:1},second:{collected:0,failed:0},attempts:1});
+  });
+  it("retries a changing live source after six hours while retaining the failed status", async () => {
+    const changed = { reason: "source_changed_during_read", firstAt: "2026-11-09T07:00:00Z", secondAt: "2026-11-09T07:20:00Z" };
+    const result = await invoke("/source-policy-retry", changed);
+    expect(result.body).toEqual({ first: { collected: 0, failed: 1 }, second: { collected: 0, failed: 0 }, attempts: 1 });
+    const early = await invoke("/source-policy-retry", { ...changed, firstAt: "2026-11-09T06:59:59Z", secondAt: "2026-11-09T07:00:00Z" });
+    expect(early.body).toEqual({ first: { collected: 0, failed: 0 }, second: { collected: 0, failed: 1 }, attempts: 1 });
   });
   it("recovers unavailable live reports before older healthy daily refreshes", async () => {
     for (const kind of ["missing", "resume", "cohort"]) {

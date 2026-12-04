@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-03",
-  "generated_time": "2026-12-03T17:36:30.065007-05:00",
+  "generated": "2026-12-04",
+  "generated_time": "2026-12-03T21:01:19.325738-05:00",
   "model": "N5v4_Final",
   "model_description": "Ensemble model (N5v4): historical ratio (harmonic mean) + per-family pooled Huber regression (final ~ count_at_T + T). T anchored to event_start. T-dependent weights (ratio: 0.80 at T<=3, 0.55 at T<=7, 0.30 at T<=28, 0.15 at T>28). Beyond T-14 the point estimate is blended toward the family's most recent final count (0.40 at T<=28, 0.60 beyond), which measures better than the ensemble alone at those lead times. From T-14 in, it is averaged in log space, half and half, with the pickup forecast: the current count plus the entries last year's edition took after the same point. An event whose past finals have no registration curve moves toward its last final in log space instead (weight 1.0 beyond T-28, down to 0.3 at T-1), and one with no past final toward the spread of first-edition finals (beyond T-42, fully from T-60). 80% CI from lognormal prediction intervals, LOO-calibrated with T-dependent shrinkage; for an event with two or more past finals, or one moved toward its last final, each side is held to the year-over-year spread of finals. Rolling retraining on completed 2026 tournaments. Automated bias + CI recalibration; inside two weeks the CI is sized around the pickup blend. Walk-in multiplier: post-hoc adjustment using historical standings-to-prereg ratios (151 family-years across 49 families).",
   "n_completed_in_training": 45,
@@ -15,13 +15,13 @@
       "early_bird_fee": 245.0,
       "regular_fee": 275.0,
       "onsite_fee": null,
-      "current_count": 628,
-      "gross_count": 628,
+      "current_count": 631,
+      "gross_count": 631,
       "withdrawal_count": 20,
-      "days_remaining": 23,
-      "point_estimate": 1182,
-      "ci_lower": 1070,
-      "ci_upper": 1306,
+      "days_remaining": 22,
+      "point_estimate": 1178,
+      "ci_lower": 1066,
+      "ci_upper": 1302,
       "ci_level": 0.8,
       "historical": [
         {
@@ -846,6 +846,10 @@
         [
           201,
           628
+        ],
+        [
+          202,
+          631
         ]
       ],
       "daily_start_date": "2026-05-16",
@@ -903,7 +907,7 @@
       "prediction_source": "model",
       "prior_year_pace": {
         "year": 2025,
-        "count_at_same_point": 641,
+        "count_at_same_point": 655,
         "final": 1256
       },
       "low_confidence": false,
@@ -912,9 +916,9 @@
       "shadow_forecasts": [
         {
           "route": "metadata_pace",
-          "point": 1370,
-          "ci_lower": 1285,
-          "ci_upper": 1461
+          "point": 1377,
+          "ci_lower": 1291,
+          "ci_upper": 1468
         },
         {
           "route": "metadata_historical_avg",
@@ -923,16 +927,16 @@
           "ci_upper": 1199
         }
       ],
-      "count_observed_at": "2026-12-03T22:35:45.736868+00:00",
-      "count_cohort_hash": "dd7e20620bc0322147c706bdeab2e1bbc764630f083fd9caa6c6df7cc3003e3f",
+      "count_observed_at": "2026-12-04T02:00:33.581925+00:00",
+      "count_cohort_hash": "a5a2c6d7965d4360c30e4e1ef965aa47a1282e639217e5130b0b4fbe96ee6648",
       "pace_alert": {
         "family": "North American Open",
         "status": "on_pace",
-        "actual": 628,
-        "expected": 579,
-        "deviation_pct": 8.5,
+        "actual": 631,
+        "expected": 593,
+        "deviation_pct": 6.5,
         "n_years": 4,
-        "message": "Registrations are tracking within normal range vs 4-year at-this-point pace (+8%)"
+        "message": "Registrations are tracking within normal range vs 4-year at-this-point pace (+6%)"
       }
     },
     {
@@ -945,13 +949,13 @@
       "early_bird_fee": null,
       "regular_fee": 148.0,
       "onsite_fee": 170.0,
-      "current_count": 48,
-      "gross_count": 48,
+      "current_count": 49,
+      "gross_count": 49,
       "withdrawal_count": 0,
-      "days_remaining": 23,
-      "point_estimate": 367,
-      "ci_lower": 327,
-      "ci_upper": 413,
+      "days_remaining": 22,
+      "point_estimate": 365,
+      "ci_lower": 325,
+      "ci_upper": 411,
       "ci_level": 0.8,
       "historical": [
         {
@@ -1359,6 +1363,10 @@
         [
           96,
           48
+        ],
+        [
+          97,
+          49
         ]
       ],
       "daily_start_date": "2026-08-29",
@@ -1416,7 +1424,7 @@
       "prediction_source": "model",
       "prior_year_pace": {
         "year": 2025,
-        "count_at_same_point": 56,
+        "count_at_same_point": 59,
         "final": 389
       },
       "low_confidence": false,
@@ -1425,9 +1433,9 @@
       "shadow_forecasts": [
         {
           "route": "metadata_pace",
-          "point": 448,
-          "ci_lower": 367,
-          "ci_upper": 546
+          "point": 457,
+          "ci_lower": 375,
+          "ci_upper": 557
         },
         {
           "route": "metadata_historical_avg",
@@ -1436,16 +1444,16 @@
           "ci_upper": 404
         }
       ],
-      "count_observed_at": "2026-12-03T22:35:43.995306+00:00",
-      "count_cohort_hash": "70f3c3121b0729b3d7050a2f0c708a5fd27c1d42b14e642accecae18f641f72b",
+      "count_observed_at": "2026-12-04T02:00:32.273429+00:00",
+      "count_cohort_hash": "ba9b33c8c4d5bd5eb2233ca53567be5b03d2f8528bdb1799ad8bd83737d1d181",
       "pace_alert": {
         "family": "Eastern Open",
         "status": "on_pace",
-        "actual": 48,
-        "expected": 53,
-        "deviation_pct": -9.9,
+        "actual": 49,
+        "expected": 58,
+        "deviation_pct": -15.2,
         "n_years": 4,
-        "message": "Registrations are tracking within normal range vs 4-year at-this-point pace (-10%)"
+        "message": "Registrations are tracking within normal range vs 4-year at-this-point pace (-15%)"
       }
     },
     {
@@ -1461,10 +1469,10 @@
       "current_count": 19,
       "gross_count": 19,
       "withdrawal_count": 0,
-      "days_remaining": 36,
-      "point_estimate": 347,
-      "ci_lower": 324,
-      "ci_upper": 372,
+      "days_remaining": 35,
+      "point_estimate": 346,
+      "ci_lower": 307,
+      "ci_upper": 391,
       "ci_level": 0.8,
       "historical": [
         {
@@ -1806,6 +1814,10 @@
         [
           77,
           19
+        ],
+        [
+          78,
+          19
         ]
       ],
       "daily_start_date": "2026-09-17",
@@ -1863,7 +1875,7 @@
       "prediction_source": "model",
       "prior_year_pace": {
         "year": 2026,
-        "count_at_same_point": 28,
+        "count_at_same_point": 31,
         "final": 359
       },
       "low_confidence": false,
@@ -1872,9 +1884,9 @@
       "shadow_forecasts": [
         {
           "route": "metadata_pace",
-          "point": 305,
-          "ci_lower": 200,
-          "ci_upper": 464
+          "point": 162,
+          "ci_lower": 162,
+          "ci_upper": 190
         },
         {
           "route": "metadata_historical_avg",
@@ -1883,16 +1895,16 @@
           "ci_upper": 387
         }
       ],
-      "count_observed_at": "2026-12-03T22:35:46.851837+00:00",
+      "count_observed_at": "2026-12-04T02:00:34.766305+00:00",
       "count_cohort_hash": "b819ca723e143944c15a6771acf514d2fbf124c8eb8e9c31d92cbecffaf70e1b",
       "pace_alert": {
         "family": "Boston Chess Congress",
         "status": "below_pace",
         "actual": 19,
-        "expected": 33,
-        "deviation_pct": -42.0,
+        "expected": 34,
+        "deviation_pct": -44.1,
         "n_years": 4,
-        "message": "Registrations are 42.0% below 4-year at-this-point pace"
+        "message": "Registrations are 44.1% below 4-year at-this-point pace"
       }
     },
     {
@@ -1908,10 +1920,10 @@
       "current_count": 22,
       "gross_count": 22,
       "withdrawal_count": 1,
-      "days_remaining": 43,
-      "point_estimate": 552,
-      "ci_lower": 514,
-      "ci_upper": 592,
+      "days_remaining": 42,
+      "point_estimate": 550,
+      "ci_lower": 513,
+      "ci_upper": 589,
       "ci_level": 0.8,
       "historical": [
         {
@@ -2253,6 +2265,10 @@
         [
           77,
           22
+        ],
+        [
+          78,
+          22
         ]
       ],
       "daily_start_date": "2026-09-17",
@@ -2310,7 +2326,7 @@
       "prediction_source": "model",
       "prior_year_pace": {
         "year": 2026,
-        "count_at_same_point": 25,
+        "count_at_same_point": 27,
         "final": 564
       },
       "low_confidence": false,
@@ -2330,16 +2346,16 @@
           "ci_upper": 547
         }
       ],
-      "count_observed_at": "2026-12-03T22:35:49.109097+00:00",
+      "count_observed_at": "2026-12-04T02:00:37.068707+00:00",
       "count_cohort_hash": "6f67da403f8dfafb4b7bca226165b863dad6a21a0c53ade5ddf6f0cc22970b95",
       "pace_alert": {
         "family": "Liberty Bell Open",
         "status": "on_pace",
         "actual": 22,
-        "expected": 20,
-        "deviation_pct": 8.6,
+        "expected": 21,
+        "deviation_pct": 4.8,
         "n_years": 4,
-        "message": "Registrations are tracking within normal range vs 4-year at-this-point pace (+9%)"
+        "message": "Registrations are tracking within normal range vs 4-year at-this-point pace (+5%)"
       }
     },
     {
@@ -2355,10 +2371,10 @@
       "current_count": 11,
       "gross_count": 11,
       "withdrawal_count": 0,
-      "days_remaining": 43,
-      "point_estimate": 369,
-      "ci_lower": 298,
-      "ci_upper": 442,
+      "days_remaining": 42,
+      "point_estimate": 368,
+      "ci_lower": 297,
+      "ci_upper": 441,
       "ci_level": 0.8,
       "historical": [
         {
@@ -2516,6 +2532,10 @@
         [
           31,
           11
+        ],
+        [
+          32,
+          11
         ]
       ],
       "daily_start_date": "2026-11-02",
@@ -2573,7 +2593,7 @@
       "prediction_source": "model",
       "prior_year_pace": {
         "year": 2026,
-        "count_at_same_point": 19,
+        "count_at_same_point": 21,
         "final": 387
       },
       "low_confidence": false,
@@ -2593,16 +2613,16 @@
           "ci_upper": 382
         }
       ],
-      "count_observed_at": "2026-12-03T22:35:48.008407+00:00",
+      "count_observed_at": "2026-12-04T02:00:35.909543+00:00",
       "count_cohort_hash": "db208b5b85cc7dc19c07f1e2e03d23c4b6328550a0a68586f84643921342c18b",
       "pace_alert": {
         "family": "Golden State Open",
         "status": "below_pace",
         "actual": 11,
-        "expected": 16,
-        "deviation_pct": -32.3,
+        "expected": 17,
+        "deviation_pct": -36.2,
         "n_years": 4,
-        "message": "Registrations are 32.3% below 4-year at-this-point pace"
+        "message": "Registrations are 36.2% below 4-year at-this-point pace"
       }
     },
     {
@@ -2618,10 +2638,10 @@
       "current_count": 13,
       "gross_count": 13,
       "withdrawal_count": 0,
-      "days_remaining": 70,
-      "point_estimate": 477,
-      "ci_lower": 385,
-      "ci_upper": 571,
+      "days_remaining": 69,
+      "point_estimate": 476,
+      "ci_lower": 384,
+      "ci_upper": 570,
       "ci_level": 0.8,
       "historical": [
         {
@@ -2907,6 +2927,10 @@
         [
           63,
           13
+        ],
+        [
+          64,
+          13
         ]
       ],
       "daily_start_date": "2026-10-01",
@@ -2984,16 +3008,16 @@
           "ci_upper": 490
         }
       ],
-      "count_observed_at": "2026-12-03T22:35:50.233925+00:00",
+      "count_observed_at": "2026-12-04T02:00:38.217835+00:00",
       "count_cohort_hash": "41cba783b206121b8c35c392d50009becc13d03d014cd97ceb064491a6cf0820",
       "pace_alert": {
         "family": "Southwest Class Championships",
         "status": "on_pace",
         "actual": 13,
-        "expected": 14,
-        "deviation_pct": -8.8,
+        "expected": 15,
+        "deviation_pct": -11.9,
         "n_years": 4,
-        "message": "Registrations are tracking within normal range vs 4-year at-this-point pace (-9%)"
+        "message": "Registrations are tracking within normal range vs 4-year at-this-point pace (-12%)"
       }
     },
     {
@@ -3009,7 +3033,7 @@
       "current_count": 2,
       "gross_count": 2,
       "withdrawal_count": 0,
-      "days_remaining": 85,
+      "days_remaining": 84,
       "point_estimate": 218,
       "ci_lower": 176,
       "ci_upper": 261,
@@ -3349,6 +3373,10 @@
         [
           77,
           2
+        ],
+        [
+          78,
+          2
         ]
       ],
       "daily_start_date": "2026-09-17",
@@ -3406,7 +3434,7 @@
       "prediction_source": "model",
       "prior_year_pace": {
         "year": 2026,
-        "count_at_same_point": 3,
+        "count_at_same_point": 5,
         "final": 209
       },
       "low_confidence": false,
@@ -3426,7 +3454,7 @@
           "ci_upper": 313
         }
       ],
-      "count_observed_at": "2026-12-03T22:35:53.542570+00:00",
+      "count_observed_at": "2026-12-04T02:00:41.812945+00:00",
       "count_cohort_hash": "6b6043e0b944f0c722168690183639b310112a795ecad1ed7013255e14c46be6",
       "pace_alert": {
         "family": "George Washington Open",
@@ -3450,7 +3478,7 @@
       "current_count": 2,
       "gross_count": 2,
       "withdrawal_count": 0,
-      "days_remaining": 85,
+      "days_remaining": 84,
       "point_estimate": 18,
       "ci_lower": 12,
       "ci_upper": 25,
@@ -3590,6 +3618,10 @@
         [
           29,
           2
+        ],
+        [
+          30,
+          2
         ]
       ],
       "daily_start_date": "2026-11-04",
@@ -3648,7 +3680,7 @@
       "low_confidence": true,
       "prediction_tier": "roster-pending",
       "prediction_source": "metadata_historical_avg",
-      "count_observed_at": "2026-12-03T22:35:51.335869+00:00",
+      "count_observed_at": "2026-12-04T02:00:39.393931+00:00",
       "count_cohort_hash": "b54acafbf06174f87d0378ce08623b353f5f64104325940ece75d4d706c2a7f0"
     },
     {
@@ -3663,7 +3695,7 @@
       "current_count": 0,
       "gross_count": 0,
       "withdrawal_count": 0,
-      "days_remaining": 85,
+      "days_remaining": 84,
       "point_estimate": 40,
       "ci_lower": 32,
       "ci_upper": 49,
@@ -3803,6 +3835,10 @@
         [
           29,
           0
+        ],
+        [
+          30,
+          0
         ]
       ],
       "daily_start_date": "2026-11-04",
@@ -3861,7 +3897,7 @@
       "low_confidence": true,
       "prediction_tier": "roster-pending",
       "prediction_source": "metadata_historical_avg",
-      "count_observed_at": "2026-12-03T22:35:52.433872+00:00",
+      "count_observed_at": "2026-12-04T02:00:40.689070+00:00",
       "count_cohort_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
@@ -3874,13 +3910,13 @@
       "early_bird_fee": 126.0,
       "regular_fee": 146.0,
       "onsite_fee": null,
-      "current_count": 6,
-      "gross_count": 6,
-      "withdrawal_count": 0,
-      "days_remaining": 86,
-      "point_estimate": 203,
-      "ci_lower": 164,
-      "ci_upper": 243,
+      "current_count": 7,
+      "gross_count": 7,
+      "withdrawal_count": 1,
+      "days_remaining": 85,
+      "point_estimate": 202,
+      "ci_lower": 163,
+      "ci_upper": 242,
       "ci_level": 0.8,
       "historical": [
         {
@@ -4006,6 +4042,10 @@
         [
           28,
           6
+        ],
+        [
+          29,
+          7
         ]
       ],
       "daily_start_date": "2026-11-05",
@@ -4063,7 +4103,7 @@
       "prediction_source": "model",
       "prior_year_pace": {
         "year": 2026,
-        "count_at_same_point": 4,
+        "count_at_same_point": 5,
         "final": 198
       },
       "low_confidence": true,
@@ -4073,7 +4113,7 @@
         {
           "route": "metadata_pace",
           "point": 328,
-          "ci_lower": 189,
+          "ci_lower": 220,
           "ci_upper": 328
         },
         {
@@ -4083,8 +4123,8 @@
           "ci_upper": 219
         }
       ],
-      "count_observed_at": "2026-12-03T22:35:54.631843+00:00",
-      "count_cohort_hash": "828f54abb08eb7e163a4746cc5a09e32bcfcaae55ba762635c0576b6028904d1"
+      "count_observed_at": null,
+      "count_cohort_hash": null
     },
     {
       "family": "New York State Scholastic Championships Grades K-8",
@@ -4098,7 +4138,7 @@
       "current_count": 130,
       "gross_count": 130,
       "withdrawal_count": 1,
-      "days_remaining": 93,
+      "days_remaining": 92,
       "point_estimate": 1505,
       "ci_lower": 1095,
       "ci_upper": 1772,
@@ -4251,6 +4291,10 @@
         [
           29,
           129
+        ],
+        [
+          30,
+          129
         ]
       ],
       "daily_start_date": "2026-11-04",
@@ -4309,16 +4353,16 @@
       "low_confidence": true,
       "prediction_tier": "roster-pending",
       "prediction_source": "metadata_historical_avg",
-      "count_observed_at": "2026-12-03T22:35:55.845743+00:00",
+      "count_observed_at": "2026-12-04T02:00:44.169265+00:00",
       "count_cohort_hash": "a4e8bf390f473d1d100da7579320859105b5d27cd76a0f699a6ecabf7ad64c05",
       "pace_alert": {
         "family": "New York State Scholastic Championships Grades K-8",
         "status": "above_pace",
         "actual": 130,
-        "expected": 88,
-        "deviation_pct": 47.3,
+        "expected": 90,
+        "deviation_pct": 43.6,
         "n_years": 4,
-        "message": "Registrations are 47.3% above 4-year at-this-point pace"
+        "message": "Registrations are 43.6% above 4-year at-this-point pace"
       }
     },
     {
@@ -4333,7 +4377,7 @@
       "current_count": 1,
       "gross_count": 1,
       "withdrawal_count": 0,
-      "days_remaining": 99,
+      "days_remaining": 98,
       "point_estimate": 348,
       "ci_lower": 285,
       "ci_upper": 405,
@@ -4678,6 +4722,10 @@
         [
           77,
           1
+        ],
+        [
+          78,
+          1
         ]
       ],
       "daily_start_date": "2026-09-17",
@@ -4736,7 +4784,7 @@
       "low_confidence": true,
       "prediction_tier": "roster-pending",
       "prediction_source": "metadata_historical_avg",
-      "count_observed_at": "2026-12-03T22:35:56.942854+00:00",
+      "count_observed_at": "2026-12-04T02:00:45.356349+00:00",
       "count_cohort_hash": "6b6366bf471938cffdfab6f987f3533d2e5a2419fe2cb34b45b15366a496c87c",
       "pace_alert": {
         "family": "Western Class Championships",
@@ -4760,7 +4808,7 @@
       "current_count": 1,
       "gross_count": 1,
       "withdrawal_count": 0,
-      "days_remaining": 106,
+      "days_remaining": 105,
       "point_estimate": 283,
       "ci_lower": 231,
       "ci_upper": 324,
@@ -5105,6 +5153,10 @@
         [
           77,
           1
+        ],
+        [
+          78,
+          1
         ]
       ],
       "daily_start_date": "2026-09-17",
@@ -5163,7 +5215,7 @@
       "low_confidence": true,
       "prediction_tier": "roster-pending",
       "prediction_source": "metadata_historical_avg",
-      "count_observed_at": "2026-12-03T22:35:59.154365+00:00",
+      "count_observed_at": "2026-12-04T02:00:47.713798+00:00",
       "count_cohort_hash": "f5b60fbc39ba25dced32a57885ae1e0a6dfdad9128f3176907408e6ba58cc1cd",
       "pace_alert": {
         "family": "Mid-America Open",
@@ -5187,7 +5239,7 @@
       "current_count": 3,
       "gross_count": 3,
       "withdrawal_count": 0,
-      "days_remaining": 106,
+      "days_remaining": 105,
       "point_estimate": 214,
       "ci_lower": 182,
       "ci_upper": 261,
@@ -5532,6 +5584,10 @@
         [
           77,
           3
+        ],
+        [
+          78,
+          3
         ]
       ],
       "daily_start_date": "2026-09-17",
@@ -5590,7 +5646,7 @@
       "low_confidence": true,
       "prediction_tier": "roster-pending",
       "prediction_source": "metadata_historical_avg",
-      "count_observed_at": "2026-12-03T22:35:58.047219+00:00",
+      "count_observed_at": "2026-12-04T02:00:46.562559+00:00",
       "count_cohort_hash": "5c31a07c805afd2a084f684adf58a26ccc135beece0bf4c309830e48d7810318",
       "pace_alert": {
         "family": "Southern Class Championships",
@@ -5614,7 +5670,7 @@
       "current_count": 1,
       "gross_count": 1,
       "withdrawal_count": 0,
-      "days_remaining": 111,
+      "days_remaining": 110,
       "point_estimate": 465,
       "ci_lower": 419,
       "ci_upper": 523,
@@ -5959,6 +6015,10 @@
         [
           77,
           1
+        ],
+        [
+          78,
+          1
         ]
       ],
       "daily_start_date": "2026-09-17",
@@ -6017,7 +6077,7 @@
       "low_confidence": true,
       "prediction_tier": "roster-pending",
       "prediction_source": "metadata_historical_avg",
-      "count_observed_at": "2026-12-03T22:36:00.283318+00:00",
+      "count_observed_at": "2026-12-04T02:00:48.914966+00:00",
       "count_cohort_hash": "cbd17d1224c895d6894ce5311c2ec82b171acb20ccc82570b18dcc4c7c4d5a7b",
       "pace_alert": {
         "family": "Atlantic City Open",
@@ -6041,7 +6101,7 @@
       "current_count": 2,
       "gross_count": 2,
       "withdrawal_count": 1,
-      "days_remaining": 175,
+      "days_remaining": 174,
       "point_estimate": 903,
       "ci_lower": 851,
       "ci_upper": 952,
@@ -6134,6 +6194,10 @@
         [
           14,
           1
+        ],
+        [
+          15,
+          1
         ]
       ],
       "daily_start_date": "2026-11-19",
@@ -6192,7 +6256,7 @@
       "low_confidence": true,
       "prediction_tier": "roster-pending",
       "prediction_source": "metadata_historical_avg",
-      "count_observed_at": "2026-12-03T22:36:02.551615+00:00",
+      "count_observed_at": "2026-12-04T02:00:51.301267+00:00",
       "count_cohort_hash": "b324c972462c34c15c98cf2390e5dfab8324c1d1065bfaefb23f84f1b52009ef",
       "pace_alert": {
         "family": "Chicago Open",
@@ -91988,63 +92052,63 @@
       "count_cohort_hash": null
     }
   ],
-  "last_updated": "2026-12-03 22:36:02",
+  "last_updated": "2026-12-04 02:00:51",
   "is_stale": false,
-  "counts_through": "2026-12-02",
+  "counts_through": "2026-12-03",
   "alerts": [
     {
       "family": "North American Open",
       "status": "on_pace",
-      "actual": 628,
-      "expected": 579,
-      "deviation_pct": 8.5,
+      "actual": 631,
+      "expected": 593,
+      "deviation_pct": 6.5,
       "n_years": 4,
-      "message": "Registrations are tracking within normal range vs 4-year at-this-point pace (+8%)"
+      "message": "Registrations are tracking within normal range vs 4-year at-this-point pace (+6%)"
     },
     {
       "family": "Eastern Open",
       "status": "on_pace",
-      "actual": 48,
-      "expected": 53,
-      "deviation_pct": -9.9,
+      "actual": 49,
+      "expected": 58,
+      "deviation_pct": -15.2,
       "n_years": 4,
-      "message": "Registrations are tracking within normal range vs 4-year at-this-point pace (-10%)"
+      "message": "Registrations are tracking within normal range vs 4-year at-this-point pace (-15%)"
     },
     {
       "family": "Boston Chess Congress",
       "status": "below_pace",
       "actual": 19,
-      "expected": 33,
-      "deviation_pct": -42.0,
+      "expected": 34,
+      "deviation_pct": -44.1,
       "n_years": 4,
-      "message": "Registrations are 42.0% below 4-year at-this-point pace"
+      "message": "Registrations are 44.1% below 4-year at-this-point pace"
     },
     {
       "family": "Liberty Bell Open",
       "status": "on_pace",
       "actual": 22,
-      "expected": 20,
-      "deviation_pct": 8.6,
+      "expected": 21,
+      "deviation_pct": 4.8,
       "n_years": 4,
-      "message": "Registrations are tracking within normal range vs 4-year at-this-point pace (+9%)"
+      "message": "Registrations are tracking within normal range vs 4-year at-this-point pace (+5%)"
     },
     {
       "family": "Golden State Open",
       "status": "below_pace",
       "actual": 11,
-      "expected": 16,
-      "deviation_pct": -32.3,
+      "expected": 17,
+      "deviation_pct": -36.2,
       "n_years": 4,
-      "message": "Registrations are 32.3% below 4-year at-this-point pace"
+      "message": "Registrations are 36.2% below 4-year at-this-point pace"
     },
     {
       "family": "Southwest Class Championships",
       "status": "on_pace",
       "actual": 13,
-      "expected": 14,
-      "deviation_pct": -8.8,
+      "expected": 15,
+      "deviation_pct": -11.9,
       "n_years": 4,
-      "message": "Registrations are tracking within normal range vs 4-year at-this-point pace (-9%)"
+      "message": "Registrations are tracking within normal range vs 4-year at-this-point pace (-12%)"
     },
     {
       "family": "George Washington Open",
@@ -92059,10 +92123,10 @@
       "family": "New York State Scholastic Championships Grades K-8",
       "status": "above_pace",
       "actual": 130,
-      "expected": 88,
-      "deviation_pct": 47.3,
+      "expected": 90,
+      "deviation_pct": 43.6,
       "n_years": 4,
-      "message": "Registrations are 47.3% above 4-year at-this-point pace"
+      "message": "Registrations are 43.6% above 4-year at-this-point pace"
     },
     {
       "family": "Western Class Championships",

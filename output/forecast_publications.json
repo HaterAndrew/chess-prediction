@@ -180,5 +180,12 @@
     "producer_run_ts": "2026-11-13 08:01:23",
     "rows": 31,
     "verified_at": "2026-11-13T08:06:21.274435+00:00"
+  },
+  "f4d909c02cd8fe3739c2760759260ac38964a859f51c4415cc3cbdda1262a6de": {
+    "model_hash": "60309b4f04d260a7",
+    "producer_as_of_date": "2026-12-04",
+    "producer_run_ts": "2026-12-04 02:00:51",
+    "rows": 32,
+    "verified_at": "2026-12-04T08:02:52.528447+00:00"
   }
 }

@@ -69,14 +69,40 @@ def test_redirect_and_transport_errors_do_not_disclose_the_hook(capsys, monkeypa
     assert HOOK not in capsys.readouterr().out
 
 
-def test_publication_retries_old_bytes_and_network_errors_but_never_reports_them_as_success():
+@pytest.fixture
+def publication_clock(monkeypatch):
+    elapsed = 0
+
+    def sleep(seconds):
+        nonlocal elapsed
+        elapsed += seconds
+
+    def clock():
+        return elapsed
+
+    monkeypatch.setattr(deploy, 'time', Mock(monotonic=clock, sleep=sleep))
+    return clock
+
+
+def test_publication_retries_old_bytes_and_network_errors_but_never_reports_them_as_success(publication_clock):
     opener = Mock()
     opener.open.side_effect = [response(b'old'), urllib.error.URLError('offline'), response(b'expected')]
-    deploy.wait_for_asset(b'expected', opener, attempts=3, delay=0)
+    deploy.wait_for_asset(b'expected', opener)
     assert all(call.args[0].full_url == deploy.ASSET_URL for call in opener.open.call_args_list)
-    opener.open.side_effect = [response(b'old'), response(b'old')]
+    opener.open.side_effect = None
+    opener.open.return_value = response(b'old')
+    start = publication_clock()
     with pytest.raises(deploy.DeployError, match='did_not_match'):
-        deploy.wait_for_asset(b'expected', opener, attempts=2, delay=0)
+        deploy.wait_for_asset(b'expected', opener)
+    assert publication_clock() - start == 600
+
+
+def test_publication_accepts_build_that_takes_five_minutes(publication_clock):
+    opener = Mock()
+    opener.open.side_effect = lambda *args, **kwargs: response(
+        b'expected' if publication_clock() >= 300 else b'old')
+    deploy.wait_for_asset(b'expected', opener)
+    assert publication_clock() == 300
 
 
 def test_missing_secret_fails_before_any_network_or_false_publication(monkeypatch, capsys):

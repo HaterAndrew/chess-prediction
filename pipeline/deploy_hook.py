@@ -60,20 +60,20 @@ def request_build(url, opener):
         raise DeployError('build_request_invalid_response') from None
 
 
-def wait_for_asset(expected, opener, attempts=48, delay=5):
+def wait_for_asset(expected, opener):
     """A build acknowledgement is insufficient: require the published bytes."""
-    for attempt in range(attempts):
+    deadline = time.monotonic() + 600  # Leave time to record provenance in the 15-minute job.
+    while (remaining := deadline - time.monotonic()) > 0:
         try:
             request = urllib.request.Request(ASSET_URL, headers={
                 'User-Agent': 'Chessentries publisher', 'Cache-Control': 'no-cache'})
-            with opener.open(request, timeout=10) as response:
+            with opener.open(request, timeout=min(10, remaining)) as response:
                 actual = response.read(8_000_001)
                 if response.status == 200 and actual == expected:
                     return
         except (urllib.error.URLError, OSError, http.client.HTTPException):
             pass  # A bounded retry; exhaustion is a failing workflow.
-        if attempt + 1 < attempts:
-            time.sleep(delay)
+        time.sleep(max(0, min(5, deadline - time.monotonic())))
     raise DeployError('published_assets_did_not_match_main')
 
 

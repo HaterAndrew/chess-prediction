@@ -6567,7 +6567,7 @@
       "source": "forecast ledger and its backfill",
       "match_days": 3,
       "first_date": "2026-03-23",
-      "last_date": "2026-12-04"
+      "last_date": "2026-12-05"
     },
     "n_records": 194,
     "n_invalid_ranges": 0,
@@ -7730,7 +7730,7 @@
             "source": "forecast ledger and its backfill",
             "match_days": 3,
             "first_date": "2026-11-11",
-            "last_date": "2026-12-04"
+            "last_date": "2026-12-05"
           },
           "n_records": 5,
           "n_invalid_ranges": 0,

@@ -1398,5 +1398,13 @@
     "error_count": 0,
     "warning_count": 0,
     "duration_seconds": 137.0
+  },
+  {
+    "timestamp": "2026-12-05 09:10:17",
+    "success": true,
+    "row_count": 18,
+    "error_count": 0,
+    "warning_count": 0,
+    "duration_seconds": 178.8
   }
 ]

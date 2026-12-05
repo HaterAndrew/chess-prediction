@@ -1,24 +1,18 @@
 {
-  "generated": "2026-12-04",
-  "scanned_at": "2026-12-04T02:05:08",
+  "generated": "2026-12-05",
+  "scanned_at": "2026-12-05T09:04:51",
   "counts": {
     "CRITICAL": 0,
     "HIGH": 0,
-    "MEDIUM": 2,
+    "MEDIUM": 1,
     "INFO": 18
   },
   "findings": [
     {
       "severity": "MEDIUM",
       "mode": "large-withdrawal-gap",
-      "family": "New York State High School Championship",
-      "message": "1 of 7 scraped entries withdrawn (14%) as of 2026-12-04"
-    },
-    {
-      "severity": "MEDIUM",
-      "mode": "large-withdrawal-gap",
       "family": "Chicago Open",
-      "message": "1 of 2 scraped entries withdrawn (50%) as of 2026-12-04"
+      "message": "1 of 2 scraped entries withdrawn (50%) as of 2026-12-05"
     },
     {
       "severity": "INFO",

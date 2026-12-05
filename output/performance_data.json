@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04",
+  "generated": "2026-12-05",
   "model": "N5v4_Final",
   "n_tournaments": 35,
   "grade": "B+",
@@ -4312,7 +4312,7 @@
     }
   ],
   "n_corpus_tournaments": 793,
-  "n_entry_records": 198913,
+  "n_entry_records": 198955,
   "corpus_year_min": 2012,
   "corpus_year_max": 2027,
   "corpus_year_span": 16,
@@ -6567,7 +6567,7 @@
       "source": "forecast ledger and its backfill",
       "match_days": 3,
       "first_date": "2026-03-23",
-      "last_date": "2026-12-03"
+      "last_date": "2026-12-04"
     },
     "n_records": 194,
     "n_invalid_ranges": 0,
@@ -7730,7 +7730,7 @@
             "source": "forecast ledger and its backfill",
             "match_days": 3,
             "first_date": "2026-11-11",
-            "last_date": "2026-12-03"
+            "last_date": "2026-12-04"
           },
           "n_records": 5,
           "n_invalid_ranges": 0,

@@ -1,13 +1,19 @@
 {
-  "generated": "2026-12-04 02:00:51",
-  "count": 1,
-  "total_occurrences": 1,
+  "generated": "2026-12-05 09:02:34",
+  "count": 2,
+  "total_occurrences": 2,
   "warnings": [
     {
-      "step": "Scan prediction data health (data_health.py)",
-      "text": "data-health: 2 MEDIUM finding(s) \u2014 see output/data_health.json",
+      "step": "Registration feed",
+      "text": "Registration feed incomplete: 1 failed, 0 stale, 0 without timestamps; reasons={'source_http_failed': 1}; retained verified curves for those editions.",
       "count": 1,
-      "generated": "2026-12-04 02:00:51"
+      "generated": "2026-12-05 09:02:34"
+    },
+    {
+      "step": "Scan prediction data health (data_health.py)",
+      "text": "data-health: 1 MEDIUM finding(s) \u2014 see output/data_health.json",
+      "count": 1,
+      "generated": "2026-12-05 09:02:34"
     }
   ]
 }

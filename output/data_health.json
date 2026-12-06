@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-05",
-  "scanned_at": "2026-12-05T09:10:17",
+  "generated": "2026-12-06",
+  "scanned_at": "2026-12-06T08:57:49",
   "counts": {
     "CRITICAL": 0,
     "HIGH": 0,
@@ -12,7 +12,7 @@
       "severity": "MEDIUM",
       "mode": "large-withdrawal-gap",
       "family": "Chicago Open",
-      "message": "1 of 2 scraped entries withdrawn (50%) as of 2026-12-05"
+      "message": "1 of 2 scraped entries withdrawn (50%) as of 2026-12-06"
     },
     {
       "severity": "INFO",
@@ -53,6 +53,12 @@
     {
       "severity": "INFO",
       "mode": "roster-pending",
+      "family": "New York State Scholastic Championships Grades K-8",
+      "message": "model prediction from live scrape \u2014 not in trained roster yet (pending verified registration timestamps)"
+    },
+    {
+      "severity": "INFO",
+      "mode": "roster-pending",
       "family": "North American Open",
       "message": "model prediction from live scrape \u2014 not in trained roster yet (pending verified registration timestamps)"
     },
@@ -78,12 +84,6 @@
       "severity": "INFO",
       "mode": "roster-pending",
       "family": "Mid-America Open",
-      "message": "interim estimate \u2014 not in trained roster yet (pending verified registration timestamps)"
-    },
-    {
-      "severity": "INFO",
-      "mode": "roster-pending",
-      "family": "New York State Scholastic Championships Grades K-8",
       "message": "interim estimate \u2014 not in trained roster yet (pending verified registration timestamps)"
     },
     {

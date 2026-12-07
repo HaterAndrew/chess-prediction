@@ -77,7 +77,7 @@ def test_class_default_is_unchanged():
 
 def _fitted(summary_df, daily_df, anchor=True):
     model = m04c.N5v4_Final()
-    model.fit(summary_df, daily_df)
+    model.fit(summary_df, daily_df, season=2026)
     if not anchor:
         model.set_stage_flags(anchor=False)
     return model
@@ -88,7 +88,7 @@ def _anchored_family(model):
     for fam, recent in sorted(model.family_recent_final.items()):
         if recent and recent > 200 and model.family_n_editions.get(fam, 0) >= 2:
             return fam, recent
-    pytest.skip("fixture corpus has no family large enough to test the anchor")
+    pytest.fail("fixture corpus has no family large enough to test the anchor")
 
 
 def test_anchor_moves_the_long_lead_point_toward_last_year(summary_df, daily_df):

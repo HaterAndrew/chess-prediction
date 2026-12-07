@@ -15,6 +15,7 @@ import json
 import os
 
 import pytest
+from shared.season import CURRENT_SEASON
 
 # Ensure project root is on sys.path so we can import pipeline modules
 
@@ -401,13 +402,13 @@ class TestHelperFunctions:
         assert max(trimmed) < 50.0
 
     def test_is_complete_past_year(self):
-        """Pre-2026 tournaments should be marked complete."""
-        row = {"tournament_year": 2024}
+        """Past-season tournaments should be marked complete."""
+        row = {"tournament_year": CURRENT_SEASON - 1}
         assert m04c.is_complete(row) is True
 
-    def test_is_complete_2026(self):
-        """2026 tournaments should not be complete by default."""
-        row = {"tournament_year": 2026}
+    def test_is_complete_current_season(self):
+        """Current-season tournaments should require a completion check."""
+        row = {"tournament_year": CURRENT_SEASON}
         assert m04c.is_complete(row) is False
 
     def test_determine_status_future(self):

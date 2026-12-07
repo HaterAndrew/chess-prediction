@@ -37,7 +37,7 @@ def _frames():
 
 def test_completed_tids_admit_2026_ratios():
     summary, daily = _frames()
-    ratios = build_ratio_model(summary, daily, completed_tids={2})
+    ratios = build_ratio_model(summary, daily, completed_tids={2}, season=2026)
     # 2024 + 2025 + the completed 2026 edition contribute at T=3; the
     # still-live 2026 edition stays out.
     assert len(ratios["Rolling Open"][3]) == 3
@@ -45,7 +45,8 @@ def test_completed_tids_admit_2026_ratios():
     assert 130 / 50 not in ratios["Rolling Open"][3]
 
 
-def test_default_behavior_unchanged():
+def test_default_behavior_unchanged(monkeypatch):
+    monkeypatch.setattr('ratio_model.CURRENT_SEASON', 2026)
     summary, daily = _frames()
     ratios = build_ratio_model(summary, daily)
     assert len(ratios["Rolling Open"][3]) == 2

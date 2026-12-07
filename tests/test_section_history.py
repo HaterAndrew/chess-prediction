@@ -26,6 +26,7 @@ def history():
 
 def card(monkeypatch, family, supplement, summary=None, year=2027):
     monkeypatch.setattr(metadata, "TODAY", pd.Timestamp("2026-11-11"))
+    monkeypatch.setattr(metadata, "CURRENT_SEASON", 2026)
     meta = pd.DataFrame([dict(family=family, year=year, start_date=f"{year}-02-26", end_date=f"{year}-02-28")])
     if summary is None:
         summary = pd.DataFrame(columns=["family", "tournament_year", "final_count", "is_online", "is_covid"])

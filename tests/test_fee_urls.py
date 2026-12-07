@@ -10,7 +10,8 @@ from registry.exemptions import fee_exemption
 BASE = "https://www.chesstour.com/"
 
 
-def test_high_school_flyer_retains_its_year_and_distinct_family():
+def test_high_school_flyer_retains_its_year_and_distinct_family(monkeypatch):
+    monkeypatch.setattr('fees.discover.CURRENT_SEASON', 2026)
     url = BASE + "nyssc27-HighSchool.htm"
     row = parse_flyer("<h1>High School Championships</h1>"
                       "<p>February 27-28, 2027. Entry fee $126 by 2/5.</p>", url)
@@ -86,7 +87,8 @@ def test_event_start_keeps_the_first_day_of_a_date_range(header, expected):
     assert _guess_event_start(header, 2027) == expected
 
 
-def test_k8_flyer_retains_its_year_and_distinct_family():
+def test_k8_flyer_retains_its_year_and_distinct_family(monkeypatch):
+    monkeypatch.setattr('fees.discover.CURRENT_SEASON', 2026)
     url = BASE + "nyssc26-k8.htm"
     row = parse_flyer("<h1>New York State Scholastic Championships—OPEN TO GRADES K-8 ONLY</h1>"
                       "<p>MARCH 7-8, 2026. Online entry fee, all sections: $120 per player by 2/7, $160 2/8-2/23.</p>", url)

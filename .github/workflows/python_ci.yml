@@ -75,3 +75,8 @@ jobs:
         run: |
           ruff check .
           pytest tests/ -q
+
+      - name: Test next-season rollover
+        run: |
+          current_year=$(date -u +%Y)
+          CHESS_PREDICTION_SEASON=$((current_year + 1)) pytest tests/ -q

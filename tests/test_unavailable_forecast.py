@@ -10,6 +10,7 @@ from sitebuild import metadata
 @pytest.mark.parametrize('family', ['Saratoga Tournament Of-The-Ages Open', 'New York State Senior Championship'])
 def test_no_history_card_remains_with_unavailable_forecast(monkeypatch, family):
     monkeypatch.setattr(metadata, 'TODAY', pd.Timestamp('2026-11-10'))
+    monkeypatch.setattr(metadata, 'CURRENT_SEASON', 2026)
     meta = pd.DataFrame([{'family': family, 'year': 2027, 'start_date': '2027-04-01', 'end_date': '2027-04-03'}])
     summary = pd.DataFrame(columns=['family', 'tournament_year', 'final_count', 'is_online', 'is_covid'])
     cards = []
@@ -27,6 +28,7 @@ def test_no_history_card_remains_with_unavailable_forecast(monkeypatch, family):
 
 def test_supported_historical_average_remains_unchanged(monkeypatch):
     monkeypatch.setattr(metadata, 'TODAY', pd.Timestamp('2026-11-10'))
+    monkeypatch.setattr(metadata, 'CURRENT_SEASON', 2026)
     family = 'Example Open'
     meta = pd.DataFrame([{'family': family, 'year': 2027, 'start_date': '2027-04-01', 'end_date': '2027-04-03'}])
     summary = pd.DataFrame([{'family': family, 'tournament_year': 2025, 'final_count': 240,

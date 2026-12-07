@@ -71,7 +71,8 @@ def _write(path, header, rows):
 
 
 @pytest.fixture
-def output(tmp_path):
+def output(tmp_path, monkeypatch):
+    monkeypatch.setattr(scrape, "CURRENT_SEASON", 2026)
     _write(tmp_path / "tournament_summary.csv", ["family", "tournament_year", "final_count"],
            [["Pittsburgh Open", 2026, 170], ["Atlantic Open", 2026, 300]])
     _write(tmp_path / "tournament_metadata.csv", ["family", "year", "end_date"],

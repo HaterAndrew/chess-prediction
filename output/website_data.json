@@ -92201,7 +92201,7 @@
     }
   ],
   "last_updated": "2026-12-06 08:54:04",
-  "is_stale": false,
+  "is_stale": true,
   "counts_through": "2026-12-05",
   "alerts": [
     {
@@ -92321,5 +92321,8 @@
       "n_years": 4,
       "message": "Registrations are 33.3% below 4-year at-this-point pace"
     }
-  ]
+  ],
+  "pipeline_degraded": true,
+  "degraded_reason": "Nightly run failed at the test + lint gate; showing the last published data",
+  "degraded_at": "2026-12-07 09:57:53"
 }

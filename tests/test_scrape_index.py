@@ -28,7 +28,7 @@ def _load():
 
 
 def test_parses_all_2026_tournaments():
-    tournaments = _parse_index(_load())
+    tournaments = _parse_index(_load(), first_season=2026)
     # The captured response holds 34 fully-formed 2026 tournament cards.
     assert len(tournaments) == 34, f"expected 34, got {len(tournaments)}"
     # Every row must carry a full, non-empty record.
@@ -41,7 +41,7 @@ def test_parses_all_2026_tournaments():
 
 
 def test_known_tournament_fields():
-    by_name = {t["name"]: t for t in _parse_index(_load())}
+    by_name = {t["name"]: t for t in _parse_index(_load(), first_season=2026)}
     hartford = by_name["2026 Hartford Open"]
     assert hartford["start_date"] == "2026-06-05"
     assert hartford["end_date"] == "2026-06-07"

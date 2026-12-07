@@ -12,6 +12,7 @@ import json
 from data_health import scan
 from healthcheck import context
 from pipeline import config, run_log
+from shared.season import CURRENT_SEASON
 from tests.test_data_health import card, ctx
 
 ACO = "Atlantic City Open"
@@ -92,12 +93,12 @@ def _card(year, status="live", **over):
 
 def test_next_season_predictions_are_logged_with_their_year(tmp_path, monkeypatch):
     rows = _log_cards(tmp_path, monkeypatch, [
-        _card(2026, status="complete", current_count=424, point_estimate=424),
-        _card(2027),
-        _card(2025, status="historical"),
+        _card(CURRENT_SEASON, status="complete", current_count=424, point_estimate=424),
+        _card(CURRENT_SEASON + 1),
+        _card(CURRENT_SEASON - 1, status="complete"),
     ])
     assert [(r["family"], r["year"], r["status"]) for r in rows] == [
-        (ACO, "2026", "complete"), (ACO, "2027", "live")]
+        (ACO, str(CURRENT_SEASON), "complete"), (ACO, str(CURRENT_SEASON + 1), "live")]
 
 
 def test_log_history_keeps_editions_apart(tmp_path):

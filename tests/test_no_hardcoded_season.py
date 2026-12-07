@@ -10,9 +10,8 @@ Silent staleness with a known date.
 This test fails on a new bare current-year literal in the scanned modules, so
 the next January is a test failure rather than a quiet accuracy decay.
 
-A literal is allowed only where it is genuinely historical (a COVID year, a
-fixed regime boundary, a date inside a comment or docstring). Those live in
-ALLOWED below with the reason, so an exemption is a deliberate, reviewed act.
+Comments and strings are ignored. Fixed historical cutoffs can be allowed
+on a single source line with a documented reason.
 """
 import ast
 import os
@@ -62,9 +61,10 @@ SCANNED = [
     "tools/verify_dates.py",
 ]
 
-# path -> reason. Anything listed here is exempt from the scan.
-ALLOWED = {
-    # Nothing yet. Add with a reason when a genuinely fixed year appears.
+# path -> exact source lines allowed to use a fixed historical cutoff.
+ALLOWED_LINES = {
+    # 2027 was the first season for the separate events that inherit section history.
+    "sitebuild/metadata.py": {"if myear >= 2027:"},
 }
 
 
@@ -76,22 +76,17 @@ def _season_literals(path):
     constants in code count.
     """
     src = (PROJECT_DIR / path).read_text()
+    lines = src.splitlines()
     tree = ast.parse(src, filename=str(path))
-    hits = []
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Constant) and node.value is CURRENT_SEASON:
-            hits.append(node.lineno)
-        elif isinstance(node, ast.Constant) and (
-                isinstance(node.value, int) and not isinstance(node.value, bool)
-                and node.value == CURRENT_SEASON):
-            hits.append(node.lineno)
-    return sorted(set(hits))
+    allowed = ALLOWED_LINES.get(path, set())
+    return sorted({node.lineno for node in ast.walk(tree)
+                   if isinstance(node, ast.Constant) and type(node.value) is int
+                   and node.value == CURRENT_SEASON
+                   and lines[node.lineno - 1].strip() not in allowed})
 
 
 @pytest.mark.parametrize("path", SCANNED)
 def test_no_bare_current_season_literal(path):
-    if path in ALLOWED:
-        pytest.skip(f"exempt: {ALLOWED[path]}")
     full = PROJECT_DIR / path
     if not full.exists():
         pytest.skip(f"{path} does not exist")
@@ -99,26 +94,23 @@ def test_no_bare_current_season_literal(path):
     assert hits == [], (
         f"{path} hardcodes the current season ({CURRENT_SEASON}) at line(s) "
         f"{hits}. Import CURRENT_SEASON from shared.season instead, or add an "
-        f"entry to ALLOWED with the reason the year is genuinely fixed.")
+        f"line to ALLOWED_LINES with the reason the year is genuinely fixed.")
 
 
-def test_the_guard_can_actually_see_a_literal(tmp_path):
-    """Premise check: a scanner that never fires is worthless.
-
-    Also pins that a year in a comment or a string does NOT trip it, which is
-    what makes the guard usable alongside the repo's dated audit comments.
-    """
-    sample = tmp_path / "sample.py"
+def test_guard_reports_dynamic_season_literal_alongside_fixed_cutoff(tmp_path, monkeypatch):
+    monkeypatch.setitem(globals(), 'PROJECT_DIR', tmp_path)
+    monkeypatch.setitem(globals(), 'CURRENT_SEASON', 2027)
+    path = "sitebuild/metadata.py"
+    sample = tmp_path / path
+    sample.parent.mkdir()
     sample.write_text(
-        f"# a comment mentioning {CURRENT_SEASON}\n"
-        f'DOC = "text about {CURRENT_SEASON}"\n'
-        f"YEAR = {CURRENT_SEASON}\n"
+        '# A 2027 comment\n'
+        'DOC = "2027 rules"\n'
+        'if myear >= 2027:\n'
+        '    pass\n'
+        'ACTIVE_SEASON = 2027\n'
     )
-    tree = ast.parse(sample.read_text())
-    hits = [n.lineno for n in ast.walk(tree)
-            if isinstance(n, ast.Constant) and isinstance(n.value, int)
-            and not isinstance(n.value, bool) and n.value == CURRENT_SEASON]
-    assert hits == [3], f"expected only the assignment on line 3, got {hits}"
+    assert _season_literals(path) == [5]
 
 
 def test_eval_years_tracks_the_season():

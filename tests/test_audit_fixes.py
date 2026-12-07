@@ -11,6 +11,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from shared.season import CURRENT_SEASON
+
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -664,8 +666,8 @@ def test_04e_completed_tids_excludes_in_progress_events():
     assert is_event_complete(midamerica_end, today) is True
 
 
-def test_recalibrate_excludes_in_progress_events(tmp_path):
-    """recalibrate.load_actuals() must drop 2026 rows whose end_date is today
+def test_recalibrate_excludes_in_progress_events(tmp_path, monkeypatch):
+    """recalibrate.load_actuals() must drop current-season rows whose end_date is today
     or later, regardless of what tournament_summary.final_count says."""
     from importlib import import_module
 
@@ -673,9 +675,9 @@ def test_recalibrate_excludes_in_progress_events(tmp_path):
     out.mkdir()
 
     pd.DataFrame([
-        {'family': 'Chicago Open', 'tournament_year': 2026.0, 'final_count': 629,
+        {'family': 'Chicago Open', 'tournament_year': CURRENT_SEASON, 'final_count': 629,
          'is_online': False, 'is_covid': False},
-        {'family': 'Atlantic City Open', 'tournament_year': 2026.0, 'final_count': 424,
+        {'family': 'Atlantic City Open', 'tournament_year': CURRENT_SEASON, 'final_count': 424,
          'is_online': False, 'is_covid': False},
     ]).to_csv(out / "tournament_summary.csv", index=False)
 
@@ -683,26 +685,37 @@ def test_recalibrate_excludes_in_progress_events(tmp_path):
     future = (today + pd.Timedelta(days=1)).strftime('%Y-%m-%d')
     past = (today - pd.Timedelta(days=30)).strftime('%Y-%m-%d')
     pd.DataFrame([
-        {'family': 'Chicago Open', 'year': 2026, 'start_date': past, 'end_date': future},
-        {'family': 'Atlantic City Open', 'year': 2026, 'start_date': past, 'end_date': past},
+        {'family': 'Chicago Open', 'year': CURRENT_SEASON, 'start_date': past, 'end_date': future},
+        {'family': 'Atlantic City Open', 'year': CURRENT_SEASON, 'start_date': past, 'end_date': past},
     ]).to_csv(out / "tournament_metadata.csv", index=False)
 
     recal = import_module("recalibrate")
-    orig = recal.OUTPUT_DIR
-    recal.OUTPUT_DIR = str(out)
-    try:
-        actuals = recal.load_actuals()
-        families = set(actuals['family'])
-        assert 'Chicago Open' not in families, \
-            "in-progress event must not appear in actuals"
-        assert 'Atlantic City Open' in families, \
-            "completed event must remain in actuals"
-    finally:
-        recal.OUTPUT_DIR = orig
+    monkeypatch.setattr(recal, 'OUTPUT_DIR', str(out))
+    actuals = recal.load_actuals()
+    assert actuals.to_dict('records') == [{'family': 'Atlantic City Open', 'actual': 424}]
 
 
-def test_06_walk_in_excludes_in_progress_2026_events(tmp_path, monkeypatch):
-    """06_walk_in_multipliers.load_summary() must drop 2026 rows for events
+def test_recalibrate_without_current_season_results_returns_empty_actuals(tmp_path, monkeypatch):
+    import recalibrate
+
+    (tmp_path / 'tournament_summary.csv').write_text(
+        'family,tournament_year,final_count,is_online,is_covid\n'
+        f'Atlantic City Open,{CURRENT_SEASON - 1},424,False,False\n'
+    )
+    (tmp_path / 'tournament_metadata.csv').write_text(
+        'family,year,end_date\n'
+        f'Atlantic City Open,{CURRENT_SEASON},\n'
+    )
+    monkeypatch.setattr(recalibrate, 'OUTPUT_DIR', str(tmp_path))
+
+    actuals = recalibrate.load_actuals()
+
+    assert actuals.empty
+    assert actuals.columns.tolist() == ['family', 'actual']
+
+
+def test_06_walk_in_excludes_in_progress_current_season_events(tmp_path, monkeypatch):
+    """06_walk_in_multipliers.load_summary() must drop current-season rows for events
     whose end_date is today or later — their final_count is a moving scrape."""
     from importlib import import_module
 
@@ -710,10 +723,10 @@ def test_06_walk_in_excludes_in_progress_2026_events(tmp_path, monkeypatch):
     out.mkdir()
 
     pd.DataFrame([
-        {'tid': 1, 'tournament_name': '2026 Chicago Open', 'family': 'Chicago Open',
-         'tournament_year': 2026.0, 'final_count': 629, 'is_online': False, 'is_covid': False},
-        {'tid': 2, 'tournament_name': '2026 Atlantic City Open', 'family': 'Atlantic City Open',
-         'tournament_year': 2026.0, 'final_count': 424, 'is_online': False, 'is_covid': False},
+        {'tid': 1, 'tournament_name': f'{CURRENT_SEASON} Chicago Open', 'family': 'Chicago Open',
+             'tournament_year': CURRENT_SEASON, 'final_count': 629, 'is_online': False, 'is_covid': False},
+        {'tid': 2, 'tournament_name': f'{CURRENT_SEASON} Atlantic City Open', 'family': 'Atlantic City Open',
+             'tournament_year': CURRENT_SEASON, 'final_count': 424, 'is_online': False, 'is_covid': False},
         {'tid': 3, 'tournament_name': '2024 Chicago Open', 'family': 'Chicago Open',
          'tournament_year': 2024.0, 'final_count': 860, 'is_online': False, 'is_covid': False},
     ]).to_csv(out / "tournament_summary.csv", index=False)
@@ -722,8 +735,8 @@ def test_06_walk_in_excludes_in_progress_2026_events(tmp_path, monkeypatch):
     future = (today + pd.Timedelta(days=1)).strftime('%Y-%m-%d')
     past = (today - pd.Timedelta(days=30)).strftime('%Y-%m-%d')
     pd.DataFrame([
-        {'family': 'Chicago Open', 'year': 2026, 'start_date': past, 'end_date': future},
-        {'family': 'Atlantic City Open', 'year': 2026, 'start_date': past, 'end_date': past},
+        {'family': 'Chicago Open', 'year': CURRENT_SEASON, 'start_date': past, 'end_date': future},
+        {'family': 'Atlantic City Open', 'year': CURRENT_SEASON, 'start_date': past, 'end_date': past},
     ]).to_csv(out / "tournament_metadata.csv", index=False)
 
     walkin = import_module("06_walk_in_multipliers")
@@ -731,9 +744,9 @@ def test_06_walk_in_excludes_in_progress_2026_events(tmp_path, monkeypatch):
     monkeypatch.setattr(walkin, 'METADATA_CSV', str(out / "tournament_metadata.csv"))
 
     summary = walkin.load_summary()
-    assert ('Chicago Open', 2026) not in summary, \
-        "in-progress 2026 event must be excluded"
-    assert ('Atlantic City Open', 2026) in summary, \
-        "completed 2026 event must remain"
+    assert ('Chicago Open', CURRENT_SEASON) not in summary, \
+        "in-progress current-season event must be excluded"
+    assert ('Atlantic City Open', CURRENT_SEASON) in summary, \
+        "completed current-season event must remain"
     assert ('Chicago Open', 2024) in summary, \
         "pre-2026 rows are unconditionally final and must remain"

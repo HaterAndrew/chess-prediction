@@ -29,7 +29,7 @@ ACCURACY_LOG = os.path.join(OUTPUT_DIR, "prediction_accuracy_log.csv")
 def load_actuals():
     """Load tournament summary to get actual final counts for completed events.
 
-    Excludes 2026 events whose end_date is today or later — their
+    Excludes current-season events whose end_date is today or later — their
     summary.final_count is a moving mid-event scrape (01_data_prep raises it
     via raise-only merge), not a real final. Scoring against that value would
     write false APE rows into prediction_accuracy_log.csv.
@@ -44,13 +44,14 @@ def load_actuals():
     meta_path = os.path.join(OUTPUT_DIR, "tournament_metadata.csv")
     if os.path.exists(meta_path):
         meta = pd.read_csv(meta_path)
-        meta_2026 = meta[meta['year'] == CURRENT_SEASON][['family', 'end_date']].copy()
-        meta_2026['end_date'] = pd.to_datetime(meta_2026['end_date'], errors='coerce')
-        completed = completed.merge(meta_2026, on='family', how='left')
+        season_meta = meta[meta['year'] == CURRENT_SEASON][['family', 'end_date']].copy()
+        season_meta['end_date'] = pd.to_datetime(season_meta['end_date'], errors='coerce')
+        completed = completed.merge(season_meta, on='family', how='left')
         today = pd.Timestamp.now().normalize()
-        completed = completed[completed['end_date'].apply(
+        finished = completed['end_date'].apply(
             lambda d: is_event_complete(d, today)
-        )].drop(columns=['end_date'])
+        ).astype(bool)
+        completed = completed.loc[finished, ['family', 'final_count']]
 
     completed = completed.rename(columns={'final_count': 'actual'})
     return completed

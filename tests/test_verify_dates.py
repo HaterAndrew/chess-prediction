@@ -152,7 +152,7 @@ def test_verify_year_handles_source_unavailable(tmp_path, monkeypatch):
     buf = io.StringIO()
     with redirect_stdout(buf):
         drift, unavailable, verified = verify_year(
-            2026, fetcher=lambda url: None)
+            2026, fetcher=lambda url: None, today=date(2026, 5, 1))
     output = buf.getvalue()
 
     assert 'WARNING: source unavailable' in output
@@ -238,7 +238,7 @@ def test_past_event_missing_from_schedule_is_moot_not_warning(tmp_path, monkeypa
     buf = io.StringIO()
     with redirect_stdout(buf):
         drift, unavailable, verified = verify_year(
-            2026, fetcher=lambda url: CHESSTOUR_FIXTURE_HTML)
+            2026, fetcher=lambda url: CHESSTOUR_FIXTURE_HTML, today=date(2026, 7, 20))
     output = buf.getvalue()
 
     assert 'WARNING: source-parse failure' not in output
@@ -252,14 +252,14 @@ def test_future_event_missing_from_schedule_still_warns(tmp_path, monkeypatch):
     fake_meta = tmp_path / "tournament_metadata.csv"
     fake_meta.write_text(
         "family,year,start_date,end_date\n"
-        "Pacific Coast Open,2026,2027-07-30,2027-08-02\n"  # future; not in fixture
+        "Pacific Coast Open,2026,2026-07-30,2026-08-02\n"  # future; not in fixture
     )
     monkeypatch.setattr('tools.verify_dates.META_PATH', str(fake_meta))
 
     buf = io.StringIO()
     with redirect_stdout(buf):
         drift, unavailable, verified = verify_year(
-            2026, fetcher=lambda url: CHESSTOUR_FIXTURE_HTML)
+            2026, fetcher=lambda url: CHESSTOUR_FIXTURE_HTML, today=date(2026, 7, 20))
     output = buf.getvalue()
 
     assert 'WARNING: source-parse failure — Pacific Coast Open 2026' in output
@@ -269,7 +269,7 @@ def test_future_event_missing_from_schedule_still_warns(tmp_path, monkeypatch):
 def test_comma_variant_metadata_rows_verified_once(tmp_path, monkeypatch):
     """Both "World Open lower sections" and "World Open, lower sections"
     exist as metadata rows; they normalize to one family and must produce at
-    most ONE line, not the duplicated pair the old loop emitted."""
+    most one verification."""
     fake_meta = tmp_path / "tournament_metadata.csv"
     fake_meta.write_text(
         "family,year,start_date,end_date\n"
@@ -278,12 +278,10 @@ def test_comma_variant_metadata_rows_verified_once(tmp_path, monkeypatch):
     )
     monkeypatch.setattr('tools.verify_dates.META_PATH', str(fake_meta))
 
-    buf = io.StringIO()
-    with redirect_stdout(buf):
-        verify_year(2026, fetcher=lambda url: CHESSTOUR_FIXTURE_HTML)
-    output = buf.getvalue()
+    _, _, verified = verify_year(
+        2026, fetcher=lambda url: CHESSTOUR_FIXTURE_HTML, today=date(2026, 5, 1))
 
-    assert output.count('World Open lower sections') <= 1
+    assert verified == 1
 
 
 def test_parse_chessevents_dates():
@@ -319,7 +317,8 @@ def test_outage_emits_single_warning_for_future_events(tmp_path, monkeypatch):
     _future_meta(tmp_path, monkeypatch)
     buf = io.StringIO()
     with redirect_stdout(buf):
-        drift, unavailable, verified = verify_year(2026, fetcher=lambda url: None)
+        drift, unavailable, verified = verify_year(
+            2026, fetcher=lambda url: None, today=date(2026, 11, 1))
     output = buf.getvalue()
 
     assert output.count('WARNING:') == 1
@@ -334,7 +333,8 @@ def test_unparseable_schedule_emits_single_warning(tmp_path, monkeypatch):
     buf = io.StringIO()
     with redirect_stdout(buf):
         drift, unavailable, verified = verify_year(
-            2026, fetcher=lambda url: '<html><body>maintenance</body></html>')
+            2026, fetcher=lambda url: '<html><body>maintenance</body></html>',
+            today=date(2026, 11, 1))
     output = buf.getvalue()
 
     assert output.count('WARNING:') == 1
@@ -355,7 +355,7 @@ def test_healthy_fetch_still_warns_per_missing_future_event(tmp_path, monkeypatc
     monkeypatch.setattr('tools.verify_dates.META_PATH', str(fake_meta))
     buf = io.StringIO()
     with redirect_stdout(buf):
-        verify_year(2026, fetcher=lambda url: CHESSTOUR_FIXTURE_HTML)
+        verify_year(2026, fetcher=lambda url: CHESSTOUR_FIXTURE_HTML, today=date(2026, 12, 1))
     output = buf.getvalue()
 
     assert 'source-parse failure' in output

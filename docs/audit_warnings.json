@@ -1,19 +1,13 @@
 {
-  "generated": "2026-12-08 01:00:15",
-  "count": 2,
-  "total_occurrences": 2,
+  "generated": "2026-12-08 11:53:22",
+  "count": 1,
+  "total_occurrences": 1,
   "warnings": [
     {
-      "step": "Registration feed",
-      "text": "Registration feed HTTP 502",
-      "count": 1,
-      "generated": "2026-12-07 19:09:58"
-    },
-    {
       "step": "Scan prediction data health (data_health.py)",
-      "text": "data-health: 1 MEDIUM finding(s) \u2014 see output/data_health.json",
+      "text": "data-health: 2 MEDIUM finding(s) \u2014 see output/data_health.json",
       "count": 1,
-      "generated": "2026-12-07 19:09:58"
+      "generated": "2026-12-08 11:53:22"
     }
   ]
 }

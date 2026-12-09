@@ -1,24 +1,18 @@
 {
-  "generated": "2026-12-08",
-  "scanned_at": "2026-12-08T11:58:03",
+  "generated": "2026-12-09",
+  "scanned_at": "2026-12-09T12:53:39",
   "counts": {
     "CRITICAL": 0,
     "HIGH": 0,
-    "MEDIUM": 2,
+    "MEDIUM": 1,
     "INFO": 18
   },
   "findings": [
     {
       "severity": "MEDIUM",
       "mode": "large-withdrawal-gap",
-      "family": "Southern Class Championships",
-      "message": "1 of 4 scraped entries withdrawn (25%) as of 2026-12-08"
-    },
-    {
-      "severity": "MEDIUM",
-      "mode": "large-withdrawal-gap",
       "family": "Chicago Open",
-      "message": "1 of 3 scraped entries withdrawn (33%) as of 2026-12-08"
+      "message": "1 of 3 scraped entries withdrawn (33%) as of 2026-12-09"
     },
     {
       "severity": "INFO",

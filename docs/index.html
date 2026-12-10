@@ -33,7 +33,7 @@
 <!-- One stylesheet: the bundle pipeline/bundling.py builds from
      docs/styles/*.css in cascade order (STYLE_SOURCES). Edit the sources,
      then `python3 -m pipeline.bundling`. -->
-<link rel="stylesheet" href="styles/site.css?v=4e03ad6983">
+<link rel="stylesheet" href="styles/site.css?v=3a270714e7">
 </head>
 <body>
 
@@ -425,7 +425,7 @@
     <!-- Per-tournament table -->
     <details class="sect" id="sect-perf-table" data-open="always" open>
       <summary class="sect-summary"><h3 class="sect-summary-h">Tournament Results</h3><svg class="sect-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-      <div id="perfTable" class="table-scroll"></div>
+      <div id="perfTable" class="table-scroll" tabindex="0" role="region" aria-label="Tournament performance table"></div>
     </details>
   </div><!-- /panel-performance -->
 
@@ -860,6 +860,6 @@
      the bundle, dispatches bare globals, so there are no wrappers and no
      modules. Deferred, so it runs after the data tag above and after the
      chart library in <head>. Edit a source, then `python3 -m pipeline.bundling`. -->
-<script defer src="site.js?v=f83c99c74d"></script>
+<script defer src="site.js?v=6ad6ca87ff"></script>
 </body>
 </html>

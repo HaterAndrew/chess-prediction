@@ -6,6 +6,7 @@ with no banner while the pipeline issue sat open."""
 import json
 import os
 import subprocess
+import sys
 
 import pytest
 
@@ -93,7 +94,7 @@ def test_the_workflow_restores_from_the_remote_and_names_the_failed_step():
     with open(path) as fh:
         yml = fh.read()
     banner = yml.split("Publish degraded-state banner on failure")[1].split("Pipeline summary")[0]
-    assert 'python3 -m pipeline.publish_degraded "$FAILED_STEP" FETCH_HEAD' in banner
+    assert 'python3 -m pipeline.publish_degraded "$FAILED_STEP" "$published_ref" "$recovery"' in banner
     assert banner.index("git fetch") < banner.index("pipeline.publish_degraded")
     assert "steps.gate.outcome == 'failure'" in banner
     assert 'if not degraded.get("pipeline_degraded")' not in banner
@@ -109,3 +110,107 @@ def test_failure_restores_the_tracked_pending_candidate_before_rebase(tmp_path):
     candidate.write_text('{"untested_candidate":true}')
     pd_mod.publish(str(repo), 'test + lint gate', TONIGHT)
     assert json.loads(candidate.read_text()) == {'published_baseline': True}
+
+
+def test_isolated_recovery_preserves_a_conflicted_checkout_and_publishes_to_the_remote(tmp_path, monkeypatch):
+    repo, wd = _published_repo(tmp_path)
+
+    def git(*args, cwd=repo, check=True):
+        return subprocess.run(['git', '-C', str(cwd), '-c', 'user.name=t', '-c', 'user.email=t@t',
+                               *args], check=check, capture_output=True, text=True)
+
+    branch = git('branch', '--show-current').stdout.strip()
+    remote = tmp_path / 'remote.git'
+    git('clone', '--bare', str(repo), str(remote))
+    git('remote', 'add', 'origin', str(remote))
+    # A local nightly commit races with a different committed remote payload.
+    git('switch', '-c', 'remote-change')
+    wd.write_text(json.dumps({'tournaments': ['new remote'], 'is_stale': False}))
+    git('add', '.')
+    git('commit', '-qm', 'remote data')
+    git('push', 'origin', f'HEAD:{branch}')
+    git('switch', branch)
+    wd.write_text(json.dumps({'tournaments': ['unpublished nightly'], 'is_stale': False}))
+    git('add', '.')
+    git('commit', '-qm', 'nightly data')
+    git('fetch', 'origin', branch)
+    assert git('rebase', 'FETCH_HEAD', check=False).returncode != 0
+    original_status = git('status', '--porcelain').stdout
+    original_bytes = wd.read_bytes()
+    assert 'UU output/website_data.json' in original_status
+
+    recovery = tmp_path / 'recovery'
+    published_ref = git('rev-parse', 'FETCH_HEAD').stdout.strip()
+    git('worktree', 'add', '--detach', str(recovery), published_ref)
+    subprocess.run([sys.executable, '-m', 'pipeline.publish_degraded', 'commit step',
+                    published_ref, str(recovery)], cwd=repo,
+                   env={**os.environ, 'PYTHONPATH': PROJECT_ROOT}, check=True, capture_output=True)
+    data = json.loads((recovery / 'output/website_data.json').read_text())
+    assert data['tournaments'] == ['new remote']
+    assert data['is_stale'] and data['pipeline_degraded']
+    assert 'commit step' in data['degraded_reason']
+    # Regenerate the browser/Ask assets, then exercise the publication entry
+    # point with a synthetic build response and exactly those served bytes.
+    from io import BytesIO
+    from pipeline import config, deploy_hook, site_html
+    from verify_checksums import generate_manifest
+
+    data_dir = recovery / 'docs/data'
+    data_dir.mkdir()
+    (data_dir / 'tournaments.js').write_text('const TOURNAMENT_DATA = {};')
+    (data_dir / 'performance_data.js').write_text('const PERFORMANCE_DATA = {};')
+    monkeypatch.setattr(config, 'SITE_DIR', str(recovery / 'docs'))
+    monkeypatch.setattr(config, 'OUTPUT_DIR', str(recovery / 'output'))
+    monkeypatch.setattr(config, 'WEBSITE_JSON', str(recovery / 'output/website_data.json'))
+    site_html.step_update_html()
+    expected = (data_dir / 'website_data.json').read_bytes()
+    assert json.loads(expected) == data
+    assert expected.decode() in (data_dir / 'tournaments.js').read_text()
+    candidate = recovery / 'output/forecast_candidate.json'
+    candidate.write_text(json.dumps({'asset_sha256': 'previous-unstamped-asset'}))
+    ledger = recovery / 'output/forecast_ledger.csv'
+    ledger.write_text('existing published ledger\n')
+    generate_manifest(str(recovery / 'output'))
+    checksums = recovery / 'output/checksums.json'
+    prior_checksums = checksums.read_bytes()
+
+    class Opener:
+        def open(self, request, timeout):
+            if request.get_method() == 'POST':
+                raw = json.dumps({'success': True, 'result': {
+                    'build_uuid': '00000000-0000-4000-8000-000000000001'}}).encode()
+            else:
+                assert request.full_url == deploy_hook.ASSET_URL
+                raw = expected
+            response = BytesIO(raw)
+            response.status = 200
+            return response
+
+    monkeypatch.chdir(recovery)
+    monkeypatch.setenv('CLOUDFLARE_DEPLOY_HOOK',
+                       'https://api.cloudflare.com/client/v4/workers/builds/deploy_hooks/synthetic_test_hook')
+    monkeypatch.setattr(deploy_hook.urllib.request, 'build_opener', lambda *_: Opener())
+    assert deploy_hook.main() == 0
+    assert ledger.read_text() == 'existing published ledger\n'
+    assert checksums.read_bytes() == prior_checksums
+    assert not (recovery / 'output/forecast_publications.json').exists()
+    git('add', 'output', 'docs', cwd=recovery)
+    git('commit', '-qm', 'degraded recovery', cwd=recovery)
+    git('pull', '--rebase', 'origin', branch, cwd=recovery)
+    git('push', 'origin', f'HEAD:{branch}', cwd=recovery)
+    published = json.loads(git('show', f'{branch}:output/website_data.json', cwd=remote).stdout)
+    assert published == data
+    assert git('status', '--porcelain').stdout == original_status
+    assert wd.read_bytes() == original_bytes
+
+
+def test_publication_and_provenance_use_the_successful_recovery_worktree():
+    import yaml
+    with open(os.path.join(PROJECT_ROOT, '.github/workflows/daily_update.yml')) as fh:
+        steps = yaml.safe_load(fh)['jobs']['scrape-and-update']['steps']
+    degraded = next(s for s in steps if s.get('id') == 'degraded')
+    assert 'git worktree add --detach "$recovery" "$published_ref"' in degraded['run']
+    assert 'echo "worktree=$recovery" >> "$GITHUB_OUTPUT"' in degraded['run']
+    for name in ['Request build and verify published data', 'Commit confirmed publication provenance']:
+        step = next(s for s in steps if s.get('name') == name)
+        assert step['working-directory'] == '${{ steps.degraded.outputs.worktree || github.workspace }}'

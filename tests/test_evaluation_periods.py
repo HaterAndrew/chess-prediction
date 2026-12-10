@@ -43,6 +43,19 @@ def test_current_hash_before_the_new_period_is_not_retrospective_evidence():
     assert current['frozen_on'] == periods.CURRENT_FROZEN_ON
 
 
+def test_equivalent_chart_fix_preserves_prior_forecasts_and_deduplicates_same_day():
+    previous = '60309b4f04d260a7'
+    assert previous in periods.CURRENT_FROZEN_HASHES
+    old = pd.DataFrame([_row(previous)])
+    assert periods.evaluation_blocks(old, _events(), ORIGINAL)[1]['results']['n_records'] == 1
+    ledger = pd.DataFrame([_row(previous, point=900),
+                           _row(periods.CURRENT_FROZEN_HASH, stamp='2026-11-11 20:00:00')])
+    current = periods.evaluation_blocks(ledger, _events(), ORIGINAL)[1]['results']
+    assert current['n_records'] == 1
+    assert current['pooled']['14']['mae_pct'] == 0
+    assert current['model_hashes'] == sorted(periods.CURRENT_FROZEN_HASHES)
+
+
 def test_current_unavailability_blocks_an_older_day_and_counts_the_omission():
     ledger = pd.DataFrame([_row(periods.CURRENT_FROZEN_HASH, day='2026-11-12', point=None),
                            _row(periods.CURRENT_FROZEN_HASH)])

@@ -124,7 +124,13 @@ jobs:
           git config user.name "CCA Bot"
           git config user.email "bot@users.noreply.github.com"
           git fetch origin "$GITHUB_REF_NAME"
-          python3 -m pipeline.publish_degraded "$FAILED_STEP" FETCH_HEAD
+          # A failed pull can leave the original checkout mid-rebase. Preserve
+          # it and publish recovery from a clean worktree of the remote branch.
+          recovery=$(mktemp -d "$RUNNER_TEMP/chess-degraded.XXXXXX")
+          published_ref=$(git rev-parse FETCH_HEAD)
+          git worktree add --detach "$recovery" "$published_ref"
+          python3 -m pipeline.publish_degraded "$FAILED_STEP" "$published_ref" "$recovery"
+          cd "$recovery"
           python3 -c "import auto_update; auto_update.step_update_html()"
           # Stage everything step_update_html just rewrote. On 2026-08-23 this
           # line stopped at index.html: sw.js kept precaching the previous
@@ -133,17 +139,20 @@ jobs:
           # stale. The unstaged leftovers also broke the git pull --rebase below.
           git add output/website_data.json docs/data/tournaments.js docs/data/performance_data.js docs/data/website_data.json docs/index.html docs/sw.js
           git diff --cached --quiet || git commit -m "Pipeline degraded: mark data stale ($(date +%Y-%m-%d))"
-          git pull --rebase || git pull --no-rebase
-          git push
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+          echo "worktree=$recovery" >> "$GITHUB_OUTPUT"
 
       - name: Request build and verify published data
         id: publish
+        working-directory: ${{ steps.degraded.outputs.worktree || github.workspace }}
         if: always() && github.repository == 'HaterAndrew/chess-prediction' && github.ref == 'refs/heads/main' && (steps.commit.outcome == 'success' || steps.degraded.outcome == 'success')
         env:
           CLOUDFLARE_DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
         run: python -m pipeline.deploy_hook
       - name: Commit confirmed publication provenance
         if: always() && steps.publish.outcome == 'success'
+        working-directory: ${{ steps.degraded.outputs.worktree || github.workspace }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -156,8 +165,8 @@ jobs:
           fi
           if ! git diff --cached --quiet; then
             git commit -m "Record verified site publication"
-            git pull --rebase
-            git push
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            git push origin "HEAD:$GITHUB_REF_NAME"
           fi
 
       - name: Pipeline summary

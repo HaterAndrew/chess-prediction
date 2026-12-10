@@ -5,6 +5,7 @@ import Anthropic from "@anthropic-ai/sdk";
 
 import { cachedFileId, loadData, runAgentLoop, type CachedData } from "./agent";
 import type { AskRequest, Env } from "./env";
+import { AskInputError, readAskRequest } from "./ask-request";
 import { corsPreflight, isOriginAllowed, jsonResponse } from "./http";
 import { checkDailyBudget, checkGlobalRateLimit, checkRateLimit, pricingFor, recordCost } from "./limits";
 import { proxyCcaEntryList, proxyCcaTourList } from "./cca-proxy";
@@ -65,52 +66,57 @@ export default {
       );
     }
 
-    const globalRl = await checkGlobalRateLimit(env);
-    if (!globalRl.ok) {
-      return jsonResponse(
-        { error: "rate_limited", message: "The Ask tab is busy right now — try again shortly." },
-        { status: 429, headers: { "Retry-After": String(globalRl.retryAfter ?? 60) } },
-        env,
-        request
-      );
-    }
+    try {
+      const globalRl = await checkGlobalRateLimit(env);
+      if (!globalRl.ok) {
+        return jsonResponse(
+          { error: "rate_limited", message: "The Ask tab is busy right now — try again shortly." },
+          { status: 429, headers: { "Retry-After": String(globalRl.retryAfter ?? 60) } },
+          env,
+          request
+        );
+      }
 
-    const ip = request.headers.get("cf-connecting-ip") ?? "unknown";
-    const rl = await checkRateLimit(env, ip);
-    if (!rl.ok) {
-      return jsonResponse(
-        { error: "rate_limited", message: "Too many questions in a short time — wait a minute." },
-        { status: 429, headers: { "Retry-After": String(rl.retryAfter ?? 60) } },
-        env,
-        request
-      );
-    }
+      const ip = request.headers.get("cf-connecting-ip") ?? "unknown";
+      const rl = await checkRateLimit(env, ip);
+      if (!rl.ok) {
+        return jsonResponse(
+          { error: "rate_limited", message: "Too many questions in a short time — wait a minute." },
+          { status: 429, headers: { "Retry-After": String(rl.retryAfter ?? 60) } },
+          env,
+          request
+        );
+      }
 
-    const budget = await checkDailyBudget(env);
-    if (!budget.ok) {
+      const budget = await checkDailyBudget(env);
+      if (!budget.ok) {
+        return jsonResponse(
+          {
+            error: "daily_budget_exhausted",
+            message: "Reached today's question limit — try again tomorrow.",
+          },
+          { status: 503 },
+          env,
+          request
+        );
+      }
+
+    } catch {
+      console.error(JSON.stringify({ event: "ask_failed", reason: "controls_unavailable" }));
       return jsonResponse(
-        {
-          error: "daily_budget_exhausted",
-          message: "Reached today's question limit — try again tomorrow.",
-        },
-        { status: 503 },
-        env,
-        request
+        { error: "controls_unavailable", message: "Questions are temporarily unavailable. Try again shortly." },
+        { status: 503 }, env, request
       );
     }
 
     let body: AskRequest;
     try {
-      body = (await request.json()) as AskRequest;
-    } catch {
-      return jsonResponse({ error: "bad_request", message: "Invalid JSON body." }, { status: 400 }, env, request);
-    }
-    if (!body.question || typeof body.question !== "string" || body.question.length > 2000) {
+      body = await readAskRequest(request);
+    } catch (error) {
+      if (!(error instanceof AskInputError)) throw error;
       return jsonResponse(
-        { error: "bad_request", message: "Provide a 'question' string under 2000 chars." },
-        { status: 400 },
-        env,
-        request
+        { error: error.status === 413 ? "request_too_large" : "bad_request", message: error.message },
+        { status: error.status }, env, request
       );
     }
 

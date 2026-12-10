@@ -337,11 +337,29 @@ function renderChart(t) {
     }
   };
 
-  // The figures where the lines end, on every width: the forecast ("~258",
-  // ink) beside its dot at event day, and last year's final ("2025 · 305",
-  // in the past-year grey) beside its dot. Each sits right of its dot when
-  // there is room, else left; two labels on one side that would overlap part
-  // vertically around their midpoint.
+  // Reserve a measured gutter beyond the plot. End labels must never erase
+  // registration curves when the event is close to the right canvas edge.
+  const endLabels = [];
+  if (!isDone(t) && hasForecast(t)) {
+    endLabels.push({ value: t.point_estimate, text: '~' + fmt(t.point_estimate),
+                    color: PALETTE.text, font: chartLabelFont(12, 'bold'), dot: true });
+  } else if (isDone(t) && actualData.length) {
+    const fin = actualData[actualData.length - 1].y;
+    endLabels.push({ value: fin, text: fmt(fin), color: PALETTE.actual, font: chartLabelFont(12, 'bold') });
+  }
+  if (lastYear) {
+    endLabels.push({ value: lastYear.count, text: `${lastYear.year} · ${fmt(lastYear.count)}`,
+                    color: PALETTE.hist, font: chartLabelFont(12) });
+  }
+  const endBoxH = 18, endPadX = 5, endGap = 8;
+  const measure = ctx.getContext('2d');
+  measure.save();
+  endLabels.forEach(l => {
+    measure.font = l.font;
+    l.w = _labelWidth(measure, l.text) + endPadX * 2;
+  });
+  measure.restore();
+  const endPadding = Math.max(0, ...endLabels.map(l => l.w + endGap + 2));
   const endLabelsPlugin = {
     id: 'endLabels',
     afterDraw(c) {
@@ -350,28 +368,13 @@ function renderChart(t) {
       const px = xS.getPixelForValue(new Date(t.event_start + 'T00:00:00').getTime());
       if (px < xS.left || px > xS.right) return;
       const g = c.ctx;
-      const boxH = 18, padX = 5, gap = 8;
-      const labels = [];
-      if (!isDone(t) && hasForecast(t)) {
-        labels.push({ y: yS.getPixelForValue(t.point_estimate), text: '~' + fmt(t.point_estimate),
-                      color: PALETTE.text, font: chartLabelFont(12, 'bold'), dot: true });
-      } else if (isDone(t) && actualData.length) {
-        // A finished event's own final, in its pen, beside the line's end.
-        const fin = actualData[actualData.length - 1].y;
-        labels.push({ y: yS.getPixelForValue(fin), text: fmt(fin), color: PALETTE.actual, font: chartLabelFont(12, 'bold') });
-      }
-      if (lastYear) {
-        labels.push({ y: yS.getPixelForValue(lastYear.count), text: `${lastYear.year} · ${fmt(lastYear.count)}`,
-                      color: PALETTE.hist, font: chartLabelFont(12) });
-      }
+      const boxH = endBoxH, padX = endPadX;
+      const labels = endLabels.map(l => ({ ...l, y: yS.getPixelForValue(l.value) }));
       g.save();
       labels.forEach(l => {
-        g.font = l.font;
-        l.w = _labelWidth(g, l.text) + padX * 2;
-        l.right = px + gap + l.w <= c.width - 2;
         l.by = l.y - boxH / 2;
       });
-      if (labels.length === 2 && labels[0].right === labels[1].right) {
+      if (labels.length === 2) {
         const [hi, lo] = labels[0].y <= labels[1].y ? labels : [labels[1], labels[0]];
         const need = boxH + 2;
         if (lo.by - hi.by < need) {
@@ -392,7 +395,7 @@ function renderChart(t) {
           g.strokeStyle = PALETTE.surface;
           g.stroke();
         }
-        const bx = l.right ? px + gap : px - gap - l.w;
+        const bx = c.chartArea.right + endGap;
         const by = Math.max(yS.top - boxH / 2, Math.min(l.by, yS.bottom - boxH));
         g.fillStyle = themeRgba(PALETTE.surface, 0.85);
         g.fillRect(bx, by, l.w, boxH);
@@ -715,7 +718,7 @@ function renderChart(t) {
       // vertically. Mobile only renders the "Today" pill (Early Bird +
       // Event are gated by !_isM in vertLinePlugin), so one 16px pill row
       // fits in 20px; any more steals plot area on phones.
-      layout: { padding: { top: _mobileVP() ? 20 : 40 } }
+      layout: { padding: { top: _mobileVP() ? 20 : 40, right: endPadding } }
     }
   });
 
@@ -761,7 +764,7 @@ function renderChart(t) {
 function _describeMainChart(t, canvas, d) {
   const name = `${t.family} ${t.year}`;
   const eventDate = new Date(t.event_start + 'T00:00:00');
-  const last = d.lastYear ? `; last year finished at ${fmt(d.lastYear.count)}` : '';
+  const last = d.lastYear ? `; ${d.lastYear.year} finished at ${fmt(d.lastYear.count)}` : '';
   const label = isDone(t)
     ? `${name}: ${fmt(t.current_count)} final entries, event ${fmtDate(t.event_start)}${last}.`
     : !hasForecast(t) ? `${name}: ${fmt(t.current_count)} registered; forecast unavailable.`

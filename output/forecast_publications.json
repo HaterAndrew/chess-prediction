@@ -139,6 +139,13 @@
     "rows": 31,
     "verified_at": "2026-11-10T19:01:39.508566+00:00"
   },
+  "929657a2cfa5705850df985c36e39e5e436dc04b2588ce9459d9e6a3a48b26bd": {
+    "model_hash": "ce3b996d7c0785fd",
+    "producer_as_of_date": "2026-12-10",
+    "producer_run_ts": "2026-12-10 21:52:15",
+    "rows": 34,
+    "verified_at": "2026-12-10T21:58:33.160749+00:00"
+  },
   "9583cf71823d0c6abae3fc600262f826e5ffa58b37d0da9640516834ad1bfa01": {
     "model_hash": "60309b4f04d260a7",
     "producer_as_of_date": "2026-11-29",

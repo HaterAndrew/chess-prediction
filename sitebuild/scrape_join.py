@@ -112,10 +112,11 @@ def extend_chart_daily(daily, scrape, summary, calendar, written_daily=None):
 
 
 def _peak_by_day(rows, day_of):
+    """Use gross registrations, matching cards and the model's count basis."""
     by_day = {}
     for _, r in rows.iterrows():
         day = day_of(r['date'])
-        by_day[day] = max(by_day.get(day, 0), _net(r))
+        by_day[day] = max(by_day.get(day, 0), int(r['entry_count']))
     return by_day
 
 

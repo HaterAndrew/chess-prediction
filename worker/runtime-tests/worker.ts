@@ -13,11 +13,19 @@ import type { InvoiceDiscountEvidence } from "../src/finance/types";
 import type { ReceiptCard } from "../src/finance/types";
 import { quotaDays, quotaFaults, zeroProgress, leftoverBudget, resumePersistence } from "./kv-budget";
 import type { DailySlot } from "./kv-budget";
+import { AskInputError, readAskRequest } from "../src/ask-request";
 
 const syntheticInvoice = (event: string) => `<html><head></head><body><div id="invoicecontents"><div class="invoicetname">Tournamen Name: ${event}</div><div class="invoicekey">Player's Name: Synthetic</div><div class="invoicekey">Section: </div><div class="invoicevaluesub">Sub Total</div><div class="invoicevalueextend">US $10.00</div><div class="invoicevaluesub">PayPal Contribution</div><div class="invoicevalueextend">US $0.00</div><div class="invoicevaluesub">Grand Total</div><div class="invoicevalueextend">US $10.00</div><div class="invoicefotter">Footer</div></div></body></html>`;
 
 export default {
   async fetch(request: Request): Promise<Response> {
+    if (new URL(request.url).pathname === "/ask-input") {
+      try { return Response.json(await readAskRequest(request)); }
+      catch (error) {
+        if (!(error instanceof AskInputError)) throw error;
+        return Response.json({ error: error.message }, { status: error.status });
+      }
+    }
     if (new URL(request.url).pathname === "/mapping-recovery") return mappingRecovery(request);
     if (new URL(request.url).pathname === "/recovery-priority") return recoveryPriority(request);
     const registration = await registrationRuntime(request);

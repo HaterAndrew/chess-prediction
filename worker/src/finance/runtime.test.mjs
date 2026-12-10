@@ -43,6 +43,16 @@ async function invoke(path, body) {
   return { status: response.status, body: await response.json() };
 }
 
+describe("native Worker Ask decoding", () => {
+  it("accepts Unicode and rejects malformed or oversized bodies", async () => {
+    const valid = { question: "When is the 世界 event?", history: [{ role: "user", content: "List events" }] };
+    expect(await invoke("/ask-input", valid)).toEqual({ status: 200, body: valid });
+    expect((await invoke("/ask-input", null)).status).toBe(400);
+    expect((await invoke("/ask-input", { question: "x", history: [null] })).status).toBe(400);
+    expect((await invoke("/ask-input", { question: "x", padding: "x".repeat(1024 * 1024) })).status).toBe(413);
+  });
+});
+
 describe("registration source mapping recovery", () => {
   it("retries and prioritizes an old same-day unmapped record when its exact source now matches", async () => {
     const x = (await invoke("/mapping-recovery", {})).body;

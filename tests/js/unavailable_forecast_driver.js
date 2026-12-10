@@ -5,7 +5,7 @@ const assert = require('assert/strict');
 const root = path.join(__dirname, '../..');
 const nodes = new Map();
 const node = id => {
-  if (!nodes.has(id)) nodes.set(id, { textContent: '', innerHTML: '', value: '', setAttribute() {}, getContext: () => ({}), parentNode: { appendChild() {} }, style: {}, classList: { toggle() {} } });
+  if (!nodes.has(id)) nodes.set(id, { textContent: '', innerHTML: '', value: '', setAttribute() {}, getContext: () => ({ save() {}, restore() {}, measureText: text => ({ width: text.length * 7 }) }), parentNode: { appendChild() {} }, style: {}, classList: { toggle() {} } });
   return nodes.get(id);
 };
 const frames = [];

@@ -59,10 +59,10 @@ def test_counts_lookup_is_keyed_on_the_edition(scrape):
 
 def test_daily_series_reads_one_edition_only(scrape):
     series, start = sj.scrape_daily_series(scrape, "Atlantic City Open", 2027, 3)
-    assert series == [[0, 0], [1, 1], [2, 2]]
+    assert series == [[0, 0], [1, 1], [2, 3]]
     assert start == "2026-09-15"
     series_26, start_26 = sj.scrape_daily_series(scrape, "Atlantic City Open", 2026, 424)
-    assert series_26 == [[0, 390], [4, 401]]
+    assert series_26 == [[0, 400], [4, 424]]
     assert start_26 == "2026-03-20"
 
 
@@ -70,6 +70,21 @@ def test_daily_series_falls_back_to_a_single_point(scrape):
     series, start = sj.scrape_daily_series(scrape, "Golden State Open", 2027, 0)
     assert series == [[0, 0]]
     assert start is None
+
+
+def test_withdrawals_do_not_change_the_chart_count_basis():
+    scrape = _scrape([
+        ("2026-12-08", "2027 Chicago Open", 3, 3, 0),
+        ("2026-12-09", "2027 Chicago Open", 4, 2, 2),
+        ("2026-12-09", "2027 Chicago Open", 5, 1, 4),
+        ("2026-12-10", "2027 Chicago Open", 5, 0, 5),
+    ])
+    original = scrape.copy(deep=True)
+    series, start = sj.scrape_daily_series(scrape, "Chicago Open", 2027, 5)
+    assert series == [[0, 3], [1, 5], [2, 5]]
+    assert start == "2026-12-08"
+    assert sj.consecutive_zero_scrape_days(scrape, "Chicago Open", 2027, 3) == 0
+    pd.testing.assert_frame_equal(scrape, original)
 
 
 def test_zero_streak_counts_one_edition_only(scrape):

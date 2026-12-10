@@ -31,6 +31,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -80,3 +81,9 @@ jobs:
         run: |
           current_year=$(date -u +%Y)
           CHESS_PREDICTION_SEASON=$((current_year + 1)) pytest tests/ -q
+
+      - name: Verify published data, recent nightlies and current model calibration
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python scripts/check_release_health.py
+        env:
+          GH_TOKEN: ${{ github.token }}

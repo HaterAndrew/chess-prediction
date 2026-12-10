@@ -70,13 +70,16 @@ export async function collectBatch(env: FinanceEnv, cards: ReceiptCard[], now = 
   // scheduled work. An expired session requires the one-time terminal helper.
   if (!env.CHESS_ACTION_COOKIE) {
     await env.FINANCE_KV.put("collector:status", JSON.stringify({ attempted_at: attemptedAt, ok: false, reason: "source_session_required" }));
+    console.error(JSON.stringify({ event: "finance_collection_blocked", reason: "source_session_required", resume: false }));
     return { collected: 0, failed: 1 };
   }
   let options: Array<{ id: string; title: string }>;
   try {
     options = await tournamentOptions(await client.resume(env.CHESS_ACTION_COOKIE));
   } catch (error) {
-    await env.FINANCE_KV.put("collector:status", JSON.stringify({ attempted_at: attemptedAt, ok: false, reason: safeFailure(error) }));
+    const reason = safeFailure(error);
+    await env.FINANCE_KV.put("collector:status", JSON.stringify({ attempted_at: attemptedAt, ok: false, reason }));
+    console.error(JSON.stringify({ event: "finance_collection_blocked", reason, resume: false }));
     return { collected: 0, failed: 1 };
   }
   const freshEventRequests = client.remainingRequests;
@@ -188,9 +191,11 @@ export async function collectBatch(env: FinanceEnv, cards: ReceiptCard[], now = 
       // Persist partial progress BEFORE claiming the next run can resume it.
       // A rejected checkpoint promise propagates without retrying its KV write.
       await acquisition.checkpoint();
-      await env.FINANCE_KV.put(statusKey, JSON.stringify({ attempted_at: attemptedAt, ok: false, reason: safeFailure(error), source_policy_version: SOURCE_POLICY_VERSION,
-        resume: refresh || ["source_request_limit", "order_cache_read_limit"].includes(reason)
-          && (acquisition.progressed > 0 || reason === "source_request_limit" && leftoverSourceBudget) }));
+      const resume = refresh || ["source_request_limit", "order_cache_read_limit"].includes(reason)
+        && (acquisition.progressed > 0 || reason === "source_request_limit" && leftoverSourceBudget);
+      await env.FINANCE_KV.put(statusKey, JSON.stringify({ attempted_at: attemptedAt, ok: false, reason, source_policy_version: SOURCE_POLICY_VERSION, resume }));
+      // Log only allowlisted health metadata, after resumability is persisted.
+      console.error(JSON.stringify({ event: "finance_event_failed", reason, resume }));
       failed++;
       if (["source_request_limit", "order_cache_read_limit"].includes(reason)) break;
     }

@@ -2,93 +2,93 @@
   "files": [
     {
       "filename": "daily_registration_counts.csv",
-      "sha256": "067283a5219739a3bb6452fa6069db506c2355a396620b90948cb95987111066",
+      "sha256": "0ee43e397510f79c8be411027323290d3efd97b6e345ec0d2338fdb4784a86ee",
       "row_count": 14096,
-      "timestamp": "2026-12-09T12:54:58Z"
+      "timestamp": "2026-12-10T15:27:21Z"
     },
     {
       "filename": "daily_scrape.csv",
-      "sha256": "32df3b503eed82a964ab2000f0a301d24011caa5da8874baa2a42b9e637bdace",
-      "row_count": 4812,
-      "timestamp": "2026-12-09T12:54:58Z"
+      "sha256": "6a4eef32fedb774b70af153ba38fe82fd0a41f8a37ad6b088d319e52a196ddd8",
+      "row_count": 4830,
+      "timestamp": "2026-12-10T15:27:21Z"
     },
     {
       "filename": "edition_registry.csv",
       "sha256": "d42656eab2a64a65c6c450110c389be4f802219ae66cb3cfc5dce83c7314467e",
       "row_count": 1133,
-      "timestamp": "2026-12-09T12:54:58Z"
+      "timestamp": "2026-12-10T15:27:21Z"
     },
     {
       "filename": "final_count_corrections.csv",
       "sha256": "676a1df0e8ee0327a0c4195a8bf63c96634104efd1fe8ba227d36fc1b407ca45",
       "row_count": 8,
-      "timestamp": "2026-12-09T12:54:58Z"
+      "timestamp": "2026-12-10T15:27:21Z"
     },
     {
       "filename": "forecast_ledger.csv",
       "sha256": "d06038687c377ec63dfbdc1fc1f4229a3ee2ffd0fa29cb592150deeabbb963d2",
       "row_count": 3157,
-      "timestamp": "2026-12-09T12:54:58Z"
+      "timestamp": "2026-12-10T15:27:21Z"
     },
     {
       "filename": "forecast_ledger_backfill.csv",
       "sha256": "326b33f00d74c85640795de37a1f5a6c214ad8c316e9b50a231410f11f52651b",
       "row_count": 4654,
-      "timestamp": "2026-12-09T12:54:58Z"
+      "timestamp": "2026-12-10T15:27:21Z"
     },
     {
       "filename": "historical_standings.csv",
       "sha256": "a684c9d3621df198566e3e59cb511e98d99675be9e508bab07312ed34a4c3b61",
       "row_count": 890,
-      "timestamp": "2026-12-09T12:54:58Z"
+      "timestamp": "2026-12-10T15:27:21Z"
     },
     {
       "filename": "historical_tournaments.csv",
       "sha256": "dafe8ddac26d43228bc57c1babaf7cedfe45249f5085a5abae2f4f6b5a7ad23c",
       "row_count": 756,
-      "timestamp": "2026-12-09T12:54:58Z"
+      "timestamp": "2026-12-10T15:27:21Z"
     },
     {
       "filename": "tournament_fees.csv",
       "sha256": "9feb0c862800bac30082beb8304faf112e02e1de80e0374ca3bacadcce70f19b",
       "row_count": 122,
-      "timestamp": "2026-12-09T12:54:58Z"
+      "timestamp": "2026-12-10T15:27:21Z"
     },
     {
       "filename": "tournament_metadata.csv",
       "sha256": "ea29eccb48a467d3301171b1b22b13d25c0d1104f58908b93dc74ac038f76c40",
       "row_count": 339,
-      "timestamp": "2026-12-09T12:54:58Z"
+      "timestamp": "2026-12-10T15:27:21Z"
     },
     {
       "filename": "tournament_summary.csv",
-      "sha256": "9dd4e668ff0dba63a07a9cde63528af4a95f91b120781e6932d2756dc5d742f6",
+      "sha256": "51dad95bdbccb6da97b0550af63d319f42e8e15378a7725b5702e88d703d1e3c",
       "row_count": 793,
-      "timestamp": "2026-12-09T12:54:58Z"
+      "timestamp": "2026-12-10T15:27:21Z"
     },
     {
       "filename": "update_log.csv",
-      "sha256": "39c7d0088a40c0c3f42004d11ef66267baf57a7e86464c60a5438d3977e24615",
-      "row_count": 6005,
-      "timestamp": "2026-12-09T12:54:58Z"
+      "sha256": "393b893bc0688b3a3495371801f11a255b25bdc8f98216aa7c12eb434ed34f42",
+      "row_count": 6019,
+      "timestamp": "2026-12-10T15:27:21Z"
     },
     {
       "filename": "walk_forward_records.csv",
-      "sha256": "d4a6cab4ede6febc0136216f1b4a25b033629e93357b1d0efc35df718d63e75e",
+      "sha256": "2aa8bec7a3de2e397862e40e5377a4bfc1f7fa86625a319d59957d5e334f6f30",
       "row_count": 1118,
-      "timestamp": "2026-12-09T12:54:58Z"
+      "timestamp": "2026-12-10T15:27:21Z"
     },
     {
       "filename": "walk_in_family_stats.csv",
       "sha256": "206c7a368cec70b3c29e77fed4fee7ef9b13a0f37b2f45805a978abd6c0740f4",
       "row_count": 49,
-      "timestamp": "2026-12-09T12:54:58Z"
+      "timestamp": "2026-12-10T15:27:21Z"
     },
     {
       "filename": "walk_in_multipliers.csv",
       "sha256": "2302bcf375352bf57245f02d8072d2ff0d229a661a97eb5d689bbc4a8be947db",
       "row_count": 453,
-      "timestamp": "2026-12-09T12:54:58Z"
+      "timestamp": "2026-12-10T15:27:21Z"
     }
   ]
 }

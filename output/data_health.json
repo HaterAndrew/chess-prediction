@@ -1,24 +1,18 @@
 {
-  "generated": "2026-12-10",
-  "scanned_at": "2026-12-10T21:56:58",
+  "generated": "2026-12-11",
+  "scanned_at": "2026-12-11T16:29:30",
   "counts": {
     "CRITICAL": 0,
     "HIGH": 0,
-    "MEDIUM": 2,
-    "INFO": 18
+    "MEDIUM": 1,
+    "INFO": 21
   },
   "findings": [
     {
       "severity": "MEDIUM",
       "mode": "large-withdrawal-gap",
-      "family": "Western Class Championships",
-      "message": "1 of 3 scraped entries withdrawn (33%) as of 2026-12-10"
-    },
-    {
-      "severity": "MEDIUM",
-      "mode": "large-withdrawal-gap",
       "family": "Chicago Open",
-      "message": "1 of 3 scraped entries withdrawn (33%) as of 2026-12-10"
+      "message": "1 of 3 scraped entries withdrawn (33%) as of 2026-12-11"
     },
     {
       "severity": "INFO",
@@ -89,6 +83,12 @@
     {
       "severity": "INFO",
       "mode": "roster-pending",
+      "family": "DC International",
+      "message": "interim estimate \u2014 not in trained roster yet (pending verified registration timestamps)"
+    },
+    {
+      "severity": "INFO",
+      "mode": "roster-pending",
       "family": "Mid-America Open",
       "message": "interim estimate \u2014 not in trained roster yet (pending verified registration timestamps)"
     },
@@ -114,6 +114,18 @@
       "severity": "INFO",
       "mode": "roster-pending",
       "family": "Western Class Championships",
+      "message": "interim estimate \u2014 not in trained roster yet (pending verified registration timestamps)"
+    },
+    {
+      "severity": "INFO",
+      "mode": "roster-pending",
+      "family": "World Open lower sections",
+      "message": "interim estimate \u2014 not in trained roster yet (pending verified registration timestamps)"
+    },
+    {
+      "severity": "INFO",
+      "mode": "roster-pending",
+      "family": "World Open top 6 sections",
       "message": "interim estimate \u2014 not in trained roster yet (pending verified registration timestamps)"
     },
     {

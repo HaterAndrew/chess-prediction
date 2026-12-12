@@ -4,91 +4,91 @@
       "filename": "daily_registration_counts.csv",
       "sha256": "0ee43e397510f79c8be411027323290d3efd97b6e345ec0d2338fdb4784a86ee",
       "row_count": 14096,
-      "timestamp": "2026-12-12T15:40:39Z"
+      "timestamp": "2026-12-12T15:42:15Z"
     },
     {
       "filename": "daily_scrape.csv",
       "sha256": "90a6e58088314c1eb95d47ce686b13da50a5bf5ea5e42f9310a24018c1a06988",
       "row_count": 4872,
-      "timestamp": "2026-12-12T15:40:39Z"
+      "timestamp": "2026-12-12T15:42:15Z"
     },
     {
       "filename": "edition_registry.csv",
       "sha256": "39d55f1255898dd165dd88d1a23570a1b9219f1c61ba4e7c197c8e3280ac6424",
       "row_count": 1136,
-      "timestamp": "2026-12-12T15:40:39Z"
+      "timestamp": "2026-12-12T15:42:15Z"
     },
     {
       "filename": "final_count_corrections.csv",
       "sha256": "676a1df0e8ee0327a0c4195a8bf63c96634104efd1fe8ba227d36fc1b407ca45",
       "row_count": 8,
-      "timestamp": "2026-12-12T15:40:39Z"
+      "timestamp": "2026-12-12T15:42:15Z"
     },
     {
       "filename": "forecast_ledger.csv",
-      "sha256": "f175db0c76d9230dcce21c235fc14b931f5e5b174f0aa75d62b492b0d37e5d7e",
-      "row_count": 3262,
-      "timestamp": "2026-12-12T15:40:39Z"
+      "sha256": "80bf4ac4edcabf671cef2a6d72bbc1146af1d42fd8e706126dcd2514b9e7267c",
+      "row_count": 3301,
+      "timestamp": "2026-12-12T15:42:15Z"
     },
     {
       "filename": "forecast_ledger_backfill.csv",
       "sha256": "326b33f00d74c85640795de37a1f5a6c214ad8c316e9b50a231410f11f52651b",
       "row_count": 4654,
-      "timestamp": "2026-12-12T15:40:39Z"
+      "timestamp": "2026-12-12T15:42:15Z"
     },
     {
       "filename": "historical_standings.csv",
       "sha256": "a684c9d3621df198566e3e59cb511e98d99675be9e508bab07312ed34a4c3b61",
       "row_count": 890,
-      "timestamp": "2026-12-12T15:40:39Z"
+      "timestamp": "2026-12-12T15:42:15Z"
     },
     {
       "filename": "historical_tournaments.csv",
       "sha256": "dafe8ddac26d43228bc57c1babaf7cedfe45249f5085a5abae2f4f6b5a7ad23c",
       "row_count": 756,
-      "timestamp": "2026-12-12T15:40:39Z"
+      "timestamp": "2026-12-12T15:42:15Z"
     },
     {
       "filename": "tournament_fees.csv",
       "sha256": "9feb0c862800bac30082beb8304faf112e02e1de80e0374ca3bacadcce70f19b",
       "row_count": 122,
-      "timestamp": "2026-12-12T15:40:39Z"
+      "timestamp": "2026-12-12T15:42:15Z"
     },
     {
       "filename": "tournament_metadata.csv",
       "sha256": "577f12cabd29d1072be8221539acff472f429a2672c5bcab345aacfc547ed071",
       "row_count": 342,
-      "timestamp": "2026-12-12T15:40:39Z"
+      "timestamp": "2026-12-12T15:42:15Z"
     },
     {
       "filename": "tournament_summary.csv",
       "sha256": "5c597d73ac016aca136db6131de1c667b4d193067a0ec425295c5047b8586324",
       "row_count": 794,
-      "timestamp": "2026-12-12T15:40:39Z"
+      "timestamp": "2026-12-12T15:42:15Z"
     },
     {
       "filename": "update_log.csv",
       "sha256": "d92f3b3a9921bf90ae09ed195411d2aa0f3dd39bf0f4b87f92a1da6310b95424",
       "row_count": 6106,
-      "timestamp": "2026-12-12T15:40:39Z"
+      "timestamp": "2026-12-12T15:42:15Z"
     },
     {
       "filename": "walk_forward_records.csv",
       "sha256": "2aa8bec7a3de2e397862e40e5377a4bfc1f7fa86625a319d59957d5e334f6f30",
       "row_count": 1118,
-      "timestamp": "2026-12-12T15:40:39Z"
+      "timestamp": "2026-12-12T15:42:15Z"
     },
     {
       "filename": "walk_in_family_stats.csv",
       "sha256": "206c7a368cec70b3c29e77fed4fee7ef9b13a0f37b2f45805a978abd6c0740f4",
       "row_count": 49,
-      "timestamp": "2026-12-12T15:40:39Z"
+      "timestamp": "2026-12-12T15:42:15Z"
     },
     {
       "filename": "walk_in_multipliers.csv",
       "sha256": "2302bcf375352bf57245f02d8072d2ff0d229a661a97eb5d689bbc4a8be947db",
       "row_count": 453,
-      "timestamp": "2026-12-12T15:40:39Z"
+      "timestamp": "2026-12-12T15:42:15Z"
     }
   ]
 }

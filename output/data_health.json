@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-11",
-  "scanned_at": "2026-12-11T16:29:30",
+  "generated": "2026-12-12",
+  "scanned_at": "2026-12-12T15:40:39",
   "counts": {
     "CRITICAL": 0,
     "HIGH": 0,
@@ -12,7 +12,7 @@
       "severity": "MEDIUM",
       "mode": "large-withdrawal-gap",
       "family": "Chicago Open",
-      "message": "1 of 3 scraped entries withdrawn (33%) as of 2026-12-11"
+      "message": "1 of 3 scraped entries withdrawn (33%) as of 2026-12-12"
     },
     {
       "severity": "INFO",
@@ -71,6 +71,12 @@
     {
       "severity": "INFO",
       "mode": "roster-pending",
+      "family": "Western Class Championships",
+      "message": "model prediction from live scrape \u2014 not in trained roster yet (pending verified registration timestamps)"
+    },
+    {
+      "severity": "INFO",
+      "mode": "roster-pending",
       "family": "Atlantic City Open",
       "message": "interim estimate \u2014 not in trained roster yet (pending verified registration timestamps)"
     },
@@ -108,12 +114,6 @@
       "severity": "INFO",
       "mode": "roster-pending",
       "family": "Southern Class Championships",
-      "message": "interim estimate \u2014 not in trained roster yet (pending verified registration timestamps)"
-    },
-    {
-      "severity": "INFO",
-      "mode": "roster-pending",
-      "family": "Western Class Championships",
       "message": "interim estimate \u2014 not in trained roster yet (pending verified registration timestamps)"
     },
     {

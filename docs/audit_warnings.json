@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11 16:26:33",
+  "generated": "2026-12-12 15:37:11",
   "count": 4,
   "total_occurrences": 4,
   "warnings": [
@@ -7,25 +7,25 @@
       "step": "Validate scraped data",
       "text": "No readable entry list for 2027 World Open, top 6 sections (https://www.chessaction.com/tournaments/advance_entry_list.php?tid=nKimng==); withdrawals unknown, kept index count 0",
       "count": 1,
-      "generated": "2026-12-11 16:26:33"
+      "generated": "2026-12-12 15:37:11"
     },
     {
       "step": "Verify dates against canonical sources (tools/verify_dates.py)",
       "text": "source-parse failure \u2014 DC International 2027: pattern \"DC International\" not found in chesstour.com schedule",
       "count": 1,
-      "generated": "2026-12-11 16:26:33"
+      "generated": "2026-12-12 15:37:11"
     },
     {
       "step": "Verify dates against canonical sources (tools/verify_dates.py)",
       "text": "date drift \u2014 World Open top 6 sections 2027: metadata=2027-07-01 canonical=2027-07-05 drift=4 days",
       "count": 1,
-      "generated": "2026-12-11 16:26:33"
+      "generated": "2026-12-12 15:37:11"
     },
     {
       "step": "Scan prediction data health (data_health.py)",
       "text": "data-health: 1 MEDIUM finding(s) \u2014 see output/data_health.json",
       "count": 1,
-      "generated": "2026-12-11 16:26:33"
+      "generated": "2026-12-12 15:37:11"
     }
   ]
 }

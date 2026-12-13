@@ -6,6 +6,13 @@
     "rows": 34,
     "verified_at": "2026-12-08T12:00:27.850962+00:00"
   },
+  "047ae5a777ce58a11b68131271d0dbf1a39d3ed83c9934b223fdee142c45f1ca": {
+    "model_hash": "ce3b996d7c0785fd",
+    "producer_as_of_date": "2026-12-13",
+    "producer_run_ts": "2026-12-13 14:27:59",
+    "rows": 39,
+    "verified_at": "2026-12-13T14:31:30.681761+00:00"
+  },
   "04c04fc9c3f8bcc3b424775b965e70547cb1aa8f5df4a8c0b89c6a31fcee730d": {
     "model_hash": "60309b4f04d260a7",
     "producer_as_of_date": "2026-11-29",

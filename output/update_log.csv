@@ -1,43 +1,4 @@
 run_timestamp,family,status,current_count,point_estimate,ci_lower,ci_upper,days_remaining,prediction_source,year
-2026-09-15 06:10:59,Midwest Class Championships,live,38,285,255,318,24,model,
-2026-09-15 06:10:59,Eastern Class Championships,live,36,233,204,266,31,model,
-2026-09-15 06:10:59,Eastern Chess Congress,live,47,487,452,525,38,model,
-2026-09-15 06:10:59,Los Angeles Open,live,21,392,355,432,52,model,
-2026-09-15 06:10:59,Kings Island Open,live,14,346,318,364,59,metadata_historical_avg,
-2026-09-15 06:10:59,National Chess Congress,live,23,623,572,677,73,metadata_historical_avg,
-2026-09-15 06:10:59,North American Open,live,116,1081,946,1199,102,metadata_historical_avg,
-2026-09-15 06:10:59,Eastern Open,live,1,387,367,404,102,metadata_historical_avg,
-2026-09-15 06:10:59,Boston Chess Congress,complete,359,359,359,359,0,final,
-2026-09-15 06:10:59,Liberty Bell Open,complete,564,564,564,564,0,final,
-2026-09-15 06:10:59,Golden State Open,complete,387,387,387,387,0,final,
-2026-09-15 06:10:59,George Washington Open,complete,209,209,209,209,0,final,
-2026-09-15 06:10:59,Southwest Class Championships,complete,492,492,492,492,0,final,
-2026-09-15 06:10:59,Atlantic City Open,complete,424,424,424,424,0,final,
-2026-09-15 06:10:59,Western Class Championships,complete,318,318,318,318,0,final,
-2026-09-15 06:10:59,Mid-America Open,complete,200,200,200,200,0,final,
-2026-09-15 06:10:59,New York State High School Championship,complete,198,198,198,198,0,final,
-2026-09-15 06:10:59,New York State Senior Championship With Young Adult Mi,complete,61,61,61,61,0,final,
-2026-09-15 06:10:59,New York State Scholastic Championships Grades K-8,complete,1753,1753,1753,1753,0,final,
-2026-09-15 06:10:59,Chicago Open,complete,917,917,917,917,0,final,
-2026-09-15 06:10:59,World Open top 6 sections,complete,1066,1066,1066,1066,0,final,
-2026-09-15 06:10:59,World Open lower sections,complete,93,93,93,93,0,final,
-2026-09-15 06:10:59,DC International,complete,107,107,107,107,0,final,
-2026-09-15 06:10:59,Southern Class Championships,complete,195,195,195,195,0,final,
-2026-09-15 06:10:59,New York State Open,complete,109,109,109,109,0,final,
-2026-09-15 06:10:59,DC Open,complete,188,188,188,188,0,final,
-2026-09-15 06:10:59,Chicago Class,complete,288,288,288,288,0,final,
-2026-09-15 06:10:59,Bradley Open,complete,209,209,209,209,0,final,
-2026-09-15 06:10:59,Hartford Open,complete,206,206,206,206,0,final,
-2026-09-15 06:10:59,Pittsburgh Open,complete,170,170,170,170,0,final,
-2026-09-15 06:10:59,Pacific Coast Open,complete,394,394,394,394,0,final,
-2026-09-15 06:10:59,Cleveland Open,complete,179,179,179,179,0,final,
-2026-09-15 06:10:59,Atlantic Open,complete,242,242,242,242,0,settled_actual,
-2026-09-15 06:10:59,Central California Open,complete,169,169,169,169,0,settled_actual,
-2026-09-15 06:10:59,Continental Open,complete,266,266,266,266,0,settled_actual,
-2026-09-15 06:10:59,Indianapolis Open,complete,180,180,180,180,0,settled_actual,
-2026-09-15 06:10:59,New York State Championship,complete,332,332,332,332,0,settled_actual,
-2026-09-15 06:10:59,Southern Open,complete,206,206,206,206,0,settled_actual,
-2026-09-15 06:10:59,World Open Under 13 Championship,complete,82,82,82,82,0,settled_actual,
 2026-09-16 06:03:54,Midwest Class Championships,live,42,287,256,321,23,model,
 2026-09-16 06:03:54,Eastern Class Championships,live,39,236,208,267,30,model,
 2026-09-16 06:03:54,Eastern Chess Congress,live,49,487,453,524,37,model,
@@ -6122,3 +6083,59 @@ run_timestamp,family,status,current_count,point_estimate,ci_lower,ci_upper,days_
 2026-12-13 14:27:59,New York State Championship,complete,332,332,332,332,0,final,2026
 2026-12-13 14:27:59,Southern Open,complete,206,206,206,206,0,final,2026
 2026-12-13 14:27:59,World Open Under 13 Championship,complete,86,86,86,86,0,final,2026
+2026-12-14 15:40:53,North American Open,live,780,1175,1086,1270,12,model,2026
+2026-12-14 15:40:53,Eastern Open,live,103,381,349,414,12,model,2026
+2026-12-14 15:40:53,Boston Chess Congress,live,45,346,313,382,25,model,2027
+2026-12-14 15:40:53,Liberty Bell Open,live,52,559,505,619,32,model,2027
+2026-12-14 15:40:53,Golden State Open,live,21,365,323,412,32,model,2027
+2026-12-14 15:40:53,Southwest Class Championships,live,24,474,431,522,59,model,2027
+2026-12-14 15:40:53,George Washington Open,live,2,213,172,255,74,model,2027
+2026-12-14 15:40:53,Saratoga Tournament Of-The-Ages Open,live,2,18,12,25,74,metadata_historical_avg,2027
+2026-12-14 15:40:53,New York State Senior Championship,live,1,40,32,49,74,metadata_historical_avg,2027
+2026-12-14 15:40:53,New York State High School Championship,live,9,201,162,241,75,model,2027
+2026-12-14 15:40:53,New York State Scholastic Championships Grades K-8,live,184,1744,1695,1792,82,model,2027
+2026-12-14 15:40:53,Western Class Championships,live,3,330,266,395,88,model,2027
+2026-12-14 15:40:53,Mid-America Open,live,2,283,231,324,95,metadata_historical_avg,2027
+2026-12-14 15:40:53,Southern Class Championships,live,5,214,182,261,95,metadata_historical_avg,2027
+2026-12-14 15:40:53,Atlantic City Open,live,2,465,419,523,100,metadata_historical_avg,2027
+2026-12-14 15:40:53,Chicago Open,live,3,903,851,952,164,metadata_historical_avg,2027
+2026-12-14 15:40:53,DC International,live,0,119,97,145,192,metadata_historical_avg,2027
+2026-12-14 15:40:53,World Open lower sections,live,0,132,96,151,193,metadata_historical_avg,2027
+2026-12-14 15:40:53,World Open top 6 sections,live,0,1201,1095,1327,199,metadata_historical_avg,2027
+2026-12-14 15:40:53,Boston Chess Congress,complete,359,359,359,359,0,final,2026
+2026-12-14 15:40:53,Liberty Bell Open,complete,564,564,564,564,0,final,2026
+2026-12-14 15:40:53,Golden State Open,complete,387,387,387,387,0,final,2026
+2026-12-14 15:40:53,George Washington Open,complete,209,209,209,209,0,final,2026
+2026-12-14 15:40:53,Southwest Class Championships,complete,492,492,492,492,0,final,2026
+2026-12-14 15:40:53,Atlantic City Open,complete,424,424,424,424,0,final,2026
+2026-12-14 15:40:53,Western Class Championships,complete,318,318,318,318,0,final,2026
+2026-12-14 15:40:53,Mid-America Open,complete,200,200,200,200,0,final,2026
+2026-12-14 15:40:53,New York State High School Championship,complete,198,198,198,198,0,final,2026
+2026-12-14 15:40:53,New York State Senior Championship With Young Adult Mi,complete,61,61,61,61,0,final,2026
+2026-12-14 15:40:53,New York State Scholastic Championships Grades K-8,complete,1753,1753,1753,1753,0,final,2026
+2026-12-14 15:40:53,Chicago Open,complete,917,917,917,917,0,final,2026
+2026-12-14 15:40:53,World Open top 6 sections,complete,1111,1111,1111,1111,0,final,2026
+2026-12-14 15:40:53,World Open lower sections,complete,96,96,96,96,0,final,2026
+2026-12-14 15:40:53,DC International,complete,107,107,107,107,0,final,2026
+2026-12-14 15:40:53,Southern Class Championships,complete,195,195,195,195,0,final,2026
+2026-12-14 15:40:53,New York State Open,complete,109,109,109,109,0,final,2026
+2026-12-14 15:40:53,DC Open,complete,188,188,188,188,0,final,2026
+2026-12-14 15:40:53,Chicago Class,complete,303,303,303,303,0,final,2026
+2026-12-14 15:40:53,Bradley Open,complete,209,209,209,209,0,final,2026
+2026-12-14 15:40:53,Hartford Open,complete,206,206,206,206,0,final,2026
+2026-12-14 15:40:53,Pittsburgh Open,complete,170,170,170,170,0,final,2026
+2026-12-14 15:40:53,Pacific Coast Open,complete,394,394,394,394,0,final,2026
+2026-12-14 15:40:53,Cleveland Open,complete,179,179,179,179,0,final,2026
+2026-12-14 15:40:53,Atlantic Open,complete,242,242,242,242,0,final,2026
+2026-12-14 15:40:53,Central California Open,complete,169,169,169,169,0,final,2026
+2026-12-14 15:40:53,Continental Open,complete,280,280,280,280,0,final,2026
+2026-12-14 15:40:53,Eastern Chess Congress,complete,446,446,446,446,0,final,2026
+2026-12-14 15:40:53,Eastern Class Championships,complete,206,206,206,206,0,final,2026
+2026-12-14 15:40:53,Indianapolis Open,complete,180,180,180,180,0,final,2026
+2026-12-14 15:40:53,Kings Island Open,complete,294,294,294,294,0,final,2026
+2026-12-14 15:40:53,Los Angeles Open,complete,306,306,306,306,0,final,2026
+2026-12-14 15:40:53,Midwest Class Championships,complete,237,237,237,237,0,final,2026
+2026-12-14 15:40:53,National Chess Congress,complete,679,679,679,679,0,final,2026
+2026-12-14 15:40:53,New York State Championship,complete,332,332,332,332,0,final,2026
+2026-12-14 15:40:53,Southern Open,complete,206,206,206,206,0,final,2026
+2026-12-14 15:40:53,World Open Under 13 Championship,complete,86,86,86,86,0,final,2026

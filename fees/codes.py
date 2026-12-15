@@ -112,6 +112,8 @@ UNMAPPED_CODES = {
     # Blitz and Game/50. eccb26 is the Eastern Class Blitz Championship.
     "chccb", "woac", "wob", "woq", "woseven", "wog50", "eccb",
     "lbob", "swccb",
+    # 2027 blitz flyers for Atlantic City Open, Mid-America Open and Western Class.
+    "acob", "maob", "wccb",
 }
 
 

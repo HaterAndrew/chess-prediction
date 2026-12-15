@@ -36,7 +36,7 @@ def test_age_group_event_retains_its_existing_registry_family():
     assert "nytoa" not in UNMAPPED_CODES
 
 
-@pytest.mark.parametrize("code", ["lbob", "swccb"])
+@pytest.mark.parametrize("code", ["lbob", "swccb", "acob", "maob", "wccb"])
 def test_new_separate_event_flyers_are_explicitly_accounted_for(code):
     assert code in UNMAPPED_CODES
     assert code not in FAMILY_TO_CODE.values()

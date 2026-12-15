@@ -14,4 +14,4 @@ beautifulsoup4==4.15.0
 # major releases have broken pandera before.
 pandera[pandas]==0.36.0
 pydantic==2.14.4
-typeguard==4.6.1
+typeguard==4.7.0

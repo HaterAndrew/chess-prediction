@@ -125,6 +125,13 @@
     "rows": 30,
     "verified_at": "2026-11-18T08:38:19.236536+00:00"
   },
+  "78e023937347696900983a327c6038fbe34b6545d6c988938e57f1fbe027ed1a": {
+    "model_hash": "ce3b996d7c0785fd",
+    "producer_as_of_date": "2026-12-15",
+    "producer_run_ts": "2026-12-15 10:05:18",
+    "rows": 39,
+    "verified_at": "2026-12-15T10:09:52.037430+00:00"
+  },
   "8824c766ad3738521b0c45862a0e15b602583223feee6d654b04ef3b3b36d51c": {
     "model_hash": "60309b4f04d260a7",
     "producer_as_of_date": "2026-11-17",

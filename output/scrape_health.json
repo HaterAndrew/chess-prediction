@@ -1502,5 +1502,13 @@
     "error_count": 0,
     "warning_count": 1,
     "duration_seconds": 153.9
+  },
+  {
+    "timestamp": "2026-12-16 12:31:43",
+    "success": true,
+    "row_count": 21,
+    "error_count": 0,
+    "warning_count": 1,
+    "duration_seconds": 280.7
   }
 ]

@@ -4,91 +4,91 @@
       "filename": "daily_registration_counts.csv",
       "sha256": "0ee43e397510f79c8be411027323290d3efd97b6e345ec0d2338fdb4784a86ee",
       "row_count": 14096,
-      "timestamp": "2026-12-17T07:26:03Z"
+      "timestamp": "2026-12-18T06:41:23Z"
     },
     {
       "filename": "daily_scrape.csv",
-      "sha256": "7b32b5f50c3f7cea942f93b2257aa44e637cbafe80733eb8d98f231bc9b48d11",
-      "row_count": 4977,
-      "timestamp": "2026-12-17T07:26:03Z"
+      "sha256": "9b04cceefe471d2555d4e7dddf8c15bbc888b87dde5dc4ebc910991cdff047b3",
+      "row_count": 4998,
+      "timestamp": "2026-12-18T06:41:23Z"
     },
     {
       "filename": "edition_registry.csv",
       "sha256": "34656d5582ed670fa7e4acf675648cf0744aec8ffeb24c801b7d17bb0008cdb9",
       "row_count": 1136,
-      "timestamp": "2026-12-17T07:26:03Z"
+      "timestamp": "2026-12-18T06:41:23Z"
     },
     {
       "filename": "final_count_corrections.csv",
       "sha256": "676a1df0e8ee0327a0c4195a8bf63c96634104efd1fe8ba227d36fc1b407ca45",
       "row_count": 8,
-      "timestamp": "2026-12-17T07:26:03Z"
+      "timestamp": "2026-12-18T06:41:23Z"
     },
     {
       "filename": "forecast_ledger.csv",
       "sha256": "a4967e350ea592a6378aa33e32d4133f762f223cc51aa2ddb2cd69b244e640e2",
       "row_count": 3535,
-      "timestamp": "2026-12-17T07:26:03Z"
+      "timestamp": "2026-12-18T06:41:23Z"
     },
     {
       "filename": "forecast_ledger_backfill.csv",
       "sha256": "326b33f00d74c85640795de37a1f5a6c214ad8c316e9b50a231410f11f52651b",
       "row_count": 4654,
-      "timestamp": "2026-12-17T07:26:03Z"
+      "timestamp": "2026-12-18T06:41:23Z"
     },
     {
       "filename": "historical_standings.csv",
       "sha256": "a684c9d3621df198566e3e59cb511e98d99675be9e508bab07312ed34a4c3b61",
       "row_count": 890,
-      "timestamp": "2026-12-17T07:26:03Z"
+      "timestamp": "2026-12-18T06:41:23Z"
     },
     {
       "filename": "historical_tournaments.csv",
       "sha256": "dafe8ddac26d43228bc57c1babaf7cedfe45249f5085a5abae2f4f6b5a7ad23c",
       "row_count": 756,
-      "timestamp": "2026-12-17T07:26:03Z"
+      "timestamp": "2026-12-18T06:41:23Z"
     },
     {
       "filename": "tournament_fees.csv",
       "sha256": "5510fbfaa007821882e5ab10e686cf38d101f84b5bb8f02a1138ef44d81298fa",
       "row_count": 130,
-      "timestamp": "2026-12-17T07:26:03Z"
+      "timestamp": "2026-12-18T06:41:23Z"
     },
     {
       "filename": "tournament_metadata.csv",
       "sha256": "6904f7bdbbf377b51fa922bded9c90da524f16192c58c7113a4f2e8785697562",
       "row_count": 342,
-      "timestamp": "2026-12-17T07:26:03Z"
+      "timestamp": "2026-12-18T06:41:23Z"
     },
     {
       "filename": "tournament_summary.csv",
-      "sha256": "f659707e57ed02ee2f543d117d4a2bce0254734aa2097cf9af92d2cb539c0e19",
+      "sha256": "005d87af8ca11bf21ffc45598fbeb7b124f1434931e87897cfc4c321994c1c6e",
       "row_count": 794,
-      "timestamp": "2026-12-17T07:26:03Z"
+      "timestamp": "2026-12-18T06:41:23Z"
     },
     {
       "filename": "update_log.csv",
-      "sha256": "2675338f4e577ec1b53e10b4065ff338ba99ac90af640f2e3d7384920f19be12",
-      "row_count": 6190,
-      "timestamp": "2026-12-17T07:26:03Z"
+      "sha256": "ac2d23b68f2d91c42868950673ca3c47e4ff9af131975eb68778b322cc9e37ef",
+      "row_count": 6198,
+      "timestamp": "2026-12-18T06:41:23Z"
     },
     {
       "filename": "walk_forward_records.csv",
       "sha256": "2aa8bec7a3de2e397862e40e5377a4bfc1f7fa86625a319d59957d5e334f6f30",
       "row_count": 1118,
-      "timestamp": "2026-12-17T07:26:03Z"
+      "timestamp": "2026-12-18T06:41:23Z"
     },
     {
       "filename": "walk_in_family_stats.csv",
       "sha256": "206c7a368cec70b3c29e77fed4fee7ef9b13a0f37b2f45805a978abd6c0740f4",
       "row_count": 49,
-      "timestamp": "2026-12-17T07:26:03Z"
+      "timestamp": "2026-12-18T06:41:23Z"
     },
     {
       "filename": "walk_in_multipliers.csv",
       "sha256": "2302bcf375352bf57245f02d8072d2ff0d229a661a97eb5d689bbc4a8be947db",
       "row_count": 453,
-      "timestamp": "2026-12-17T07:26:03Z"
+      "timestamp": "2026-12-18T06:41:23Z"
     }
   ]
 }

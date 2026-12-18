@@ -5,7 +5,7 @@
 pandas==3.1.2
 numpy==2.5.5
 scipy==1.18.1
-scikit-learn==1.9.1
+scikit-learn==1.10.0
 requests==2.34.2
 urllib3==2.8.0
 beautifulsoup4==4.15.0

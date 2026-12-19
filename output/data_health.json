@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-18",
-  "scanned_at": "2026-12-18T06:41:22",
+  "generated": "2026-12-19",
+  "scanned_at": "2026-12-19T06:17:43",
   "counts": {
     "CRITICAL": 0,
     "HIGH": 0,
@@ -12,7 +12,7 @@
       "severity": "MEDIUM",
       "mode": "large-withdrawal-gap",
       "family": "Chicago Open",
-      "message": "1 of 3 scraped entries withdrawn (33%) as of 2026-12-18"
+      "message": "1 of 3 scraped entries withdrawn (33%) as of 2026-12-19"
     },
     {
       "severity": "INFO",
@@ -47,6 +47,12 @@
     {
       "severity": "INFO",
       "mode": "roster-pending",
+      "family": "Mid-America Open",
+      "message": "model prediction from live scrape \u2014 not in trained roster yet (pending verified registration timestamps)"
+    },
+    {
+      "severity": "INFO",
+      "mode": "roster-pending",
       "family": "New York State High School Championship",
       "message": "model prediction from live scrape \u2014 not in trained roster yet (pending verified registration timestamps)"
     },
@@ -60,6 +66,12 @@
       "severity": "INFO",
       "mode": "roster-pending",
       "family": "North American Open",
+      "message": "model prediction from live scrape \u2014 not in trained roster yet (pending verified registration timestamps)"
+    },
+    {
+      "severity": "INFO",
+      "mode": "roster-pending",
+      "family": "Southern Class Championships",
       "message": "model prediction from live scrape \u2014 not in trained roster yet (pending verified registration timestamps)"
     },
     {
@@ -95,12 +107,6 @@
     {
       "severity": "INFO",
       "mode": "roster-pending",
-      "family": "Mid-America Open",
-      "message": "interim estimate \u2014 not in trained roster yet (pending verified registration timestamps)"
-    },
-    {
-      "severity": "INFO",
-      "mode": "roster-pending",
       "family": "New York State Senior Championship",
       "message": "interim estimate \u2014 not in trained roster yet (pending verified registration timestamps)"
     },
@@ -108,12 +114,6 @@
       "severity": "INFO",
       "mode": "roster-pending",
       "family": "Saratoga Tournament Of-The-Ages Open",
-      "message": "interim estimate \u2014 not in trained roster yet (pending verified registration timestamps)"
-    },
-    {
-      "severity": "INFO",
-      "mode": "roster-pending",
-      "family": "Southern Class Championships",
       "message": "interim estimate \u2014 not in trained roster yet (pending verified registration timestamps)"
     },
     {

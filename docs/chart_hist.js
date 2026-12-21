@@ -234,7 +234,7 @@ function _describeHistory(t, canvas, slots, d) {
     ? `${cur.label} ${fmt(cur.count)} final`
     : `${cur.label} forecast ~${fmt(cur.count)}${d.showRange ? ` (80% range ${fmt(t.ci_lower)} to ${fmt(t.ci_upper)})` : ''}`;
   const basis = t.history_basis === 'transferred_sections' ? 'prior section counts and current forecast' : 'entries by edition';
-  const label = `${t.family} ${basis}, ${eds[0].label} to ${cur.label}: ${now}; past average ${fmt(d.histAvg)}.`;
+  const label = `${editionName(t)} ${basis}, ${eds[0].label} to ${cur.label}: ${now}; past average ${fmt(d.histAvg)}.`;
   const rows = slots.map((s, i) => {
     if (s.kind === 'gap') return [s.label, 'No edition on record', null];
     const p = d.prevIdx(i);
@@ -242,5 +242,5 @@ function _describeHistory(t, canvas, slots, d) {
     const entries = s.kind === 'current' && !d.done ? `~${fmt(s.count)} (forecast)` : fmt(s.count);
     return [s.label, entries, change];
   });
-  chartDescribe(canvas, { label, caption: `${t.family}: ${basis}`, columns: t.history_basis === 'transferred_sections' ? ['Year / section', 'Entries', 'Change on Previous Observation'] : ['Edition', 'Entries', 'Change on the Edition Before'], rows });
+  chartDescribe(canvas, { label, caption: `${editionName(t)}: ${basis}`, columns: t.history_basis === 'transferred_sections' ? ['Year / section', 'Entries', 'Change on Previous Observation'] : ['Edition', 'Entries', 'Change on the Edition Before'], rows });
 }

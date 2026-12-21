@@ -51,7 +51,7 @@ function _pickerMatches(query) {
   const rank = x => PICKER_STATUS_RANK[_pickerSegFor(x.t.status)];
   return TOURNAMENT_DATA.tournaments.map((t, i) => ({ t, i }))
     .filter(x => {
-      const hay = `${x.t.family} ${x.t.year} ${x.t.venue_city || ''} ${x.t.venue_state || ''}`.toLowerCase();
+      const hay = `${x.t.family} ${editionName(x.t)} ${x.t.year} ${x.t.venue_city || ''} ${x.t.venue_state || ''}`.toLowerCase();
       return words.every(w => hay.includes(w));
     })
     .sort((a, b) => {
@@ -75,7 +75,7 @@ function _pickerRow(x, naming) {
   const seg = _pickerSegFor(t.status);
   const active = x.i === selectedIndex;
   const name = naming === 'year' ? String(t.year)
-    : naming === 'family' ? esc(t.family) : `${esc(t.family)} ${t.year}`;
+    : naming === 'family' ? esc(editionName(t)) : `${esc(editionName(t))} ${t.year}`;
   return `<button type="button" class="pick-row pick-row-${seg}${active ? ' active' : ''}" role="option" ` +
     `aria-selected="${active}" data-act="select-tourney-picker" data-idx="${x.i}">` +
     `<span class="pick-name">${seg === 'live' ? '<span class="live-dot"></span>' : ''}<span class="pick-title">${name}</span></span>` +
@@ -162,6 +162,9 @@ function setTourneyTab(seg) {
 }
 
 function filterTourneyPicker(query) {
+  // A blur-triggered change repeats input between pointerdown and click.
+  // Keep the original result button attached until the click fires.
+  if (_pickerQuery === (query || '')) return;
   _pickerQuery = query || '';
   _pickerMarkSegments();
   const list = document.getElementById('pickerList');

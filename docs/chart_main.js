@@ -762,7 +762,7 @@ function renderChart(t) {
 // The main chart's text alternative: a label with the figures a sighted
 // reader takes from it, and a weekly table (chartDescribe, chart_kit.js).
 function _describeMainChart(t, canvas, d) {
-  const name = `${t.family} ${t.year}`;
+  const name = `${editionName(t)} ${t.year}`;
   const eventDate = new Date(t.event_start + 'T00:00:00');
   const last = d.lastYear ? `; ${d.lastYear.year} finished at ${fmt(d.lastYear.count)}` : '';
   const label = isDone(t)

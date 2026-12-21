@@ -288,12 +288,12 @@ function fallbackMatches(query) {
   const useTokens = tokens.length ? tokens : rawTokens;   // stopword-only query still matches on rawTokens
   return TOURNAMENT_DATA.tournaments
     .map(t => {
-      const name = (t.family + ' ' + t.year).toLowerCase();
+      const names = [t.family, editionName(t)].map(n => (n + ' ' + t.year).toLowerCase());
       let s = 0;
-      if (name === q) s = 1000;
-      else if (q && name.includes(q)) s += 100;
+      if (names.includes(q)) s = 1000;
+      else if (q && names.some(n => n.includes(q))) s += 100;
       let hits = 0;
-      useTokens.forEach(tok => { if (name.includes(tok)) { s += 12; hits++; } });
+      useTokens.forEach(tok => { if (names.some(n => n.includes(tok))) { s += 12; hits++; } });
       if (hits && hits === useTokens.length) s += 20;     // bonus when every query token lands
       return { t, s };
     })
@@ -325,7 +325,7 @@ function fillAssistantFallback(bubble, query, append) {
     const row = document.createElement('div');
     row.className = 'ask-fallback-item';
     const name = document.createElement('div');
-    name.innerHTML = '<strong>' + esc(t.family + ' ' + t.year) + '</strong>';
+    name.innerHTML = '<strong>' + esc(editionName(t) + ' ' + t.year) + '</strong>';
     const meta = document.createElement('div');
     meta.className = 'meta';
     const bits = [];

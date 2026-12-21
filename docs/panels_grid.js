@@ -89,7 +89,7 @@ function renderAllTournaments() {
       if (t.status !== 'live' && t.status !== 'complete') return false;
       if (_ttStatusFilter !== 'all' && t.status !== _ttStatusFilter) return false;
       if (q) {
-        const hay = `${t.family} ${t.year} ${t.venue_city || ''} ${t.venue_state || ''}`.toLowerCase();
+        const hay = `${t.family} ${t.year} ${editionName(t)} ${t.year} ${t.venue_city || ''} ${t.venue_state || ''}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -163,7 +163,7 @@ function renderAllTournaments() {
     // carries the date, the countdown or state, and the count (season.css).
     const phoneSub = `${fmtDate(t.event_start)} · ${isLive ? 'T-' + t.days_remaining : 'Complete'} · ${fmt(t.current_count)} ${isLive ? 'registered' : 'entries'}`;
     return `<tr data-act="select-tournament-forecast" data-idx="${i}" data-keyable="1" data-keys="enter" tabindex="0">
-      <td data-label="Tournament"><div class="t-name" title="${esc(t.family)} ${t.year}">${esc(t.family)}</div><div class="t-sub">${t.year}${isLive ? ' · T-' + t.days_remaining : ''}</div><div class="t-sub-m">${phoneSub}</div></td>
+      <td data-label="Tournament"><div class="t-name" title="${esc(editionName(t))} ${t.year}">${esc(editionName(t))}</div><div class="t-sub">${t.year}${isLive ? ' · T-' + t.days_remaining : ''}</div><div class="t-sub-m">${phoneSub}</div></td>
       <td data-label="Status">${pill}</td>
       <td data-label="Event Date" class="num">${fmtDate(t.event_start)}${t.event_end ? ' – ' + fmtDate(t.event_end) : ''}</td>
       <td data-label="Current"><span class="td-current">${fmt(t.current_count)}</span>${paceStr}</td>

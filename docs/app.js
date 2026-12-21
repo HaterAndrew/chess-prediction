@@ -186,7 +186,7 @@ function selectTournament(index, skipHash) {
 
   // The top bar's subject (shell.js) and the page title
   reflectSubject(t);
-  document.title = `${t.family} ${t.year} · CCA Entry Predictor`;
+  document.title = `${editionName(t)} ${t.year} · CCA Entry Predictor`;
 
   // The sections fade out here and back in once the fold has rendered.
   const sections = document.querySelectorAll(FORECAST_FADE_SECTIONS);

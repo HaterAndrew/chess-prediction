@@ -54,10 +54,16 @@ export function tournamentId(t: Tournament): string {
     .replace(/^-+|-+$/g, "");
 }
 
+// Match the browser's editionName while keeping IDs and history on the family.
+function editionName(t: Tournament): string {
+  return t.family === "DC International" && t.year === 2027
+    ? "Philadelphia International" : t.family;
+}
+
 function pickCondensed(t: Tournament) {
   return {
     id: tournamentId(t),
-    name: `${t.family} ${t.year}`,
+    name: `${editionName(t)} ${t.year}`,
     family: t.family,
     year: t.year,
     status: t.status ?? null,
@@ -74,8 +80,14 @@ function pickCondensed(t: Tournament) {
 function scoreMatch(query: string, t: Tournament): number {
   const q = query.toLowerCase().trim();
   if (!q) return 0;
-  const name = `${t.family} ${t.year}`.toLowerCase();
-  const family = t.family.toLowerCase();
+  const display = editionName(t);
+  const score = scoreName(q, t, t.family);
+  return display === t.family ? score : Math.max(score, scoreName(q, t, display));
+}
+
+function scoreName(q: string, t: Tournament, label: string): number {
+  const family = label.toLowerCase();
+  const name = `${family} ${t.year}`;
   const id = tournamentId(t);
   if (name === q || id === q) return 100;
   if (family === q) return 60;
@@ -103,7 +115,7 @@ export function searchTournaments(data: WebsiteData, args: SearchArgs): unknown 
   if (typeof args.year === "number") results = results.filter((t) => t.year === args.year);
   if (args.family) {
     const f = args.family.toLowerCase();
-    results = results.filter((t) => t.family.toLowerCase().includes(f));
+    results = results.filter((t) => t.family.toLowerCase().includes(f) || editionName(t).toLowerCase().includes(f));
   }
   if (args.query && args.query.trim()) {
     const q = args.query;
@@ -135,7 +147,7 @@ export function getTournament(data: WebsiteData, args: { id?: string; name?: str
   void _drop;
   return {
     id: tournamentId(hit),
-    name: `${hit.family} ${hit.year}`,
+    name: `${editionName(hit)} ${hit.year}`,
     ...full,
   };
 }
@@ -184,7 +196,8 @@ export function topTournaments(
 export function historicalForFamily(data: WebsiteData, args: { family?: string; n_years?: number }): unknown {
   if (!args.family) return { error: "Provide family." };
   const f = args.family.toLowerCase();
-  const matches = data.tournaments.filter((t) => t.family.toLowerCase() === f);
+  const lineage = data.tournaments.find((t) => editionName(t).toLowerCase() === f)?.family.toLowerCase() ?? f;
+  const matches = data.tournaments.filter((t) => t.family.toLowerCase() === lineage);
   if (matches.length === 0) {
     const candidates = [...new Set(data.tournaments.map((t) => t.family))]
       .filter((name) => name.toLowerCase().includes(f))
@@ -354,7 +367,7 @@ export function runTool(name: string, input: unknown, data: WebsiteData): unknow
 // code_execution on the mounted JSON.
 export function buildIndex(data: WebsiteData): string {
   const rows = data.tournaments
-    .map((t) => `${t.family} ${t.year} (${t.status ?? "unknown"})`)
+    .map((t) => `${editionName(t)} ${t.year} (${t.status ?? "unknown"})`)
     .sort();
   // Dedup while preserving order.
   const seen = new Set<string>();

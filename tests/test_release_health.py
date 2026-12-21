@@ -77,7 +77,7 @@ def test_token_cannot_be_sent_to_another_destination():
         monitor.read_url('https://foreign.example', token='synthetic')
 
 
-@pytest.mark.parametrize('mismatch', [None, 'website', 'performance', 'health_null', 'health_list'])
+@pytest.mark.parametrize('mismatch', [None, 'website', 'performance', 'cards', 'embedded', 'health_null', 'health_list'])
 def test_main_checks_actual_publication_bytes_and_writes_summary(tmp_path, monkeypatch, capsys, mismatch):
     website, health, runs, performance = inputs()
     if mismatch == 'health_null': health = None
@@ -91,6 +91,8 @@ def test_main_checks_actual_publication_bytes_and_writes_summary(tmp_path, monke
     (tmp_path / 'output').mkdir()
     website_raw = json.dumps(website).encode()
     (tmp_path / 'docs/data/website_data.json').write_bytes(website_raw)
+    cards = b'const TOURNAMENT_DATA = ' + (b'{}' if mismatch == 'embedded' else website_raw) + b';'
+    (tmp_path / 'docs/data/tournaments.js').write_bytes(cards)
     (tmp_path / 'docs/data/performance_data.js').write_bytes(b'publication')
     (tmp_path / 'output/performance_data.json').write_text(json.dumps(performance))
     summary = tmp_path / 'summary.md'
@@ -102,6 +104,7 @@ def test_main_checks_actual_publication_bytes_and_writes_summary(tmp_path, monke
             if url == monitor.JOBS.format(run_id=run['id']):
                 return json.dumps({'total_count': 1, 'jobs': run['jobs']}).encode()
         return {monitor.SITE + '/data/website_data.json': website_raw + (b' ' if mismatch == 'website' else b''),
+                monitor.SITE + '/data/tournaments.js': b'changed' if mismatch == 'cards' else cards,
                 monitor.SITE + '/data/performance_data.js': b'changed' if mismatch == 'performance' else b'publication',
                 monitor.SITE + '/health': json.dumps(health).encode(),
                 monitor.RUNS: json.dumps(runs).encode()}[url]

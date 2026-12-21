@@ -183,12 +183,12 @@ function renderRegCurve(t) {
 
   const text = today
     ? `At T-${today.db}, a typical year has ${Math.round(today.typical)}% of its final entries; this event has ${Math.round(today.now)}% of its forecast, ${today.gap.text}.`
-    : `How ${t.family} registrations typically build, as a share of final entries.`;
+    : `How ${editionName(t)} registrations typically build, as a share of final entries.`;
   caption.textContent = text;
   const at = db => `${Math.round(interpCurve(t.registration_curve, db) * 100)}%`;
   chartDescribe(ctx, {
-    label: today ? text : `${t.family} typical registration curve: ${at(30)} of final entries by 30 days out, ${at(7)} by 7 days out.`,
-    caption: `${t.family}: typical share of final entries by days before the event`,
+    label: today ? text : `${editionName(t)} typical registration curve: ${at(30)} of final entries by 30 days out, ${at(7)} by 7 days out.`,
+    caption: `${editionName(t)}: typical share of final entries by days before the event`,
     columns: ['Days Before Event', 'Typical Share of Final Entries'],
     rows: pts.map(p => [p.x === 0 ? 'Event day' : `${p.x}`, `${p.y.toFixed(1)}%`]),
   });

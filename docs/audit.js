@@ -525,7 +525,7 @@
     for (const t of events) {
       const opt = document.createElement('option');
       opt.value = t.family + '|' + t.year;
-      opt.textContent = t.family + ' ' + t.year;
+      opt.textContent = editionName(t) + ' ' + t.year;
       sel.appendChild(opt);
     }
   }

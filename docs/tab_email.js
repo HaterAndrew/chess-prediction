@@ -23,7 +23,7 @@ function initEmailTab() {
     const lbl = document.createElement('label');
     const defaultOn = t.days_remaining <= 60;
     lbl.innerHTML = `<input type="checkbox" data-eidx="${i}" ${defaultOn ? 'checked' : ''}>
-      <span>${esc(t.family)}</span>
+      <span>${esc(editionName(t))}</span>
       <span class="email-tourn-days">${t.days_remaining}d</span>`;
     grid.appendChild(lbl);
   });

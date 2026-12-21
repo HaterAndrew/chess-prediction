@@ -100,6 +100,12 @@ def main():
         raw = read_url(SITE + '/data/website_data.json')
         if raw != (ROOT / 'docs/data/website_data.json').read_bytes():
             raise ValueError('published_website_mismatch')
+        cards = read_url(SITE + '/data/tournaments.js')
+        if cards != (ROOT / 'docs/data/tournaments.js').read_bytes():
+            raise ValueError('published_tournaments_mismatch')
+        embedded = cards.partition(b'const TOURNAMENT_DATA = ')[2]
+        if not embedded.startswith(raw.strip() + b';'):
+            raise ValueError('embedded_tournaments_mismatch')
         if read_url(SITE + '/data/performance_data.js') != (ROOT / 'docs/data/performance_data.js').read_bytes():
             raise ValueError('published_performance_mismatch')
         token = os.environ.get('GH_TOKEN')

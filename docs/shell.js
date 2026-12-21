@@ -87,7 +87,7 @@ function _subjectDateline(t) {
 }
 
 function reflectSubject(t) {
-  _subjectTitle = `${t.family} ${t.year}`;
+  _subjectTitle = `${editionName(t)} ${t.year}`;
   const label = document.getElementById('tournLabel');
   if (label) {
     label.textContent = _subjectTitle;

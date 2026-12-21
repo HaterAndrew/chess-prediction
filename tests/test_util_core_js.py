@@ -107,3 +107,33 @@ def test_freshness_flag_and_degraded_paths(res):
 def test_pace_alert_accessors(res):
     assert res["pace_alert"] == {"status": "above_pace"}
     assert res["pace_alert_none"] is None
+
+
+def test_relocated_edition_search_preserves_family():
+    subprocess.run(["node", "-e", """
+        const vm = require('node:vm');
+        const assert = require('node:assert/strict');
+        const tournaments = [2026, 2027].map(year => ({
+            family: 'DC International', year, status: year === 2027 ? 'live' : 'complete'
+        }));
+        const ctx = vm.createContext({TOURNAMENT_DATA: {tournaments},
+            document: {addEventListener() {}}, esc: String, selectedIndex: 0});
+        for (const file of ['util_core', 'pickers']) {
+            vm.runInContext(require('fs').readFileSync('docs/' + file + '.js', 'utf8'), ctx);
+        }
+        for (const query of ['Philadelphia International', 'DC International 2027']) {
+            const matches = ctx._pickerMatches(query);
+            assert.equal(matches.length, 1);
+            assert.equal(matches[0].t, tournaments[1]);
+            assert.equal(ctx.editionName(matches[0].t), 'Philadelphia International');
+        }
+        const list = {};
+        ctx.document.querySelectorAll = () => [];
+        ctx.document.getElementById = () => list;
+        ctx.filterTourneyPicker('Philadelphia');
+        assert.match(list.innerHTML, /Philadelphia International/);
+        Object.freeze(list);
+        ctx.filterTourneyPicker('Philadelphia');
+        assert.equal(ctx.editionName(tournaments[0]), 'DC International');
+        assert.equal(tournaments[1].family, 'DC International');
+    """], cwd=PROJECT_DIR, check=True, timeout=30)

@@ -357,3 +357,25 @@ def test_wrapper_rejects_mixed_valid_and_invalid_assignments(run, other, assignm
         {"name": "Saratoga Tournament Of-The-Ages Open", "year": 2027,
          "entry_count": 2, "entry_list_url": url}])
     assert len(mismatch["mismatches"]) == 1
+
+
+@pytest.mark.parametrize('index,extra,status,accepted', [
+    (0, '', 404, True), (1, '', 404, False),
+    (0, '<span id="#bname_42"></span>', 404, False),
+    (0, '3 Active Players [+1 Withdrawn]', 404, False),
+    (0, '', 500, False), (0, '', 302, False),
+    (0, 'alpnewfilename="invalid";', 404, False),
+])
+def test_explicit_empty_wrapper(run, monkeypatch, index, extra, status, accepted):
+    url = 'https://www.chessaction.com/tournaments/advance_entry_list.php?tid=nKimng=='
+    html = ('x' * 1200 + '<h5>No participants have registered for this event yet</h5>'
+            + 'var alpnewfilename="advlists/CCA/CCA_WO27/CCA_WO27_alp_n.html";' * 3 + extra)
+    original = _FakeSession.get
+    def fetch(self, target, **kwargs):
+        return original(self, target, **kwargs) if target == url else _FakeResp('', status)
+    monkeypatch.setattr(_FakeSession, 'get', fetch)
+    rows, report = run({url: html}, [{'name': '2027 World Open, top 6 sections',
+                                    'year': 2027, 'entry_count': index, 'entry_list_url': url}])
+    assert rows[0]['entry_count'] == index
+    assert ('count_cohort_hash' in rows[0]) is accepted
+    assert bool(report['mismatches']) is not accepted

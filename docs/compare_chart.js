@@ -50,14 +50,14 @@ function _compareDatasets(t, ci, picked) {
     ? _compareSeries(t, target, live, t.days_remaining || 0) : [];
   if (line.length) {
     out.push({
-      label: `${t.family} ${t.year}`, data: line,
+      label: `${editionName(t)} ${t.year}`, data: line,
       borderColor: color, backgroundColor: compareColorsDim()[ci], fill: ci === 0,
       borderWidth: 2.5, borderCapStyle: 'round', pointRadius: 0, pointHoverRadius: 5,
       cubicInterpolationMode: 'monotone',
     });
   } else if (!live) {
     out.push({
-      label: `${t.family} ${t.year}`, data: [{ x: 0, y: 100 }],
+      label: `${editionName(t)} ${t.year}`, data: [{ x: 0, y: 100 }],
       borderColor: color, backgroundColor: color, pointRadius: 8, pointStyle: 'circle', showLine: false,
     });
   }
@@ -70,13 +70,13 @@ function _compareDatasets(t, ci, picked) {
   // projection and nothing else).
   if (priorLine.length) {
     out.push({
-      label: `${t.family} · ${prior.year} (prior)`, data: priorLine,
+      label: `${editionName(prior)} · ${prior.year} (prior)`, data: priorLine,
       borderColor: themeRgba(color, 0.6), borderWidth: 1.5, borderCapStyle: 'round',
       pointRadius: 0, pointHoverRadius: 3, cubicInterpolationMode: 'monotone', fill: false,
     });
   }
   out.push({
-    label: `${t.family} · Today`, data: [{ x: t.days_remaining || 0, y: t.current_count / target * 100 }],
+    label: `${editionName(t)} · Today`, data: [{ x: t.days_remaining || 0, y: t.current_count / target * 100 }],
     borderColor: color, backgroundColor: color, pointRadius: 7, pointStyle: 'circle', pointBorderWidth: 2,
     // Canvas cannot resolve CSS custom properties, so the ring reads the
     // paper through PALETTE (a var() here painted it black on every theme).
@@ -88,9 +88,9 @@ function _compareDatasets(t, ci, picked) {
 function _compareLabel(selected) {
   const anyLive = selected.some(s => s.t.status === 'live');
   const parts = selected.map(({ t }) => t.status === 'live' && t.point_estimate > 0
-    ? `${t.family} ${t.year} at ${Math.round(t.current_count / t.point_estimate * 100)}% of its forecast with ${t.days_remaining} days to go`
-    : t.status === 'live' ? `${t.family} ${t.year} has ${fmt(t.current_count)} registered; ${hasForecast(t) ? 'forecast ' + fmt(t.point_estimate) : 'forecast unavailable'}`
-    : `${t.family} ${t.year} finished with ${fmt(t.current_count)} entries`);
+    ? `${editionName(t)} ${t.year} at ${Math.round(t.current_count / t.point_estimate * 100)}% of its forecast with ${t.days_remaining} days to go`
+    : t.status === 'live' ? `${editionName(t)} ${t.year} has ${fmt(t.current_count)} registered; ${hasForecast(t) ? 'forecast ' + fmt(t.point_estimate) : 'forecast unavailable'}`
+    : `${editionName(t)} ${t.year} finished with ${fmt(t.current_count)} entries`);
   return `Registrations by days before each event as a share of the final${anyLive ? ' (the forecast, for a live event)' : ''}: ${parts.join('; ')}.`;
 }
 

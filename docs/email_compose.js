@@ -28,7 +28,7 @@ function emailFormatTournament(t, len) {
   const ly = emailLastYear(t);
   const avg = emailHistAvg(t);
   const pace = t.prior_year_pace;
-  const name = t.family.toUpperCase();
+  const name = editionName(t).toUpperCase();
   if (!hasForecast(t)) return `${name}:  We are at ${t.current_count} entries. Forecast unavailable: no completed editions on record.`;
   const sorted = t.historical ? emailDirectHistory(t).sort((a, b) => b.year - a.year) : [];
   const parts = [];
@@ -164,16 +164,16 @@ function emailComputeHighlights(selected) {
 function emailHighlightBullets(h) {
   const lines = [];
   if (h.biggestUp && h.biggestUp.pct > 0.05) {
-    lines.push(`${h.biggestUp.t.family} is the biggest mover, projecting +${Math.round(h.biggestUp.pct * 100)}% vs last year.`);
+    lines.push(`${editionName(h.biggestUp.t)} is the biggest mover, projecting +${Math.round(h.biggestUp.pct * 100)}% vs last year.`);
   }
   if (h.biggestDown && h.biggestDown.pct < -0.05 && (!h.biggestUp || h.biggestDown.t.family !== h.biggestUp.t.family)) {
-    lines.push(`${h.biggestDown.t.family} is tracking lowest, projecting ${Math.round(h.biggestDown.pct * 100)}% vs last year.`);
+    lines.push(`${editionName(h.biggestDown.t)} is tracking lowest, projecting ${Math.round(h.biggestDown.pct * 100)}% vs last year.`);
   }
   if (h.fastestPace) {
-    lines.push(`${h.fastestPace.t.family} is running ${h.fastestPace.pct > 0 ? '+' : ''}${h.fastestPace.pct}% vs historical pace.`);
+    lines.push(`${editionName(h.fastestPace.t)} is running ${h.fastestPace.pct > 0 ? '+' : ''}${h.fastestPace.pct}% vs historical pace.`);
   }
   if (h.behindPace.length) {
-    const names = h.behindPace.map(x => x.t.family).join(', ');
+    const names = h.behindPace.map(x => editionName(x.t)).join(', ');
     lines.push(`Behind pace: ${names}.`);
   }
   return lines;
@@ -184,7 +184,7 @@ function emailAutoSubject(selected) {
   const today = DATE_FMT.short.format(new Date());
   const n = selected.length;
   if (n === 0) return `CCA Entries Update: ${today}`;
-  if (n === 1) return `CCA Entries Update: ${selected[0].family} (${today})`;
+  if (n === 1) return `CCA Entries Update: ${editionName(selected[0])} (${today})`;
   return `CCA Entries Update: ${n} events (${today})`;
 }
 
@@ -211,7 +211,7 @@ function emailHTMLTournament(t, len) {
   const pace = t.prior_year_pace;
   const sorted = t.historical ? emailDirectHistory(t).sort((a, b) => b.year - a.year) : [];
   const parts = [];
-  const name = esc(t.family);
+  const name = esc(editionName(t));
   if (!hasForecast(t)) return `<h3>${name}</h3><p>We are at ${esc(fmt(t.current_count))} entries. Forecast unavailable: no completed editions on record.</p>`;
   if (t.history_basis === 'transferred_sections') parts.push(`<p>${esc(t.history_note)}</p>`);
   const B = v => `<strong style="color:${EM.text}">${esc(String(v))}</strong>`;

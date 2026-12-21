@@ -202,7 +202,7 @@ class ObservedCounts(tuple):
         return obj
 
 
-def _fetch_entry_list(session, url):
+def _fetch_entry_list(session, url, *, empty_wrapper=None):
     """(active, withdrawn) off one entry-list page; withdrawn is None when the
     page shows only an active count. Returns None when the page is missing,
     unreadable, or carries no count."""
@@ -211,6 +211,10 @@ def _fetch_entry_list(session, url):
     except requests.RequestException:
         return None
     time.sleep(0.3)  # rate limit
+    # CCA may not generate a roster file until the first registration.
+    # Only an explicit empty event page can explain that specific 404.
+    if resp.status_code == 404 and empty_wrapper is not None:
+        return ObservedCounts(0, 0, empty_wrapper)
     if resp.status_code != 200 or len(resp.text) < 1000:
         return None
     if urlsplit(url).path == '/tournaments/advance_entry_list.php':
@@ -230,7 +234,11 @@ def _fetch_entry_list(session, url):
         # declaration must resolve to the same validated target.
         if len(targets) != 1:
             return None
-        return _fetch_entry_list(session, 'https://www.chessaction.com/tournaments/' + targets.pop())
+        empty = (re.search(r'<h5\b[^>]*>\s*No participants have (?:been )?registered '
+                           r'for this event yet\.?\s*</h5>', resp.text)
+                 and '#bname_' not in resp.text and not _ACTIVE_ONLY_PATTERN.search(resp.text))
+        return _fetch_entry_list(session, 'https://www.chessaction.com/tournaments/' + targets.pop(),
+                                 empty_wrapper=resp.text if empty else None)
     wd_match = _WD_PATTERN.search(resp.text)
     if wd_match:
         return ObservedCounts(int(wd_match.group(1)), int(wd_match.group(2)), resp.text)

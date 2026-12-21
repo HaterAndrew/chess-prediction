@@ -465,3 +465,18 @@ def test_default_run_covers_every_open_season_with_rows(tmp_path, monkeypatch):
     calls.clear()
     assert verify_dates.main(['--year', '2025']) == 0
     assert calls == [2025]
+
+
+def test_secondary_named_end_month_and_relocated_edition():
+    html = """December 26-29, 27-29 or 28-29: Eastern Open
+    (other events to be added) 2027
+    June 24-28: Philadelphia International
+    July 1-July 5: World Open, Top 6 Sections
+    July 30-Aug 1: Pittsburgh Open
+    Aug 20-22: Indianapolis Open"""
+    schedule = parse_chesstour_schedule(html, 2027)
+    assert schedule['DC International'] == date(2027, 6, 24)
+    assert schedule['World Open top 6 sections'] == date(2027, 7, 1)
+    assert schedule['Pittsburgh Open'] == date(2027, 7, 30)
+    assert schedule['Indianapolis Open'] == date(2027, 8, 20)
+    assert parse_chesstour_schedule(html, 2026)['Eastern Open'] == date(2026, 12, 26)

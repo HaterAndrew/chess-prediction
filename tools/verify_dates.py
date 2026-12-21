@@ -50,7 +50,7 @@ META_PATH = os.path.join(PROJECT_DIR, 'output', 'tournament_metadata.csv')
 # disambiguate venue-of-the-year for the Eastern events.
 sys.path.insert(0, PROJECT_DIR)
 from shared.season import CURRENT_SEASON  # noqa: E402
-from tournament_aliases import canonicalize_family  # noqa: E402
+from tournament_aliases import FAMILY_ALIASES, canonicalize_family  # noqa: E402
 
 _PAREN_SUFFIX_RE = re.compile(r'\s*\([^)]*\)\s*$')
 
@@ -85,6 +85,7 @@ CHESSTOUR_PATTERNS = {
     'Continental Open': 'Continental Open',
     'DC Open': 'DC Open',
     'DC International': 'DC International',
+    'Eastern Open': 'Eastern Open',
     'Eastern Chess Congress': 'Eastern Chess Congress',
     'Eastern Class Championships': 'Eastern Class Championships',
     'George Washington Open': 'George Washington Open',
@@ -215,12 +216,13 @@ CHESSTOUR_BLOCK_RE = re.compile(
 # leak into each other. The year is taken from the most recent "YYYY" marker
 # that precedes the match in the text (e.g. "…2026 Oct 9-11: …" or
 # "2027 Jan 8-10: …").
+_ABBR_RANGE = rf'(?:\s*[-–]\s*(?:(?:{_MONTH_ABBR_RE})\s+)?\d{{1,2}})?'
 CHESSTOUR_ABBR_BLOCK_RE = re.compile(
     rf'\b(?P<month>{_MONTH_ABBR_RE})\s+(?P<day>\d{{1,2}})'
-    rf'(?:\s*[-–]\s*\d{{1,2}})?'
+    rf'{_ABBR_RANGE}'
     rf'\s*:\s*'
     rf'(?P<rest>.+?)'
-    rf'(?=\b(?:{_MONTH_ABBR_RE})\s+\d{{1,2}}(?:\s*[-–]\s*\d{{1,2}})?\s*:|$)',
+    rf'(?=\b(?:{_MONTH_ABBR_RE})\s+\d{{1,2}}{_ABBR_RANGE}\s*:|$)',
     re.DOTALL,
 )
 
@@ -259,6 +261,14 @@ def _strip_html(html: str) -> str:
                 .replace('&quot;', '"').replace('&#39;', "'"))
     text = re.sub(r'\s+', ' ', text)
     return text
+
+
+def _matches_listing(family, pattern, listing):
+    # Relocated events retain their lineage. Keep section-specific patterns exact.
+    if pattern in listing:
+        return True
+    return family in {'DC International', 'DC Open'} and any(
+        alias in listing for alias in FAMILY_ALIASES[family])
 
 
 def parse_chesstour_schedule(html: str, year: int) -> dict[str, date]:
@@ -309,7 +319,7 @@ def parse_chesstour_schedule(html: str, year: int) -> dict[str, date]:
                                        key=lambda kv: -len(kv[1])):
             if family in out:
                 continue
-            if pattern in rest:
+            if _matches_listing(family, pattern, rest):
                 out[family] = start
                 break
     # Secondary pass over the "(approximate dates)" listing for events
@@ -365,7 +375,7 @@ def parse_chesstour_abbr_schedule(text: str, year: int,
                                        key=lambda kv: -len(kv[1])):
             if family in exclude or family in out:
                 continue
-            if pattern in rest:
+            if _matches_listing(family, pattern, rest):
                 out[family] = start
                 break
     return out

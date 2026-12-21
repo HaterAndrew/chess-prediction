@@ -55,7 +55,7 @@ function renderCompareTab() {
         ${tournaments.map((t, i) => {
           const sel = i === currentIdx ? 'selected' : '';
           // Year first, so a narrow picker cuts the end of the name, not the year.
-          const label = t.year + ' ' + esc(t.family);
+          const label = t.year + ' ' + esc(editionName(t));
           return `<option value="${i}" ${sel}>${label}</option>`;
         }).join('')}
       </select>
@@ -76,7 +76,7 @@ function renderCompareTab() {
     statsHTML = '<div class="compare-table-wrap"><table class="compare-table"><thead><tr><th>Stat</th>';
     selected.forEach((s, ci) => {
       statsHTML += `<th class="series-${ci + 1}"><span class="compare-color-dot series-${ci + 1}" aria-hidden="true"></span>`
-        + `<span class="compare-th-name">${esc(s.t.family)} ${s.t.year}</span></th>`;
+        + `<span class="compare-th-name">${esc(editionName(s.t))} ${s.t.year}</span></th>`;
     });
     statsHTML += '</tr></thead><tbody>';
 
@@ -101,13 +101,13 @@ function renderCompareTab() {
     const anyLive = selected.some(s => s.t.status === 'live');
     rows.filter(row => anyLive || !row.live).forEach(row => {
       statsHTML += `<tr><td class="compare-stat-label" data-stat="${esc(row.label)}">${row.label}</td>`;
-      selected.forEach(s => { statsHTML += `<td data-label="${esc(s.t.family)} ${s.t.year}">${row.fn(s.t)}</td>`; });
+      selected.forEach(s => { statsHTML += `<td data-label="${esc(editionName(s.t))} ${s.t.year}">${row.fn(s.t)}</td>`; });
       statsHTML += '</tr>';
     });
     statsHTML += '</tbody></table></div>';
 
     // Insight: compare predicted finals
-    const preds = selected.filter(s => hasForecast(s.t)).map(s => ({ name: s.t.family, pred: s.t.point_estimate }));
+    const preds = selected.filter(s => hasForecast(s.t)).map(s => ({ name: editionName(s.t), pred: s.t.point_estimate }));
     const maxPred = preds.reduce((a, b) => a.pred > b.pred ? a : b, { pred: 0 });
     const insights = [];
     preds.forEach(p => {

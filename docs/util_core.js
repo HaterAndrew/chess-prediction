@@ -36,6 +36,12 @@ function fmt(n) {
   const [whole, frac] = String(Math.abs(n)).split('.');
   return neg + whole.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (frac ? '.' + frac : '');
 }
+// Keep family stable for forecasts, history, and receipt lookups.
+function editionName(t) {
+  return t.family === 'DC International' && Number(t.year) === 2027
+    ? 'Philadelphia International' : t.family;
+}
+
 function hasForecast(t) { return Number.isFinite(t.point_estimate); }
 function isDone(t) { return t.status === 'complete' || t.status === 'historical'; }
 

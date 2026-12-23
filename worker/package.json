@@ -11,11 +11,11 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.20.0"
+    "@anthropic-ai/sdk": "^1.21.0"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261211.1",
-    "miniflare": "5.20261208.1",
+    "@cloudflare/workers-types": "^5.20261214.1",
+    "miniflare": "5.20261210.0",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2",
     "wrangler": "^4.173.1"

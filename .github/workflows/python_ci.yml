@@ -60,7 +60,7 @@ jobs:
         run: pip install --require-hashes -r requirements-dev.txt
 
       - name: Audit runtime, development and optional dependency locks
-        run: pip-audit --disable-pip -r requirements.txt -r requirements-dev.txt -r requirements-optional.txt
+        run: python scripts/audit_dependencies.py
 
       - name: Audit GitHub Actions
         run: zizmor .github

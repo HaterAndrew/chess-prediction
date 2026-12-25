@@ -762,9 +762,9 @@ pandas==3.1.2 \
     #   -r requirements.in
     #   pandera
     #   seaborn
-pandera==0.36.0 \
-    --hash=sha256:70194c6c9c8e3e950d62d9018d1fa6ba2b4371d1abc62c124574173f71432d80 \
-    --hash=sha256:f9ed1191fde25467813cde0ab3f279707c6e05fbb6c61649cfc5b646d1b2a783
+pandera==0.37.1 \
+    --hash=sha256:5a3492bcbdace44ce08be260ac1deb3718ba4a77377240c173b366f57e40ceef \
+    --hash=sha256:bde6ddb3c808bf86185251f536a6df92871d63c57035b285a05a2c65c1114268
     # via
     #   -c requirements-dev.txt
     #   -c requirements.txt
@@ -1009,9 +1009,9 @@ pydantic-core==2.50.5 \
     #   -c requirements-dev.txt
     #   -c requirements.txt
     #   pydantic
-pyparsing==3.3.3 \
-    --hash=sha256:928ae7e20211f3b6f3915a72f06a0cfd29ab9d24279dd6346b6b1a7146397d36 \
-    --hash=sha256:ece8c00a69cf01b45d0b1dedabb469c90d8caf996d4fda40f147627a122849a4
+pyparsing==3.3.4 \
+    --hash=sha256:908d480b884e4c8418067f47abf4c4a90ac920b2b4e9436d6ca18080337b2dac \
+    --hash=sha256:dc235457bb2f8ec8dd7c902195634c4287a65c7a8cd616570a530538299fc260
     # via
     #   -c requirements-dev.txt
     #   matplotlib
@@ -1270,9 +1270,9 @@ tzdata==2026.6 \
     #   -c requirements-dev.txt
     #   -c requirements.txt
     #   python-dateutil
-urllib3==2.8.0 \
-    --hash=sha256:0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3 \
-    --hash=sha256:63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63
+urllib3==2.8.1 \
+    --hash=sha256:12e17a1ecf5a4b92c85b50e43c624b039033bf0ffadb98f77cd8e53fa57b0435 \
+    --hash=sha256:e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95
     # via
     #   -c requirements-dev.txt
     #   -c requirements.txt

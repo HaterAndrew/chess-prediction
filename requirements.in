@@ -7,11 +7,11 @@ numpy==2.5.5
 scipy==1.18.1
 scikit-learn==1.10.0
 requests==2.34.2
-urllib3==2.8.0
+urllib3==2.8.1
 beautifulsoup4==4.15.0
 # Column contracts for the edition registry's integrity check (registry/).
 # pydantic and typeguard are pandera's own dependencies, pinned because their
 # major releases have broken pandera before.
-pandera[pandas]==0.36.0
+pandera[pandas]==0.37.1
 pydantic==2.14.4
 typeguard==4.7.0

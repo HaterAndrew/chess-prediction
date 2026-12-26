@@ -11,14 +11,14 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.20.0"
+    "@anthropic-ai/sdk": "^1.22.0"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261211.1",
-    "miniflare": "5.20261208.1",
-    "typescript": "^7.0.2",
+    "@cloudflare/workers-types": "^5.20261216.1",
+    "miniflare": "5.20261216.0",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.2",
-    "wrangler": "^4.173.1"
+    "wrangler": "^4.176.0"
   },
   "overrides": {
     "undici": "^7.29.0"

@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-25",
-  "scanned_at": "2026-12-25T07:44:57",
+  "generated": "2026-12-26",
+  "scanned_at": "2026-12-26T07:23:08",
   "counts": {
     "CRITICAL": 0,
     "HIGH": 0,
@@ -12,7 +12,7 @@
       "severity": "MEDIUM",
       "mode": "large-withdrawal-gap",
       "family": "Chicago Open",
-      "message": "1 of 4 scraped entries withdrawn (25%) as of 2026-12-25"
+      "message": "1 of 5 scraped entries withdrawn (20%) as of 2026-12-26"
     },
     {
       "severity": "INFO",
@@ -24,12 +24,6 @@
       "severity": "INFO",
       "mode": "roster-pending",
       "family": "Boston Chess Congress",
-      "message": "model prediction from live scrape \u2014 not in trained roster yet (pending verified registration timestamps)"
-    },
-    {
-      "severity": "INFO",
-      "mode": "roster-pending",
-      "family": "Eastern Open",
       "message": "model prediction from live scrape \u2014 not in trained roster yet (pending verified registration timestamps)"
     },
     {
@@ -71,12 +65,6 @@
     {
       "severity": "INFO",
       "mode": "roster-pending",
-      "family": "North American Open",
-      "message": "model prediction from live scrape \u2014 not in trained roster yet (pending verified registration timestamps)"
-    },
-    {
-      "severity": "INFO",
-      "mode": "roster-pending",
       "family": "Southern Class Championships",
       "message": "model prediction from live scrape \u2014 not in trained roster yet (pending verified registration timestamps)"
     },
@@ -107,7 +95,19 @@
     {
       "severity": "INFO",
       "mode": "roster-pending",
+      "family": "Eastern Open",
+      "message": "interim estimate \u2014 not in trained roster yet (pending verified registration timestamps)"
+    },
+    {
+      "severity": "INFO",
+      "mode": "roster-pending",
       "family": "New York State Senior Championship",
+      "message": "interim estimate \u2014 not in trained roster yet (pending verified registration timestamps)"
+    },
+    {
+      "severity": "INFO",
+      "mode": "roster-pending",
+      "family": "North American Open",
       "message": "interim estimate \u2014 not in trained roster yet (pending verified registration timestamps)"
     },
     {

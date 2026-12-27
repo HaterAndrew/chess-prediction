@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-26",
-  "scanned_at": "2026-12-26T07:23:08",
+  "generated": "2026-12-27",
+  "scanned_at": "2026-12-27T07:19:57",
   "counts": {
     "CRITICAL": 0,
     "HIGH": 0,
@@ -12,7 +12,7 @@
       "severity": "MEDIUM",
       "mode": "large-withdrawal-gap",
       "family": "Chicago Open",
-      "message": "1 of 5 scraped entries withdrawn (20%) as of 2026-12-26"
+      "message": "1 of 5 scraped entries withdrawn (20%) as of 2026-12-27"
     },
     {
       "severity": "INFO",

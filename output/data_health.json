@@ -1,18 +1,24 @@
 {
-  "generated": "2026-12-29",
-  "scanned_at": "2026-12-29T08:26:56",
+  "generated": "2026-12-30",
+  "scanned_at": "2026-12-30T07:58:41",
   "counts": {
     "CRITICAL": 0,
     "HIGH": 0,
-    "MEDIUM": 1,
+    "MEDIUM": 2,
     "INFO": 21
   },
   "findings": [
     {
       "severity": "MEDIUM",
       "mode": "large-withdrawal-gap",
+      "family": "George Washington Open",
+      "message": "2 of 3 scraped entries withdrawn (67%) as of 2026-12-30"
+    },
+    {
+      "severity": "MEDIUM",
+      "mode": "large-withdrawal-gap",
       "family": "Chicago Open",
-      "message": "1 of 5 scraped entries withdrawn (20%) as of 2026-12-29"
+      "message": "1 of 5 scraped entries withdrawn (20%) as of 2026-12-30"
     },
     {
       "severity": "INFO",

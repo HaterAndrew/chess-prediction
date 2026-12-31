@@ -4082,3 +4082,42 @@ as_of_date,run_ts,origin,published,family,year,event_start,T,days_remaining,stat
 2026-12-30,2026-12-30 07:59:53,nightly,1,DC International,2027,2027-06-24,176,176,live,1,1,0,119,97,145,0.8,metadata_historical_avg,roster-pending,1,0,n5v8,ce3b996d7c0785fd,67251c57f47b
 2026-12-30,2026-12-30 07:59:53,nightly,1,World Open lower sections,2027,2027-06-25,177,177,live,0,0,0,132,96,151,0.8,metadata_historical_avg,roster-pending,1,0,n5v8,ce3b996d7c0785fd,67251c57f47b
 2026-12-30,2026-12-30 07:59:53,nightly,1,World Open top 6 sections,2027,2027-07-01,183,183,live,1,1,0,1201,1095,1327,0.8,metadata_historical_avg,roster-pending,1,0,n5v8,ce3b996d7c0785fd,67251c57f47b
+2026-12-31,2026-12-31 08:04:53,nightly,1,Boston Chess Congress,2027,2027-01-08,8,8,live,122,122,0,351,322,383,0.8,model,roster-pending,0,0,n5v8,ce3b996d7c0785fd,aed8c22449ed
+2026-12-31,2026-12-31 08:04:53,nightly,0,Boston Chess Congress,2027,2027-01-08,8,8,live,122,122,0,356,308,412,0.8,metadata_pace,,0,0,n5v8,ce3b996d7c0785fd,aed8c22449ed
+2026-12-31,2026-12-31 08:04:53,nightly,0,Boston Chess Congress,2027,2027-01-08,8,8,live,122,122,0,338,278,387,0.8,metadata_historical_avg,,0,0,n5v8,ce3b996d7c0785fd,aed8c22449ed
+2026-12-31,2026-12-31 08:04:53,nightly,1,Liberty Bell Open,2027,2027-01-15,15,15,live,159,159,2,572,514,638,0.8,model,roster-pending,0,0,n5v8,ce3b996d7c0785fd,aed8c22449ed
+2026-12-31,2026-12-31 08:04:53,nightly,0,Liberty Bell Open,2027,2027-01-15,15,15,live,159,159,2,708,521,846,0.8,metadata_pace,,0,0,n5v8,ce3b996d7c0785fd,aed8c22449ed
+2026-12-31,2026-12-31 08:04:53,nightly,0,Liberty Bell Open,2027,2027-01-15,15,15,live,159,159,2,449,324,547,0.8,metadata_historical_avg,,0,0,n5v8,ce3b996d7c0785fd,aed8c22449ed
+2026-12-31,2026-12-31 08:04:53,nightly,1,Golden State Open,2027,2027-01-15,15,15,live,72,72,0,356,321,393,0.8,model,roster-pending,0,0,n5v8,ce3b996d7c0785fd,aed8c22449ed
+2026-12-31,2026-12-31 08:04:53,nightly,0,Golden State Open,2027,2027-01-15,15,15,live,72,72,0,357,273,467,0.8,metadata_pace,,0,0,n5v8,ce3b996d7c0785fd,aed8c22449ed
+2026-12-31,2026-12-31 08:04:53,nightly,0,Golden State Open,2027,2027-01-15,15,15,live,72,72,0,316,274,382,0.8,metadata_historical_avg,,0,0,n5v8,ce3b996d7c0785fd,aed8c22449ed
+2026-12-31,2026-12-31 08:04:53,nightly,1,Southwest Class Championships,2027,2027-02-11,42,42,live,61,61,0,481,438,528,0.8,model,roster-pending,0,0,n5v8,ce3b996d7c0785fd,aed8c22449ed
+2026-12-31,2026-12-31 08:04:53,nightly,0,Southwest Class Championships,2027,2027-02-11,42,42,live,61,61,0,642,400,738,0.8,metadata_pace,,0,0,n5v8,ce3b996d7c0785fd,aed8c22449ed
+2026-12-31,2026-12-31 08:04:53,nightly,0,Southwest Class Championships,2027,2027-02-11,42,42,live,61,61,0,438,391,490,0.8,metadata_historical_avg,,0,0,n5v8,ce3b996d7c0785fd,aed8c22449ed
+2026-12-31,2026-12-31 08:04:53,nightly,1,George Washington Open,2027,2027-02-26,57,57,live,6,6,2,209,169,251,0.8,model,roster-pending,0,0,n5v8,ce3b996d7c0785fd,aed8c22449ed
+2026-12-31,2026-12-31 08:04:53,nightly,0,George Washington Open,2027,2027-02-26,57,57,live,6,6,2,265,146,481,0.8,metadata_pace,,0,0,n5v8,ce3b996d7c0785fd,aed8c22449ed
+2026-12-31,2026-12-31 08:04:53,nightly,0,George Washington Open,2027,2027-02-26,57,57,live,6,6,2,264,225,313,0.8,metadata_historical_avg,,0,0,n5v8,ce3b996d7c0785fd,aed8c22449ed
+2026-12-31,2026-12-31 08:04:53,nightly,1,Saratoga Tournament Of-The-Ages Open,2027,2027-02-26,57,57,live,4,4,0,18,12,25,0.8,metadata_historical_avg,roster-pending,1,0,n5v8,ce3b996d7c0785fd,aed8c22449ed
+2026-12-31,2026-12-31 08:04:53,nightly,1,New York State Senior Championship,2027,2027-02-26,57,57,live,2,2,0,40,32,49,0.8,metadata_historical_avg,roster-pending,1,0,n5v8,ce3b996d7c0785fd,aed8c22449ed
+2026-12-31,2026-12-31 08:04:53,nightly,1,New York State High School Championship,2027,2027-02-27,58,58,live,13,13,0,192,156,231,0.8,model,roster-pending,1,0,n5v8,ce3b996d7c0785fd,aed8c22449ed
+2026-12-31,2026-12-31 08:04:53,nightly,0,New York State High School Championship,2027,2027-02-27,58,58,live,13,13,0,178,118,313,0.8,metadata_pace,,1,0,n5v8,ce3b996d7c0785fd,aed8c22449ed
+2026-12-31,2026-12-31 08:04:53,nightly,0,New York State High School Championship,2027,2027-02-27,58,58,live,13,13,0,208,198,219,0.8,metadata_historical_avg,,1,0,n5v8,ce3b996d7c0785fd,aed8c22449ed
+2026-12-31,2026-12-31 08:04:53,nightly,1,New York State Scholastic Championships Grades K-8,2027,2027-03-06,65,65,live,255,255,1,1743,1679,1804,0.8,model,roster-pending,0,0,n5v8,ce3b996d7c0785fd,aed8c22449ed
+2026-12-31,2026-12-31 08:04:53,nightly,0,New York State Scholastic Championships Grades K-8,2027,2027-03-06,65,65,live,255,255,1,1284,731,2256,0.8,metadata_pace,,0,0,n5v8,ce3b996d7c0785fd,aed8c22449ed
+2026-12-31,2026-12-31 08:04:53,nightly,0,New York State Scholastic Championships Grades K-8,2027,2027-03-06,65,65,live,255,255,1,1505,1095,1772,0.8,metadata_historical_avg,,0,0,n5v8,ce3b996d7c0785fd,aed8c22449ed
+2026-12-31,2026-12-31 08:04:53,nightly,1,Western Class Championships,2027,2027-03-12,71,71,live,3,3,0,316,256,380,0.8,model,roster-pending,0,0,n5v8,ce3b996d7c0785fd,aed8c22449ed
+2026-12-31,2026-12-31 08:04:53,nightly,0,Western Class Championships,2027,2027-03-12,71,71,live,3,3,0,151,151,177,0.8,metadata_pace,,0,0,n5v8,ce3b996d7c0785fd,aed8c22449ed
+2026-12-31,2026-12-31 08:04:53,nightly,0,Western Class Championships,2027,2027-03-12,71,71,live,3,3,0,348,285,405,0.8,metadata_historical_avg,,0,0,n5v8,ce3b996d7c0785fd,aed8c22449ed
+2026-12-31,2026-12-31 08:04:53,nightly,1,Southern Class Championships,2027,2027-03-19,78,78,live,6,6,0,239,194,287,0.8,model,roster-pending,0,0,n5v8,ce3b996d7c0785fd,aed8c22449ed
+2026-12-31,2026-12-31 08:04:53,nightly,0,Southern Class Championships,2027,2027-03-19,78,78,live,6,6,0,396,170,264,0.8,metadata_pace,,0,0,n5v8,ce3b996d7c0785fd,aed8c22449ed
+2026-12-31,2026-12-31 08:04:53,nightly,0,Southern Class Championships,2027,2027-03-19,78,78,live,6,6,0,214,182,261,0.8,metadata_historical_avg,,0,0,n5v8,ce3b996d7c0785fd,aed8c22449ed
+2026-12-31,2026-12-31 08:04:53,nightly,1,Mid-America Open,2027,2027-03-19,78,78,live,6,6,0,224,181,269,0.8,model,roster-pending,0,0,n5v8,ce3b996d7c0785fd,aed8c22449ed
+2026-12-31,2026-12-31 08:04:53,nightly,0,Mid-America Open,2027,2027-03-19,78,78,live,6,6,0,492,339,492,0.8,metadata_pace,,0,0,n5v8,ce3b996d7c0785fd,aed8c22449ed
+2026-12-31,2026-12-31 08:04:53,nightly,0,Mid-America Open,2027,2027-03-19,78,78,live,6,6,0,283,231,324,0.8,metadata_historical_avg,,0,0,n5v8,ce3b996d7c0785fd,aed8c22449ed
+2026-12-31,2026-12-31 08:04:53,nightly,1,Atlantic City Open,2027,2027-03-24,83,83,live,4,4,0,413,380,444,0.8,model,roster-pending,0,0,n5v8,ce3b996d7c0785fd,aed8c22449ed
+2026-12-31,2026-12-31 08:04:53,nightly,0,Atlantic City Open,2027,2027-03-24,83,83,live,4,4,0,283,249,367,0.8,metadata_pace,,0,0,n5v8,ce3b996d7c0785fd,aed8c22449ed
+2026-12-31,2026-12-31 08:04:53,nightly,0,Atlantic City Open,2027,2027-03-24,83,83,live,4,4,0,465,419,523,0.8,metadata_historical_avg,,0,0,n5v8,ce3b996d7c0785fd,aed8c22449ed
+2026-12-31,2026-12-31 08:04:53,nightly,1,Chicago Open,2027,2027-05-27,147,147,live,5,5,1,903,851,952,0.8,metadata_historical_avg,roster-pending,1,0,n5v8,ce3b996d7c0785fd,aed8c22449ed
+2026-12-31,2026-12-31 08:04:53,nightly,1,DC International,2027,2027-06-24,175,175,live,1,1,0,119,97,145,0.8,metadata_historical_avg,roster-pending,1,0,n5v8,ce3b996d7c0785fd,aed8c22449ed
+2026-12-31,2026-12-31 08:04:53,nightly,1,World Open lower sections,2027,2027-06-25,176,176,live,0,0,0,132,96,151,0.8,metadata_historical_avg,roster-pending,1,0,n5v8,ce3b996d7c0785fd,aed8c22449ed
+2026-12-31,2026-12-31 08:04:53,nightly,1,World Open top 6 sections,2027,2027-07-01,182,182,live,1,1,0,1201,1095,1327,0.8,metadata_historical_avg,roster-pending,1,0,n5v8,ce3b996d7c0785fd,aed8c22449ed

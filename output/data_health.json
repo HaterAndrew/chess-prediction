@@ -1,24 +1,24 @@
 {
-  "generated": "2026-12-30",
-  "scanned_at": "2026-12-30T07:58:41",
+  "generated": "2026-12-31",
+  "scanned_at": "2026-12-31T08:03:25",
   "counts": {
     "CRITICAL": 0,
     "HIGH": 0,
     "MEDIUM": 2,
-    "INFO": 21
+    "INFO": 20
   },
   "findings": [
     {
       "severity": "MEDIUM",
       "mode": "large-withdrawal-gap",
       "family": "George Washington Open",
-      "message": "2 of 3 scraped entries withdrawn (67%) as of 2026-12-30"
+      "message": "2 of 6 scraped entries withdrawn (33%) as of 2026-12-31"
     },
     {
       "severity": "MEDIUM",
       "mode": "large-withdrawal-gap",
       "family": "Chicago Open",
-      "message": "1 of 5 scraped entries withdrawn (20%) as of 2026-12-30"
+      "message": "1 of 5 scraped entries withdrawn (20%) as of 2026-12-31"
     },
     {
       "severity": "INFO",
@@ -96,12 +96,6 @@
       "severity": "INFO",
       "mode": "roster-pending",
       "family": "DC International",
-      "message": "interim estimate \u2014 not in trained roster yet (pending verified registration timestamps)"
-    },
-    {
-      "severity": "INFO",
-      "mode": "roster-pending",
-      "family": "Eastern Open",
       "message": "interim estimate \u2014 not in trained roster yet (pending verified registration timestamps)"
     },
     {

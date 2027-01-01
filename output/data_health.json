@@ -1,24 +1,24 @@
 {
-  "generated": "2026-12-31",
-  "scanned_at": "2026-12-31T08:03:25",
+  "generated": "2027-01-01",
+  "scanned_at": "2027-01-01T08:26:01",
   "counts": {
     "CRITICAL": 0,
     "HIGH": 0,
     "MEDIUM": 2,
-    "INFO": 20
+    "INFO": 19
   },
   "findings": [
     {
       "severity": "MEDIUM",
       "mode": "large-withdrawal-gap",
       "family": "George Washington Open",
-      "message": "2 of 6 scraped entries withdrawn (33%) as of 2026-12-31"
+      "message": "2 of 6 scraped entries withdrawn (33%) as of 2027-01-01"
     },
     {
       "severity": "MEDIUM",
       "mode": "large-withdrawal-gap",
       "family": "Chicago Open",
-      "message": "1 of 5 scraped entries withdrawn (20%) as of 2026-12-31"
+      "message": "1 of 5 scraped entries withdrawn (20%) as of 2027-01-01"
     },
     {
       "severity": "INFO",
@@ -102,12 +102,6 @@
       "severity": "INFO",
       "mode": "roster-pending",
       "family": "New York State Senior Championship",
-      "message": "interim estimate \u2014 not in trained roster yet (pending verified registration timestamps)"
-    },
-    {
-      "severity": "INFO",
-      "mode": "roster-pending",
-      "family": "North American Open",
       "message": "interim estimate \u2014 not in trained roster yet (pending verified registration timestamps)"
     },
     {

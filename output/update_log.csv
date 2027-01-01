@@ -1,52 +1,4 @@
 run_timestamp,family,status,current_count,point_estimate,ci_lower,ci_upper,days_remaining,prediction_source,year
-2026-10-03 06:34:57,Midwest Class Championships,live,101,260,235,289,6,model,2026
-2026-10-03 06:34:57,Eastern Class Championships,live,63,212,192,233,13,model,2026
-2026-10-03 06:34:57,Eastern Chess Congress,live,65,446,399,500,20,model,2026
-2026-10-03 06:34:57,Los Angeles Open,live,47,392,354,433,34,model,2026
-2026-10-03 06:34:57,Kings Island Open,live,17,347,325,371,41,model,2026
-2026-10-03 06:34:57,National Chess Congress,live,47,676,617,740,55,model,2026
-2026-10-03 06:34:57,North American Open,live,312,1204,1104,1313,84,model,2026
-2026-10-03 06:34:57,Eastern Open,live,3,370,300,444,84,model,2026
-2026-10-03 06:34:57,Boston Chess Congress,live,2,338,278,387,97,metadata_historical_avg,2027
-2026-10-03 06:34:57,Golden State Open,live,0,316,274,382,104,metadata_historical_avg,2027
-2026-10-03 06:34:57,Liberty Bell Open,live,2,449,324,547,104,metadata_historical_avg,2027
-2026-10-03 06:34:57,Southwest Class Championships,live,1,438,391,490,131,metadata_historical_avg,2027
-2026-10-03 06:34:57,George Washington Open,live,1,264,225,313,146,metadata_historical_avg,2027
-2026-10-03 06:34:57,Western Class Championships,live,0,348,285,405,160,metadata_historical_avg,2027
-2026-10-03 06:34:57,Mid-America Open,live,0,283,231,324,167,metadata_historical_avg,2027
-2026-10-03 06:34:57,Southern Class Championships,live,1,214,182,261,167,metadata_historical_avg,2027
-2026-10-03 06:34:57,Atlantic City Open,live,1,465,419,523,172,metadata_historical_avg,2027
-2026-10-03 06:34:57,Boston Chess Congress,complete,359,359,359,359,0,final,2026
-2026-10-03 06:34:57,Liberty Bell Open,complete,564,564,564,564,0,final,2026
-2026-10-03 06:34:57,Golden State Open,complete,387,387,387,387,0,final,2026
-2026-10-03 06:34:57,George Washington Open,complete,209,209,209,209,0,final,2026
-2026-10-03 06:34:57,Southwest Class Championships,complete,492,492,492,492,0,final,2026
-2026-10-03 06:34:57,Atlantic City Open,complete,424,424,424,424,0,final,2026
-2026-10-03 06:34:57,Western Class Championships,complete,318,318,318,318,0,final,2026
-2026-10-03 06:34:57,Mid-America Open,complete,200,200,200,200,0,final,2026
-2026-10-03 06:34:57,New York State High School Championship,complete,198,198,198,198,0,final,2026
-2026-10-03 06:34:57,New York State Senior Championship With Young Adult Mi,complete,61,61,61,61,0,final,2026
-2026-10-03 06:34:57,New York State Scholastic Championships Grades K-8,complete,1753,1753,1753,1753,0,final,2026
-2026-10-03 06:34:57,Chicago Open,complete,917,917,917,917,0,final,2026
-2026-10-03 06:34:57,World Open top 6 sections,complete,1066,1066,1066,1066,0,final,2026
-2026-10-03 06:34:57,World Open lower sections,complete,93,93,93,93,0,final,2026
-2026-10-03 06:34:57,DC International,complete,107,107,107,107,0,final,2026
-2026-10-03 06:34:57,Southern Class Championships,complete,195,195,195,195,0,final,2026
-2026-10-03 06:34:57,New York State Open,complete,109,109,109,109,0,final,2026
-2026-10-03 06:34:57,DC Open,complete,188,188,188,188,0,final,2026
-2026-10-03 06:34:57,Chicago Class,complete,288,288,288,288,0,final,2026
-2026-10-03 06:34:57,Bradley Open,complete,209,209,209,209,0,final,2026
-2026-10-03 06:34:57,Hartford Open,complete,206,206,206,206,0,final,2026
-2026-10-03 06:34:57,Pittsburgh Open,complete,170,170,170,170,0,final,2026
-2026-10-03 06:34:57,Pacific Coast Open,complete,394,394,394,394,0,final,2026
-2026-10-03 06:34:57,Cleveland Open,complete,179,179,179,179,0,final,2026
-2026-10-03 06:34:57,Atlantic Open,complete,242,242,242,242,0,settled_actual,2026
-2026-10-03 06:34:57,Central California Open,complete,169,169,169,169,0,settled_actual,2026
-2026-10-03 06:34:57,Continental Open,complete,266,266,266,266,0,settled_actual,2026
-2026-10-03 06:34:57,Indianapolis Open,complete,180,180,180,180,0,settled_actual,2026
-2026-10-03 06:34:57,New York State Championship,complete,332,332,332,332,0,settled_actual,2026
-2026-10-03 06:34:57,Southern Open,complete,206,206,206,206,0,settled_actual,2026
-2026-10-03 06:34:57,World Open Under 13 Championship,complete,82,82,82,82,0,settled_actual,2026
 2026-10-04 06:50:43,Midwest Class Championships,live,114,255,231,279,5,model,2026
 2026-10-04 06:50:43,Eastern Class Championships,live,69,217,197,238,12,model,2026
 2026-10-04 06:50:43,Eastern Chess Congress,live,71,448,402,499,19,model,2026
@@ -5533,3 +5485,20 @@ run_timestamp,family,status,current_count,point_estimate,ci_lower,ci_upper,days_
 2026-12-31 07:58:42,World Open Under 13 Championship,complete,86,86,86,86,0,final,2026
 2026-12-31 07:58:42,Eastern Open,complete,345,345,345,345,0,final,2026
 2026-12-31 07:58:42,North American Open,complete,1186,1186,1186,1186,0,settled_actual,2026
+2027-01-01 08:23:56,Boston Chess Congress,live,136,365,332,401,7,model,2027
+2027-01-01 08:23:56,Liberty Bell Open,live,178,581,515,655,14,model,2027
+2027-01-01 08:23:56,Golden State Open,live,81,363,324,406,14,model,2027
+2027-01-01 08:23:56,Southwest Class Championships,live,64,486,448,526,41,model,2027
+2027-01-01 08:23:56,George Washington Open,live,6,210,170,252,56,model,2027
+2027-01-01 08:23:56,Saratoga Tournament Of-The-Ages Open,live,4,18,12,25,56,metadata_historical_avg,2027
+2027-01-01 08:23:56,New York State Senior Championship,live,2,40,32,49,56,metadata_historical_avg,2027
+2027-01-01 08:23:56,New York State High School Championship,live,13,194,157,233,57,model,2027
+2027-01-01 08:23:56,New York State Scholastic Championships Grades K-8,live,257,1761,1696,1824,64,model,2027
+2027-01-01 08:23:56,Western Class Championships,live,4,320,259,384,70,model,2027
+2027-01-01 08:23:56,Southern Class Championships,live,7,244,198,293,77,model,2027
+2027-01-01 08:23:56,Mid-America Open,live,6,226,183,271,77,model,2027
+2027-01-01 08:23:56,Atlantic City Open,live,4,418,384,449,82,model,2027
+2027-01-01 08:23:56,Chicago Open,live,5,903,851,952,146,metadata_historical_avg,2027
+2027-01-01 08:23:56,DC International,live,1,119,97,145,174,metadata_historical_avg,2027
+2027-01-01 08:23:56,World Open lower sections,live,0,132,96,151,175,metadata_historical_avg,2027
+2027-01-01 08:23:56,World Open top 6 sections,live,1,1201,1095,1327,181,metadata_historical_avg,2027

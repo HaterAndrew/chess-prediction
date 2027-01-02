@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01 08:23:56",
+  "generated": "2027-01-02 07:46:24",
   "count": 2,
   "total_occurrences": 2,
   "warnings": [
@@ -7,13 +7,13 @@
       "step": "Validate scraped data",
       "text": "4 upcoming 2027 event(s) have no flyer scraped yet \u2014 early_bird_deadline unknown, model uses neutral feature values (fees + EB fill automatically once chesstour publishes the flyer): Chicago Open Blitz, Philadelphia International, World Open, lower sections, World Open, top 6 sections",
       "count": 1,
-      "generated": "2027-01-01 08:23:56"
+      "generated": "2027-01-02 07:46:24"
     },
     {
       "step": "Scan prediction data health (data_health.py)",
       "text": "data-health: 2 MEDIUM finding(s) \u2014 see output/data_health.json",
       "count": 1,
-      "generated": "2027-01-01 08:23:56"
+      "generated": "2027-01-02 07:46:24"
     }
   ]
 }

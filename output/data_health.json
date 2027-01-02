@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-01",
-  "scanned_at": "2027-01-01T08:26:01",
+  "generated": "2027-01-02",
+  "scanned_at": "2027-01-02T07:51:16",
   "counts": {
     "CRITICAL": 0,
     "HIGH": 0,
@@ -12,13 +12,13 @@
       "severity": "MEDIUM",
       "mode": "large-withdrawal-gap",
       "family": "George Washington Open",
-      "message": "2 of 6 scraped entries withdrawn (33%) as of 2027-01-01"
+      "message": "2 of 9 scraped entries withdrawn (22%) as of 2027-01-02"
     },
     {
       "severity": "MEDIUM",
       "mode": "large-withdrawal-gap",
       "family": "Chicago Open",
-      "message": "1 of 5 scraped entries withdrawn (20%) as of 2027-01-01"
+      "message": "1 of 7 scraped entries withdrawn (14%) as of 2027-01-02"
     },
     {
       "severity": "INFO",

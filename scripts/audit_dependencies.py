@@ -1,13 +1,11 @@
 """Audit each lock separately so optional tools cannot relax the nightly gate."""
 import json
 import subprocess
-from datetime import date, datetime, timezone
 
-OPTIONAL = "requirements-optional.txt"
-LOCKS = ("requirements.txt", "requirements-dev.txt", OPTIONAL)
+LOCKS = ("requirements.txt", "requirements-dev.txt", "requirements-optional.txt")
 
 
-def audit(lock, today):
+def audit(lock):
     print(f"Auditing {lock}", flush=True)
     result = subprocess.run(
         ["pip-audit", "--disable-pip", "--strict", "-r", lock,
@@ -24,14 +22,6 @@ def audit(lock, today):
     if not findings and result.returncode == 0:
         return
 
-    # Local chart, PDF and icon tools do not use ImageMath. Remove on the
-    # Pillow update: https://github.com/python-pillow/Pillow/issues/10276
-    if (lock == OPTIONAL and today < date(2027, 1, 2) and result.returncode == 1
-            and findings == [("pillow", "13.0.0", "CVE-2026-137940", [])]):
-        print("::warning::Optional Pillow 13.0.0 has CVE-2026-137940. "
-              "Update the lock by 2027-01-02 UTC.")
-        return
-
     for package, version, advisory, fixes in findings:
         print(f"{package} {version} {advisory} (fix versions: {', '.join(fixes) or 'none listed'})")
     raise SystemExit(f"Dependency audit failed for {lock}")
@@ -39,4 +29,4 @@ def audit(lock, today):
 
 if __name__ == "__main__":
     for lock in LOCKS:
-        audit(lock, datetime.now(timezone.utc).date())
+        audit(lock)
